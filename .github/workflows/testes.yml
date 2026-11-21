@@ -1,0 +1,45 @@
+# Confere a landing a cada push nas branches de desenvolvimento e em cada pull request (#34).
+# 1. check:links — todo src, href, srcset, âncora, imagem dos dados, manifesto, og:image e sitemap existe.
+# 2. npm test   — Playwright: fluxo principal e modal (#33) e axe sem violações (#35), desktop e celular.
+# O site publicado não tem build: este workflow só confere, não publica nada.
+name: Testes da landing
+
+on:
+  push:
+    branches: [main, "developer-*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Links e referências
+        run: npm run check:links
+      - name: Instalar o Chromium do Playwright
+        run: npm run test:instalar
+      - name: Testes (fluxo e acessibilidade)
+        run: npm test
+      - name: Relatório dos testes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-playwright
+          path: playwright-report/
+          retention-days: 14

@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Quero Transportar (embarcador) — só o que é específico desta landing.
+   Toda a estrutura (header, hero, passos, mural, vantagens, sobre, depoimentos,
+   FAQ, chamada final, rodapé, modal) vem de ../shared/components.css.
+   ========================================================================== */
+
+/* Banner do caminhão: mantém a cabine visível no recorte do celular */
+@media (max-width: 960px) {
+  .hero-media img {
+    object-position: 60% 55%;
+  }
+}
+
+/* Selo "Logística 4.0": destaque com a cor da marca */
+.about-badge .bx {
+  color: var(--color-brand-text);
+}
+
+@media (max-width: 600px) {
+  .about-badge {
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,110 @@
+# Changelog — Landing Volta Express Brasil
+
+Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
+
+## [7.2.7] — 2026-11-12
+- Integridade do Boxicons (#30, B2): as 6 tags do CSS do Boxicons 2.1.4 nas 3 páginas, incluindo as do `<noscript>`, ganham `integrity="sha384-…"` e `crossorigin="anonymous"`. O hash foi conferido em duas CDNs (jsDelivr e unpkg), com resultado igual.
+- Prova com rede real: com o hash certo, os ícones carregam nas 3 páginas, sem erro. Com o hash trocado, o navegador bloqueia o CSS e os ícones caem para a fonte do texto.
+- Teste novo, `tests/seguranca.spec.mjs`: todo CSS ou JS de CDN precisa ter SRI e `crossorigin`. O Google Fonts fica de fora, porque o CSS dele muda conforme o navegador. `npm test` tem 46 testes (41 passam, 5 pulados de propósito).
+- Ao atualizar o Boxicons, gere o hash novo: `curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A`.
+
+## [7.2.6] — 2026-11-12
+- Banners do hero com variante de 1080 px (#39, B1): o celular deixa de baixar a imagem de 1536 px. Os arquivos ficaram assim:
+  - home: 44 → 25 KB;
+  - Quero Carregar: 25 → 11 KB;
+  - Quero Transportar: 41 → 20 KB.
+- Os WebP de 1080 px saem dos PNG originais com a função do `scripts/otimizar_imagens.py`, com os mesmos parâmetros (q75, Lanczos, sem EXIF). O perfil dos banners no script passa a incluir 1080.
+- Teste novo: o banner escolhido é o de 1080 px no celular (Pixel 7) e o de 800 px no desktop. `npm test` tem 40 testes (38 passam, 2 pulados de propósito) e `check:links` confere 193 referências.
+
+## [7.2.5] — 2026-11-12
+- CI (#34): `.github/workflows/testes.yml` roda a cada push em `main` e `developer-*` e a cada pull request. Os passos são `npm ci`, `npm run check:links`, a instalação do Chromium e `npm test`. O relatório do Playwright fica 14 dias como artefato. Ensaiado localmente no modo CI (`CI=1`): 32 passam e 2 são pulados de propósito. O primeiro run de verdade acontece depois do push.
+
+## [7.2.4] — 2026-11-12
+- Acessibilidade automática (#35): `tests/acessibilidade.spec.mjs` roda o axe-core (WCAG 2.1 A e AA) nas 3 páginas e no modal do trajeto aberto das 2 personas, em desktop e celular. Nenhuma violação; `npm test` agora tem 34 testes (32 passam, 2 pulados de propósito).
+- Correção achada pelo axe: as estrelas dos depoimentos em Quero Carregar tinham `aria-label` num `<p>`, que leitores de tela ignoram. Agora têm `role="img"` e a nota ("Avaliação 5 de 5") é lida.
+
+## [7.2.3] — 2026-11-12
+- Testes de ponta a ponta com Playwright (#33): `npm test` sobe o servidor local na porta 5511 e roda 24 testes, em Chrome desktop e celular (Pixel 7). Os testes não usam rede externa: mapa, fontes e ícones de CDN ficam bloqueados.
+  - Início: título, as 2 personas, links de WhatsApp com mensagem e o link "Pular para o conteúdo".
+  - Menu do celular: abre, fecha com Esc e devolve o foco.
+  - As 2 personas: a lista começa com 6 cards e o "ver mais" soma 3 até o fim; a busca filtra e avisa quando não acha nada; o modal do trajeto abre com os dados do card, prende o foco (#36), fecha com Esc e com o X e devolve o foco ao botão de origem.
+  - Primeira instalação: `npm install` e `npm run test:instalar` (baixa o Chromium).
+- Correção achada pelos testes: o botão "Ver mais" continuava na tela depois da última carga e numa busca sem resultado. O atributo `hidden` perdia para o `display: inline-flex` do `.btn`. Agora `[hidden]` sempre esconde (`components.css?v=7.2.3` nas 3 páginas).
+- Dependências só de desenvolvimento: `@playwright/test` e `@axe-core/playwright`. O site publicado continua sem build; `tests/` e `playwright.config.mjs` estão fora do Pages (`_config.yml`).
+
+## [7.2.2] — 2026-11-11
+- README (#37): seção "Como rodar e testar" (`npm start`, `npm run check:links`), status do MVP com as issues abertas e fechadas de hoje, estrutura do repositório atualizada e o histórico das versões 2 a 5 sob o título "Histórico", sem apagar conteúdo.
+- As 15 capturas das versões 3 e 4 citadas no README não existiam desde a versão 6 (abr/2026): viram texto com indicação do acervo do Hub. Todos os links relativos do README apontam para arquivos que existem.
+
+## [7.2.1] — 2026-11-11
+- `package.json` sem dependências, com dois comandos (#32):
+  - `npm start`: servidor estático em Node (`scripts/servir.mjs`) em `http://localhost:5501/`;
+  - `npm run check:links`: confere `src`, `href`, `srcset`, âncoras, `url()` dos CSS, imagens de `cargas.js` e `viagens.js`, ícones dos 3 manifestos, `og:image` e o `sitemap.xml` (190 referências hoje). Sai com código 1 e a lista do que falta; provado tirando 2 arquivos.
+- `package-lock.json` passa a ser versionado. O site publicado não muda: não há build.
+
+## [7.2.0] — 2026-11-11
+- Compartilhamento e buscadores (#38, B4): as 3 páginas ganham `canonical`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image`, `og:type`, `og:locale`) e `twitter:card`, com os textos de `<title>` e `description` que já existiam. A imagem é o banner do hero de cada página (WebP 1536×1024, já no repositório).
+- `sitemap.xml` com as 3 URLs e `robots.txt` apontando para ele.
+- Nenhum texto visível muda. A imagem desenhada em 1200×630 (JPEG) fica fora: pede arte do dono. Alguns apps antigos não mostram prévia em WebP.
+
+## [7.1.3] — 2026-11-11
+- Modal "Ver Trajeto": o foco fica preso dentro do diálogo (Tab no último volta ao primeiro, Shift+Tab no primeiro vai ao último; se o foco escapar pelo iframe do mapa, volta ao X). Esc, X e clique fora continuam fechando e devolvendo o foco ao botão de origem. Testado à mão nas duas personas; o teste Playwright fica para a #33 (#36, B8).
+- `site.js?v=7.1.3` nas 3 páginas.
+
+## [7.1.2] — 2026-11-10
+- `_config.yml` para o GitHub Pages publicar só o site: `docs/`, `scripts/`, `README.md`, `CHANGELOG.md` e arquivos de ferramenta ficam fora do domínio. Páginas, estilos e `CNAME` não mudam (#29, B9).
+
+## [7.1.1] — 2026-11-09
+- Removidas 43 imagens e arquivos órfãos (~33 MB) da lista `docs/imagens-orfas.txt`, incluindo cópias de logos em `quero-transportar/assets/` e o `script.js` antigo da raiz; nenhuma página referenciava esses arquivos (#27).
+- Teste manual T1–T11 da v7.1 registrado em `docs/PLANO-DE-ACAO.md` (#26).
+
+## [7.1.0] — 2026-11-09
+- CTAs das páginas Quero Carregar e Quero Transportar ("Entrar / Cadastrar", "Encontrar…", "Anunciar…") abrem o cadastro da plataforma com a persona marcada: `/cadastro?perfil=caminhao` e `/cadastro?perfil=carga`. "Ver ofertas na plataforma" e a Home continuam na página inicial da plataforma (#22).
+- Rodapé das 3 páginas com link para a Política de Privacidade da plataforma; o link dos Termos de Uso entra quando a página existir (#23).
+- `components.css?v=7.1.0` para o navegador baixar o estilo novo do rodapé.
+
+## [7.0.1] — 2026-10-28
+- Contato oficial unificado com a plataforma e o Hub: e-mail `voltaexpressbrasil@gmail.com` (antes `contato@voltaexpress.com.br`); WhatsApp `5532988367667` mantido.
+- Redes sociais: entram X e TikTok (`voltaexpressbrasil`), além de Instagram, Facebook e YouTube, nas 3 páginas.
+
+## [7.0.0] — 2026-10-26 · branch `v6.3-incubacao`
+
+Foco: performance, UX, responsividade e design. Detalhes em `docs/RELATORIO.md` e decisões em `docs/DECISOES.md` (D6–D13).
+
+### Corrigido (etapa 1 — funcionamento)
+- "Entrar / Cadastrar" do Quero Transportar apontava para `www.voltaexpress.com.br` sem `https://` (404). Todos os links da plataforma agora vão para `https://voltaexpress.com.br/`.
+- WhatsApp flutuante do Quero Carregar (`wa.me/seu_numero`) e do Quero Transportar (`wa.me/SEUNUMERO`, o script procurava um id que não existia) não funcionavam.
+- 8 números fictícios nos cards do Quero Carregar; todos os contatos usam o número de teste `5532988367667`, definido em um só lugar (`shared/site.js`).
+- Menu mobile do Quero Carregar não abria.
+- Botões "Anunciar Viagem" e "Anunciar Carga" apontavam para âncoras inexistentes (`#advertise-truck`, `#advertise-cargo`).
+- Rodapé com telefone de exemplo `(32) 9XXXX-XXXX` e links mortos (`href="#"`).
+- "Ver mais" do Quero Transportar ignorava a busca e voltava à lista completa.
+- Ícone `bxs- megaphone` (com espaço) não aparecia.
+- Ícones do `site.webmanifest` (3 arquivos) apontavam para `/android-chrome-*.png`, caminho inexistente na raiz do site; agora são relativos à pasta `public/`.
+
+### Alterado (etapa 2 — performance)
+- ScrollReveal removido das 3 páginas; animação própria com `IntersectionObserver` (`shared/site.js`), que respeita "reduzir movimento". O conteúdo nasce visível: a home não fica mais em branco se a CDN falhar.
+- Uma família de fonte (Poppins 400/600/700) carregada por `<link>` com `preconnect`; removidos os `@import` em cadeia e as famílias Plus Jakarta Sans e Noto Sans.
+- Boxicons com versão fixa (`2.1.4`) e carregamento que não bloqueia a primeira pintura.
+- Scripts com `defer`; imagem do hero como `<img>` com `srcset` e `fetchpriority="high"` no lugar de fundo CSS com `preload` fixo de 1536 px.
+
+### Adicionado (etapa 3 — design system)
+- `shared/tokens.css`, `shared/components.css` e `shared/site.js`, usados pelas 3 páginas.
+- Header, rodapé, logo, botões, WhatsApp flutuante e modal idênticos nas 3 páginas.
+- Paleta com contraste WCAG AA (laranja escurecido para texto pequeno, verde do WhatsApp escurecido).
+- CSS total de 71,7 KB para 32,4 KB.
+
+### Alterado (etapa 4 — UX e responsividade)
+- Hero das landings com 2 ações: plataforma (principal) e WhatsApp (secundária). "Voltar para o início" saiu do hero; o logo e o item "Início" do menu levam à home.
+- Um `<h1>` por página; `lang="pt-BR"` nas 3 páginas.
+- Menu mobile como `<button aria-expanded>`, fecha com Esc; "Entrar / Cadastrar" visível no header do celular.
+- "5 passos" sem card sozinho na última linha; alvos de toque ≥ 44 px.
+- Perguntas frequentes com `<details>` nativo (funciona sem JS).
+- Selo "Exemplos ilustrativos" no mural, com link para as ofertas reais na plataforma.
+- Modal de trajeto acessível: Esc e clique fora fecham, o foco volta ao botão de origem.
+- Seção final de chamada para ação nas duas landings.
+- Rodapé sem a menção "learnTECH Ecosystem".
+- Testado em 360, 390, 768, 1024 e 1440 px.
+
+### Removido (aguardando exclusão manual)
+- `script.js` da raiz e 82 imagens sem uso (125 MB): lista em `docs/imagens-orfas.txt`. Originais das imagens em uso (65 MB): `docs/imagens-originais.txt`, para apagar depois. Passo a passo em `docs/PLANO-DE-ACAO.md`.

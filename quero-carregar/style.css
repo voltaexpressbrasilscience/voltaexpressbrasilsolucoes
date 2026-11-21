@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Quero Carregar (caminhoneiro) — só o que é específico desta landing.
+   Toda a estrutura (header, hero, passos, mural, vantagens, sobre, depoimentos,
+   FAQ, chamada final, rodapé, modal) vem de ../shared/components.css.
+   ========================================================================== */
+
+/* Banner das caixas: mantém a pilha de caixas visível no recorte do celular */
+@media (max-width: 960px) {
+  .hero-media img {
+    object-position: 62% 55%;
+  }
+}
+
+/* Selo de confiança da foto "Sobre" centralizado no celular */
+@media (max-width: 600px) {
+  .about-badge {
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+}

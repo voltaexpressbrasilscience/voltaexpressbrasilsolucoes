@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Home (roteador) — só o que é específico desta página.
+   Header, hero, rodapé e WhatsApp vêm de shared/components.css.
+   ========================================================================== */
+
+/* A home ocupa a altura da tela: a escolha da persona é a única ação */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+.hero .hero-grid {
+  width: 100%;
+}
+
+/* --- Cartões de escolha de persona --- */
+.persona-grid {
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+}
+
+.persona-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 96px;
+  padding: 1.25rem 1.5rem;
+  background: #fff;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  transition: transform var(--t-base), border-color var(--t-base), box-shadow var(--t-base);
+}
+
+.persona-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-brand);
+  box-shadow: var(--shadow-md);
+}
+
+.persona-icon {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-soft);
+  color: var(--color-primary);
+  font-size: 2rem;
+  transition: background var(--t-base), color var(--t-base);
+}
+
+.persona-card:hover .persona-icon {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.persona-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.persona-subtitle {
+  font-size: 0.85rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-soft);
+}
+
+.persona-title {
+  font-size: 1.35rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+}
+
+.persona-arrow {
+  font-size: 1.75rem;
+  color: var(--color-primary);
+  transition: transform var(--t-base);
+}
+
+.persona-card:hover .persona-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .persona-title {
+    font-size: 1.2rem;
+  }
+
+  .persona-grid {
+    margin-inline: auto;
+  }
+
+  .persona-title {
+    font-size: 1.2rem;
+  }
+}
+
+/* Celular estreito: cartão mais compacto para "Quero Transportar" caber em uma linha */
+@media (max-width: 420px) {
+  .persona-card {
+    gap: 0.9rem;
+    padding: 1rem 1.1rem;
+  }
+
+  .persona-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.6rem;
+  }
+}

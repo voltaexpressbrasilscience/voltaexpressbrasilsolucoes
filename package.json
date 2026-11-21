@@ -1,0 +1,20 @@
+{
+  "name": "voltaexpressbrasil-landing",
+  "version": "7.2.7",
+  "private": true,
+  "description": "Landing da Volta Express Brasil (HTML, CSS e JS puros, publicada no GitHub Pages sem build)",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/servir.mjs",
+    "check:links": "node scripts/checar-links.mjs",
+    "test": "playwright test",
+    "test:instalar": "playwright install --with-deps chromium"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.0"
+  }
+}

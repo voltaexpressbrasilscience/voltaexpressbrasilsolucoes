@@ -1,0 +1,150 @@
+// #33 — Fluxo principal da landing e modal do trajeto (inclui o foco preso da #36).
+import { test, expect } from "@playwright/test";
+import { PERSONAS, semRedeExterna } from "./apoio.mjs";
+
+test.beforeEach(async ({ page }) => {
+  await semRedeExterna(page);
+});
+
+test.describe("Início", () => {
+  test("mostra o título e leva às 2 personas", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("h1")).toContainText("Volta Express");
+    const cards = page.locator(".persona-card");
+    await expect(cards).toHaveCount(2);
+
+    await cards.first().click();
+    await expect(page).toHaveURL(/\/quero-carregar\//);
+    await expect(page.locator("h1")).toContainText("Próxima Carga");
+
+    await page.goBack();
+    await cards.nth(1).click();
+    await expect(page).toHaveURL(/\/quero-transportar\//);
+  });
+
+  test("links de WhatsApp levam a mensagem pronta", async ({ page }) => {
+    await page.goto("/");
+    const links = page.locator("a[data-wa]");
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const href of await links.evaluateAll((els) => els.map((a) => a.href))) {
+      expect(href).toMatch(/^https:\/\/wa\.me\/\d+\?text=.+/);
+    }
+  });
+
+  test("link de pular vai ao conteúdo", async ({ page, isMobile }) => {
+    test.skip(isMobile, "teclado: só no desktop");
+    await page.goto("/");
+    await page.keyboard.press("Tab");
+    await expect(page.locator(".skip-link")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#conteudo$/);
+  });
+});
+
+test.describe("Menu no celular", () => {
+  test("abre, fecha com Esc e devolve o foco", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "o botão do menu só aparece no celular");
+    await page.goto("/");
+    const botao = page.locator(".menu-toggle");
+    await expect(botao).toHaveAttribute("aria-expanded", "false");
+    await botao.click();
+    await expect(botao).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#site-nav")).toHaveClass(/is-open/);
+    await page.keyboard.press("Escape");
+    await expect(botao).toHaveAttribute("aria-expanded", "false");
+    await expect(botao).toBeFocused();
+  });
+});
+
+for (const p of PERSONAS) {
+  test.describe(p.nome, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.goto(p.caminho);
+    });
+
+    test("lista começa com 6 e o \"ver mais\" soma 3 até o fim", async ({ page }) => {
+      const cards = page.locator(`${p.lista} .offer-card`);
+      const mais = page.locator("#load-more-btn");
+      await expect(cards).toHaveCount(6);
+
+      let esperado = 6;
+      while (esperado < p.total) {
+        await mais.click();
+        esperado = Math.min(esperado + 3, p.total);
+        await expect(cards).toHaveCount(esperado);
+      }
+      await expect(mais).toBeHidden();
+      await expect(page.locator(p.fim)).toBeVisible();
+    });
+
+    test("busca filtra e avisa quando não acha nada", async ({ page }) => {
+      const cards = page.locator(`${p.lista} .offer-card`);
+      const primeiraOrigem = (await cards.first().locator(".offer-route span").first().innerText())
+        .replace(/^De:\s*/, "").trim();
+      await page.fill(p.busca, primeiraOrigem);
+      const n = await cards.count();
+      expect(n).toBeGreaterThan(0);
+      for (let i = 0; i < n; i++) await expect(cards.nth(i)).toContainText(primeiraOrigem);
+
+      await page.fill(p.busca, "zzz-cidade-que-nao-existe");
+      await expect(cards).toHaveCount(0);
+      await expect(page.locator(`${p.lista} .offers-empty`)).toBeVisible();
+      await expect(page.locator("#load-more-btn")).toBeHidden();
+
+      await page.fill(p.busca, "");
+      await expect(cards).toHaveCount(6);
+    });
+
+    test("modal do trajeto: abre com os dados do card, prende o foco e fecha com Esc", async ({ page, isMobile }) => {
+      const card = page.locator(`${p.lista} .offer-card`).first();
+      const titulo = (await card.locator("h3").innerText()).trim();
+      const gatilho = card.locator("[data-route]");
+      const modal = page.locator("#route-modal");
+
+      await gatilho.click();
+      await expect(modal).toBeVisible();
+      await expect(page.locator("#route-modal-title")).toHaveText(titulo);
+      await expect(page.locator("#route-modal-route")).toContainText("→");
+      await expect(page.locator("#route-modal-cta")).toHaveAttribute("href", /^https:\/\/wa\.me\/\d+\?text=.+/);
+      await expect(modal.locator(".modal-close")).toBeFocused();
+
+      if (!isMobile) {
+        // #36: Shift+Tab no primeiro vai ao último; Tab no último volta ao primeiro.
+        const focado = () => page.evaluate(() => document.activeElement?.id || document.activeElement?.className);
+        await page.keyboard.press("Shift+Tab");
+        expect(await focado()).toBe("route-modal-cta");
+        await page.keyboard.press("Tab");
+        expect(await focado()).toBe("modal-close");
+        for (let i = 0; i < 6; i++) {
+          await page.keyboard.press("Tab");
+          expect(await page.evaluate(() => !!document.activeElement?.closest("#route-modal"))).toBe(true);
+        }
+      }
+
+      await page.keyboard.press("Escape");
+      await expect(modal).toBeHidden();
+      await expect(gatilho).toBeFocused();
+    });
+
+    test("modal fecha pelo botão ×", async ({ page }) => {
+      await page.locator(`${p.lista} [data-route]`).first().click();
+      const modal = page.locator("#route-modal");
+      await expect(modal).toBeVisible();
+      await modal.locator(".modal-close").click();
+      await expect(modal).toBeHidden();
+    });
+  });
+}
+
+// #39 — O celular baixa o banner de 1080 px, não o de 1536 (LCP menor); o desktop comum fica no de 800.
+test.describe("Banner do hero", () => {
+  for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+    test(`escolhe o tamanho certo em ${caminho}`, async ({ page, isMobile }) => {
+      await page.goto(caminho);
+      const banner = page.locator(".hero img[fetchpriority=high]");
+      await expect(banner).toHaveJSProperty("complete", true);
+      const atual = await banner.evaluate((img) => img.currentSrc);
+      expect(atual).toMatch(isMobile ? /-1080\.webp$/ : /-800\.webp$/);
+    });
+  }
+});

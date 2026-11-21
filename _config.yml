@@ -1,0 +1,19 @@
+# GitHub Pages (Jekyll): publica só o site — as 3 páginas, assets/, public/, shared/, sitemap.xml e robots.txt.
+# Documentos internos, scripts e arquivos de ferramenta ficam no repositório, mas fora do domínio (#29, B9).
+# As páginas são HTML puro, sem front matter: o Jekyll só as copia, sem processar.
+exclude:
+  - docs/
+  - scripts/
+  - README.md
+  - CHANGELOG.md
+  - CLAUDE.md
+  - .vscode/
+  - .github/
+  - .gitignore
+  - package.json
+  - package-lock.json
+  - node_modules/
+  - tests/
+  - playwright.config.mjs
+  - test-results/
+  - playwright-report/
