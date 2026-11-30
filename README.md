@@ -500,3 +500,5 @@ Também é nosso objetivo reduzir a zero o transporte a vazio dos veículos.
 As cores da aplicação em hexadecimal
 
 Implementado o login e register no quero carregar com JSON.
+
+:. Douglas A B Novato
