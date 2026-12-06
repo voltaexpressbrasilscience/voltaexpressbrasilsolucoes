@@ -12,6 +12,8 @@ test.describe("Início", () => {
     await expect(page.locator("h1")).toContainText("Volta Express");
     const cards = page.locator(".persona-card");
     await expect(cards).toHaveCount(2);
+    await expect(cards.first()).toContainText("Tenho caminhão");
+    await expect(cards.nth(1)).toContainText("Tenho carga");
 
     await cards.first().click();
     await expect(page).toHaveURL(/\/quero-carregar\//);
@@ -20,6 +22,11 @@ test.describe("Início", () => {
     await page.goBack();
     await cards.nth(1).click();
     await expect(page).toHaveURL(/\/quero-transportar\//);
+  });
+
+  test("o embarcador não lê promessa de segurança garantida", async ({ page }) => {
+    await page.goto("/quero-transportar/");
+    await expect(page.locator("body")).not.toContainText(/segurança garantida/i);
   });
 
   test("links de WhatsApp levam a mensagem pronta", async ({ page }) => {

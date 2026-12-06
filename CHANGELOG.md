@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.2.8] — 2026-12-06
+- Rótulos das personas no início (L-A2): os cards passam a dizer "Tenho caminhão" (sou motorista) e "Tenho carga" (sou embarcador). As pastas e os links não mudam.
+- Confiança (L-A1, parte 1): sai o "Segurança Garantida" da página do embarcador, que prometia uma verificação que a plataforma não faz. Entra "Você escolhe com quem fechar", que descreve o que existe hoje.
+- Testes: o início confere os rótulos novos, e um teste novo barra "segurança garantida" na página do embarcador. `npm test` tem 48 testes (43 passam, 5 pulados de propósito).
+
 ## [7.2.7] — 2026-11-12
 - Integridade do Boxicons (#30, B2): as 6 tags do CSS do Boxicons 2.1.4 nas 3 páginas, incluindo as do `<noscript>`, ganham `integrity="sha384-…"` e `crossorigin="anonymous"`. O hash foi conferido em duas CDNs (jsDelivr e unpkg), com resultado igual.
 - Prova com rede real: com o hash certo, os ícones carregam nas 3 páginas, sem erro. Com o hash trocado, o navegador bloqueia o CSS e os ícones caem para a fonte do texto.
