@@ -24,22 +24,22 @@ function createCardHTML(carga) {
       <div class="offer-body">
         <h3>${e(carga.titulo)}</h3>
         <p class="offer-route">
-          <span><i class="bx bxs-circle" aria-hidden="true"></i> De: ${e(carga.origem)}</span>
-          <span><i class="bx bxs-map" aria-hidden="true"></i> Para: ${e(carga.destino)}</span>
+          <span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-circle"></use></svg> De: ${e(carga.origem)}</span>
+          <span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-map"></use></svg> Para: ${e(carga.destino)}</span>
         </p>
         <ul class="offer-specs">
-          <li><i class="bx bx-calendar" aria-hidden="true"></i> ${e(carga.data)}</li>
-          <li><i class="bx bx-package" aria-hidden="true"></i> ${e(carga.peso)}</li>
-          <li><i class="bx bx-cube" aria-hidden="true"></i> ${e(carga.volume)}</li>
-          <li><i class="bx bx-layer" aria-hidden="true"></i> ${e(carga.unidades)} un</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-calendar"></use></svg> ${e(carga.data)}</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-package"></use></svg> ${e(carga.peso)}</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-cube"></use></svg> ${e(carga.volume)}</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-layer"></use></svg> ${e(carga.unidades)} un</li>
         </ul>
         <p class="offer-price">${e(carga.valor)}</p>
         <div class="offer-actions">
           <button type="button" class="btn btn-ghost" data-route="${e(carga.id)}">
-            <i class="bx bx-map-alt" aria-hidden="true"></i> Ver Trajeto
+            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-map-alt"></use></svg> Ver Trajeto
           </button>
           <a href="${VEB.waLink(mensagemCarga(carga))}" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            <i class="bx bxl-whatsapp" aria-hidden="true"></i> Carregar Agora
+            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Carregar Agora
           </a>
         </div>
       </div>

@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.3.0] — 2026-12-07
+- Ícones em SVG local (L-05): os 84 ícones das 3 páginas saem do Boxicons (CSS e fonte de um CDN) e passam a um sprite próprio, `assets/icones.svg` (34 símbolos, 11 KB). Genéricos do Lucide (ISC); WhatsApp do Simple Icons (CC0); TikTok o mesmo da plataforma. A página não depende mais de nenhum CSS ou JS de CDN, só do Google Fonts.
+- Os ids dos símbolos mantêm o nome Boxicons (`bxl-whatsapp` etc.) e a classe `.bx` continua: o CSS de tamanho e cor de cada seção vale como antes. Comparado em fotos de antes e depois, no desktop e no celular.
+- `components.css` e `script.js` sobem para `?v=7.3.0`.
+- Teste novo nas 3 páginas: nenhum pedido ao Boxicons/jsdelivr, nenhum `<i class="bx">` e todo `<use>` aponta para um símbolo que existe. O teste de SRI deixa de exigir pelo menos 1 arquivo de CDN (não há mais), e a regra segue valendo para o que vier.
+
 ## [7.2.9] — 2026-12-06
 - Confiança (L-02, parte 2): saem as promessas sem lastro fora dos depoimentos: "garanta sua viagem", "valida parceiros e garante transparência total", "inteligência de rotas para garantir…", "garantindo agilidade e segurança total" e "garantia de agilidade e segurança" num card de exemplo. Os textos novos descrevem o que existe: negociar direto e ver perfil e documentos antes de fechar.
 - `viagens.js` sobe para `?v=7.2.9` na página do embarcador.

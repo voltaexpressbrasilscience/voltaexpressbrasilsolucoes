@@ -21,7 +21,7 @@ for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
       }));
     });
     const cdn = externos.filter((e) => !SEM_SRI_POSSIVEL.test(e.url));
-    expect(cdn.length).toBeGreaterThan(0);
+    // Desde a L-05 (ícones em SVG local) não sobra CSS ou JS de CDN; a regra continua valendo para o que vier.
     for (const e of cdn) {
       expect(e.integrity, e.url).toMatch(/^sha(256|384|512)-[A-Za-z0-9+/=]+$/);
       expect(e.crossorigin, e.url).toBe("anonymous");

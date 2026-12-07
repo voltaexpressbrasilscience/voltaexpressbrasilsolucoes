@@ -168,3 +168,20 @@ test.describe("Banner do hero", () => {
     });
   }
 });
+
+// L-05 — Ícones em SVG local: nenhum pedido ao CDN do Boxicons e todo <use> aponta para um símbolo que existe.
+test.describe("Ícones em SVG", () => {
+  for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+    test(`sem Boxicons e sem ícone quebrado em ${caminho}`, async ({ page }) => {
+      const externos = [];
+      page.on("request", (r) => { if (/boxicons|jsdelivr/.test(r.url())) externos.push(r.url()); });
+      await page.goto(caminho);
+      await expect(page.locator("svg.bx").first()).toBeAttached();
+      expect(await page.locator("i.bx").count()).toBe(0);
+      const ids = await page.locator("svg.bx use").evaluateAll((us) => [...new Set(us.map((u) => u.getAttribute("href").split("#")[1]))]);
+      const sprite = await (await page.request.get("/assets/icones.svg")).text();
+      for (const id of ids) expect(sprite, `símbolo ${id}`).toContain(`id="${id}"`);
+      expect(externos).toEqual([]);
+    });
+  }
+});

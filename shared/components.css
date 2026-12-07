@@ -114,10 +114,13 @@ h3 {
   white-space: nowrap;
 }
 
-/* Ícones Boxicons carregam sem bloquear: o espaço é reservado para não deslocar o layout */
+/* Ícones em SVG (L-05): sprite local em assets/icones.svg, sem CDN nem fonte. Tamanho = 1em, cor = a do texto. */
 .bx {
   display: inline-block;
-  min-width: 1em;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.125em;
   line-height: 1;
 }
 

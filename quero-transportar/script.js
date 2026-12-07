@@ -25,22 +25,22 @@ function createCardHTML(viagem) {
       <div class="offer-body">
         <h3>${e(viagem.nome)}</h3>
         <p class="offer-route">
-          <span><i class="bx bxs-circle" aria-hidden="true"></i> De: ${e(viagem.origem)}</span>
-          <span><i class="bx bxs-map" aria-hidden="true"></i> Para: ${e(viagem.destino)}</span>
+          <span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-circle"></use></svg> De: ${e(viagem.origem)}</span>
+          <span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-map"></use></svg> Para: ${e(viagem.destino)}</span>
         </p>
         <ul class="offer-specs">
-          <li><i class="bx bx-calendar" aria-hidden="true"></i> ${e(viagem.data)}</li>
-          <li><i class="bx bx-package" aria-hidden="true"></i> ${e(viagem.capacidade)}</li>
-          <li><i class="bx bx-cube" aria-hidden="true"></i> ${e(viagem.volume)}</li>
-          <li><i class="bx bx-check-shield" aria-hidden="true"></i> Verificado</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-calendar"></use></svg> ${e(viagem.data)}</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-package"></use></svg> ${e(viagem.capacidade)}</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-cube"></use></svg> ${e(viagem.volume)}</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-check-shield"></use></svg> Verificado</li>
         </ul>
         <p class="offer-desc">${e(viagem.descricao)}</p>
         <div class="offer-actions">
           <button type="button" class="btn btn-ghost" data-route="${e(viagem.id)}">
-            <i class="bx bx-map-alt" aria-hidden="true"></i> Ver Trajeto
+            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-map-alt"></use></svg> Ver Trajeto
           </button>
           <a href="${VEB.waLink(mensagemViagem(viagem))}" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            <i class="bx bxl-whatsapp" aria-hidden="true"></i> Transportar Agora
+            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Transportar Agora
           </a>
         </div>
       </div>
