@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.2.9] — 2026-12-06
+- Confiança (L-02, parte 2): saem as promessas sem lastro fora dos depoimentos: "garanta sua viagem", "valida parceiros e garante transparência total", "inteligência de rotas para garantir…", "garantindo agilidade e segurança total" e "garantia de agilidade e segurança" num card de exemplo. Os textos novos descrevem o que existe: negociar direto e ver perfil e documentos antes de fechar.
+- `viagens.js` sobe para `?v=7.2.9` na página do embarcador.
+- Teste novo nas 3 páginas: nenhum texto fora dos depoimentos (`blockquote`) fala em "garant", "segurança total" ou "transparência total". Os depoimentos ficam para o responsável decidir.
+
 ## [7.2.8] — 2026-12-06
 - Rótulos das personas no início (L-A2): os cards passam a dizer "Tenho caminhão" (sou motorista) e "Tenho carga" (sou embarcador). As pastas e os links não mudam.
 - Confiança (L-A1, parte 1): sai o "Segurança Garantida" da página do embarcador, que prometia uma verificação que a plataforma não faz. Entra "Você escolhe com quem fechar", que descreve o que existe hoje.

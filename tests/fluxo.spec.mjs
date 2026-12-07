@@ -29,6 +29,19 @@ test.describe("Início", () => {
     await expect(page.locator("body")).not.toContainText(/segurança garantida/i);
   });
 
+  // L-02: nenhuma página promete o que a plataforma não mede. Os depoimentos ficam de fora: o texto é de quem fala.
+  for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+    test(`sem promessa de garantia em ${caminho}`, async ({ page }) => {
+      await page.goto(caminho);
+      const texto = await page.evaluate(() => {
+        const copia = document.body.cloneNode(true);
+        copia.querySelectorAll("blockquote, script").forEach((el) => el.remove());
+        return copia.textContent;
+      });
+      expect(texto).not.toMatch(/garant|segurança total|transparência total/i);
+    });
+  }
+
   test("links de WhatsApp levam a mensagem pronta", async ({ page }) => {
     await page.goto("/");
     const links = page.locator("a[data-wa]");

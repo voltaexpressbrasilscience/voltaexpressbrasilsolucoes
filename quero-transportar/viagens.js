@@ -31,7 +31,7 @@ const viagensDisponiveis = [
     capacidade: "14T",
     volume: "40m³",
     categoria: "Truck",
-    descricao: "Rota frequente, garantia de agilidade e segurança.",
+    descricao: "Rota frequente.",
     imagem:
       "./assets/embarcador/buscar-caminhao/caminhao-frota-frigorifico-2-400.webp",
   },
