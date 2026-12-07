@@ -2,6 +2,13 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.0] — 2026-12-07
+- Metadados (L-06): dados estruturados (JSON-LD) para a busca. A home diz quem é a VEB (`Organization`, com logo, e-mail de contato e as 4 redes) e qual é o site (`WebSite`). As 2 páginas de persona descrevem o serviço (`Service`), sem palavra de garantia. Fica de fora o `LocalBusiness`: falta confirmar a sede.
+- Descrições das personas revistas, sem promessa que a plataforma não cumpre. Motorista: sai "fretes que pagam mais" e "elimina viagens vazias". Embarcador: sai "motoristas qualificados" e "Segurança, agilidade e o melhor custo-benefício". As novas dizem o que existe: achar carga para a volta, publicar a carga, ver perfil e documentos e negociar direto.
+- Manifestos das 3 páginas: `theme_color` igual ao `meta theme-color` (#104ac8), `start_url` e `scope` na própria página, e `lang` pt-BR. O nome do manifesto do motorista perde o "Login - Register".
+- `sitemap.xml` com `lastmod` de hoje. Sem mudança de CSS ou JS, então o `?v=` não sobe.
+- Teste novo nas 3 páginas: o JSON-LD é JSON válido, tem os tipos certos e não fala em garantia, e o manifesto tem a cor da marca e começa na própria página.
+
 ## [7.3.0] — 2026-12-07
 - Ícones em SVG local (L-05): os 84 ícones das 3 páginas saem do Boxicons (CSS e fonte de um CDN) e passam a um sprite próprio, `assets/icones.svg` (34 símbolos, 11 KB). Genéricos do Lucide (ISC); WhatsApp do Simple Icons (CC0); TikTok o mesmo da plataforma. A página não depende mais de nenhum CSS ou JS de CDN, só do Google Fonts.
 - Os ids dos símbolos mantêm o nome Boxicons (`bxl-whatsapp` etc.) e a classe `.bx` continua: o CSS de tamanho e cor de cada seção vale como antes. Comparado em fotos de antes e depois, no desktop e no celular.

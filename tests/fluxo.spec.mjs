@@ -185,3 +185,29 @@ test.describe("Ícones em SVG", () => {
     });
   }
 });
+
+// L-06 — Metadados: JSON-LD válido (Organization e WebSite na home, Service nas personas), sem promessa de garantia,
+// e manifesto com a cor da marca e o início na própria página.
+test.describe("Metadados", () => {
+  const TIPOS = { "/": ["Organization", "WebSite"], "/quero-carregar/": ["Service"], "/quero-transportar/": ["Service"] };
+  for (const [caminho, tipos] of Object.entries(TIPOS)) {
+    test(`JSON-LD e manifesto em ${caminho}`, async ({ page, isMobile }) => {
+      test.skip(isMobile, "o HTML é o mesmo no celular");
+      await page.goto(caminho);
+      const blocos = await page.locator('script[type="application/ld+json"]').allTextContents();
+      expect(blocos.length).toBeGreaterThan(0);
+      const dados = blocos.map((b) => JSON.parse(b));
+      const achados = dados.flatMap((d) => d["@graph"] || [d]).map((d) => d["@type"]);
+      expect(achados).toEqual(tipos);
+      expect(blocos.join(" ")).not.toMatch(/garant|seguran[çc]a total/i);
+
+      const cor = await page.locator('meta[name="theme-color"]').getAttribute("content");
+      const href = await page.locator('link[rel="manifest"]').getAttribute("href");
+      const url = new URL(href, page.url());
+      const manifesto = await (await page.request.get(url.href)).json();
+      expect(manifesto.theme_color).toBe(cor);
+      expect(new URL(manifesto.start_url, url).pathname).toBe(caminho);
+      expect(new URL(manifesto.scope, url).pathname).toBe(caminho);
+    });
+  }
+});
