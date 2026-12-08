@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.3] — 2026-12-08
+- Falhas tratadas (L-12, C6 do MVP): o modal do trajeto ganha o link "Abrir o trajeto no Google Maps", abaixo do mapa. Ele abre o mesmo trajeto numa nova aba, sem a chave, e serve quando o mapa embutido não carrega (rede, bloqueio ou chave restrita).
+- `?v=` de `components.css` e `site.js` sobe para 7.4.3 nas 3 páginas.
+- Teste novo nas 2 personas: o link aparece, abre em nova aba e leva origem e destino, sem a chave.
+
 ## [7.4.2] — 2026-12-08
 - Acessibilidade (L-10, parte local): o teste do axe passa a cobrir também a WCAG 2.2 AA (`wcag22aa`, que inclui o tamanho mínimo dos alvos de toque). As 3 páginas e o modal do trajeto já passam sem mudança no site.
 - Fica para depois o Lighthouse no CI: ele pede um download, que é decisão do responsável.

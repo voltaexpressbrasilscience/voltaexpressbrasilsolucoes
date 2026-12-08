@@ -1549,6 +1549,22 @@ h3 {
   border: 0;
 }
 
+/* L-12: alternativa ao mapa embutido, numa faixa abaixo dele */
+.modal-map:has(.modal-map-link) {
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: stretch;
+}
+
+.modal-map-link {
+  display: block;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-primary, #104ac8);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .modal-footer {
   padding: 1rem 1.5rem 1.5rem;
 }

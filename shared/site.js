@@ -142,11 +142,17 @@ VEB.modal = (() => {
   return { open, close };
 })();
 
-/** Mapa de trajeto (Google Maps Embed) carregado só quando o modal abre. */
+/** Mapa de trajeto (Google Maps Embed) carregado só quando o modal abre.
+ *  O link abaixo do mapa é a alternativa (L-12, C6): abre o mesmo trajeto no Google Maps sem a chave,
+ *  e vale quando o mapa embutido não carrega (rede, bloqueio ou chave restrita). */
 VEB.mapEmbed = (origem, destino) => {
+  const o = encodeURIComponent(origem);
+  const d = encodeURIComponent(destino);
   const src = `https://www.google.com/maps/embed/v1/directions?key=${VEB.mapsKey}` +
-    `&origin=${encodeURIComponent(origem)}&destination=${encodeURIComponent(destino)}&mode=driving`;
-  return `<iframe src="${src}" title="Mapa do trajeto de ${VEB.esc(origem)} até ${VEB.esc(destino)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    `&origin=${o}&destination=${d}&mode=driving`;
+  const link = `https://www.google.com/maps/dir/?api=1&amp;origin=${o}&amp;destination=${d}&amp;travelmode=driving`;
+  return `<iframe src="${src}" title="Mapa do trajeto de ${VEB.esc(origem)} até ${VEB.esc(destino)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>` +
+    `<a class="modal-map-link" href="${link}" target="_blank" rel="noopener">Abrir o trajeto no Google Maps <span class="sr-only">(abre em nova aba)</span></a>`;
 };
 
 document.addEventListener("DOMContentLoaded", () => {

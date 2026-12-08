@@ -146,6 +146,22 @@ for (const p of PERSONAS) {
       await expect(gatilho).toBeFocused();
     });
 
+    // L-12 (C6): se o mapa embutido não carregar, o link abre o mesmo trajeto no Google Maps, sem a chave.
+    test("modal do trajeto: link alternativo para o Google Maps", async ({ page }) => {
+      await page.locator(`${p.lista} [data-route]`).first().click();
+      const link = page.locator("#route-modal .modal-map-link");
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", /noopener/);
+      const href = await link.getAttribute("href");
+      const url = new URL(href);
+      expect(url.origin + url.pathname).toBe("https://www.google.com/maps/dir/");
+      expect(url.searchParams.get("api")).toBe("1");
+      expect(url.searchParams.get("origin")).toBeTruthy();
+      expect(url.searchParams.get("destination")).toBeTruthy();
+      expect(href).not.toContain("key=");
+    });
+
     test("modal fecha pelo botão ×", async ({ page }) => {
       await page.locator(`${p.lista} [data-route]`).first().click();
       const modal = page.locator("#route-modal");
