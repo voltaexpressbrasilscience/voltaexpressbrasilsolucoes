@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.4] — 2026-12-08
+- Falhas tratadas (L-13, C6 do MVP): página `404.html` da VEB. Hoje um endereço errado cai na página padrão do GitHub, sem saída. A nova página diz o que houve e leva a "Tenho caminhão", "Tenho carga" e ao início. Os caminhos começam com "/" porque o Pages serve a página em qualquer endereço. Ela tem `noindex`.
+- O servidor local (`scripts/servir.mjs`) passa a responder como o Pages: o que não existe recebe o `404.html`, com o status 404.
+- Testes: o axe também na 404, e um teste de fluxo (status 404, as 3 saídas, o CSS carregando numa pasta funda). `check:links` confere a 404 também. Sem mudança de CSS ou JS, então o `?v=` não sobe.
+
 ## [7.4.3] — 2026-12-08
 - Falhas tratadas (L-12, C6 do MVP): o modal do trajeto ganha o link "Abrir o trajeto no Google Maps", abaixo do mapa. Ele abre o mesmo trajeto numa nova aba, sem a chave, e serve quando o mapa embutido não carrega (rede, bloqueio ou chave restrita).
 - `?v=` de `components.css` e `site.js` sobe para 7.4.3 nas 3 páginas.

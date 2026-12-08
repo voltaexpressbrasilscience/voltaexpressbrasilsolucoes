@@ -227,3 +227,21 @@ test.describe("Metadados", () => {
     });
   }
 });
+
+// L-13 (C6): endereço que não existe recebe a página 404 da VEB, com saída para as 2 personas e o início.
+test.describe("Página 404", () => {
+  for (const caminho of ["/endereco-que-nao-existe", "/quero-carregar/pasta/que/nao/existe.html"]) {
+    test(`404 com saídas em ${caminho}`, async ({ page }) => {
+      const resposta = await page.goto(caminho);
+      expect(resposta.status()).toBe(404);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Página não encontrada");
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+      await expect(page.getByRole("link", { name: "Tenho caminhão" })).toHaveAttribute("href", "/quero-carregar/");
+      await expect(page.getByRole("link", { name: "Tenho carga" })).toHaveAttribute("href", "/quero-transportar/");
+      await expect(page.getByRole("link", { name: "Página inicial" })).toHaveAttribute("href", "/");
+      // Os caminhos começam com "/": o CSS carrega mesmo numa pasta funda.
+      const cor = await page.locator(".btn-primary").first().evaluate((el) => getComputedStyle(el).backgroundColor);
+      expect(cor).not.toBe("rgba(0, 0, 0, 0)");
+    });
+  }
+});

@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
   await semRedeExterna(page);
 });
 
-for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/", "/endereco-que-nao-existe/"]) {
   test(`axe sem violações em ${caminho}`, async ({ page }) => {
     await page.goto(caminho);
     await page.waitForLoadState("load");

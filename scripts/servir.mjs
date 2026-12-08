@@ -26,7 +26,12 @@ createServer((req, res) => {
     arquivo = join(arquivo, "index.html");
   }
   if (!existsSync(arquivo)) {
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("404: " + caminho);
+    // Igual ao GitHub Pages: o que não existe recebe o 404.html, com o status 404.
+    const pagina404 = join(RAIZ, "404.html");
+    if (existsSync(pagina404)) {
+      res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      createReadStream(pagina404).pipe(res);
+    } else res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("404: " + caminho);
     console.log(`404 ${caminho}`);
     return;
   }

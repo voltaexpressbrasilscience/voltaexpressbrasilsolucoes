@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const RAIZ = resolve(process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), ".."));
 const DOMINIO = "https://voltaexpressbrasil.com.br/";
-const PAGINAS = ["index.html", "quero-carregar/index.html", "quero-transportar/index.html"];
+const PAGINAS = ["index.html", "quero-carregar/index.html", "quero-transportar/index.html", "404.html"];
 const DADOS = { "quero-carregar/index.html": "quero-carregar/cargas.js", "quero-transportar/index.html": "quero-transportar/viagens.js" };
 const MANIFESTOS = ["public/site.webmanifest", "quero-carregar/public/site.webmanifest", "quero-transportar/public/site.webmanifest"];
 

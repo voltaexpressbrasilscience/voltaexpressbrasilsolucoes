@@ -24,7 +24,7 @@ Acreditamos que **uma página por persona, com um único botão que diz o que ac
 | C3 | Fluxo principal completo (e2e no CI) | Parcial | Playwright no CI (fluxo, modal, ícones, metadados); falta rodar no repositório novo |
 | C4 | Escopo enxuto | Parcial | a seção "Fora do MVP" acima, ainda a aprovar |
 | C5 | Medição de uso | Não atende | sem medição do funil |
-| C6 | Falhas tratadas | Parcial | o mapa do trajeto ganhou o link alternativo para o Google Maps (7.4.3); falta conferir no ar com a chave restrita |
+| C6 | Falhas tratadas | Parcial | o mapa do trajeto ganhou o link alternativo para o Google Maps (7.4.3) e o endereço errado tem a página 404 com saídas (7.4.4); falta conferir no ar com a chave restrita |
 | C7 | Desempenho (LCP ≤ 2,5 s no ar) | Não atende | não medido no endereço novo; ícones já sem CDN (7.3.0) |
 | C8 | Acessibilidade básica | Parcial | axe no CI, ainda não no endereço publicado |
 | C9 | Segurança e conformidade | Parcial | a chave do Maps Embed é pública por natureza e precisa de restrição por domínio (ação do responsável) |
