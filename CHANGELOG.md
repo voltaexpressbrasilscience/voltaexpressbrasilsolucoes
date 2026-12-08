@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.2] — 2026-12-08
+- Acessibilidade (L-10, parte local): o teste do axe passa a cobrir também a WCAG 2.2 AA (`wcag22aa`, que inclui o tamanho mínimo dos alvos de toque). As 3 páginas e o modal do trajeto já passam sem mudança no site.
+- Fica para depois o Lighthouse no CI: ele pede um download, que é decisão do responsável.
+
 ## [7.4.1] — 2026-12-08
 - Documentação (L-11, parte local): o README sai de 504 para 36 linhas. Saem as notas internas (status de novembro, backlog, histórico das versões 2 a 5, marketing, listas de tarefas) e o que apontava para o repositório antigo. Entram as 3 páginas, os comandos conferidos no `package.json`, o gatilho real do CI e os links da conta nova. O texto antigo segue no histórico do git.
 - `docs/MVP.md` novo: problema, hipótese (a meta fica com o responsável), "Fora do MVP" e os 12 critérios com a situação de hoje.
