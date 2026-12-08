@@ -3,7 +3,7 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [7.4.1] — 2026-12-08
-- Documentação (L-11, parte local): o README sai de 504 para 37 linhas. Saem as notas internas (status de novembro, backlog, histórico das versões 2 a 5, marketing, listas de tarefas) e o que apontava para o repositório antigo. Entram as 3 páginas, os comandos conferidos no `package.json`, o gatilho real do CI e os links da conta nova. O texto antigo segue no histórico do git.
+- Documentação (L-11, parte local): o README sai de 504 para 36 linhas. Saem as notas internas (status de novembro, backlog, histórico das versões 2 a 5, marketing, listas de tarefas) e o que apontava para o repositório antigo. Entram as 3 páginas, os comandos conferidos no `package.json`, o gatilho real do CI e os links da conta nova. O texto antigo segue no histórico do git.
 - `docs/MVP.md` novo: problema, hipótese (a meta fica com o responsável), "Fora do MVP" e os 12 critérios com a situação de hoje.
 - A restrição da chave do Maps por domínio fica com o responsável (Google Cloud).
 
