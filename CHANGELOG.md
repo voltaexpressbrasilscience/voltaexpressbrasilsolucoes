@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.5] — 2026-12-08
+- Testes (C11 do MVP): `tests/plataforma.spec.mjs` confere o contrato com a plataforma. Todo link para `voltaexpress.com.br` leva a uma rota que existe lá, o cadastro abre na persona da página (`quero-carregar` → `perfil=caminhao`, `quero-transportar` → `perfil=carga`) e o `site.js` aponta para a raiz. As rotas e os slugs vêm de `src/App.tsx` e `src/lib/personas.ts` da plataforma: se lá mudar, o teste muda junto.
+- Só lê os arquivos, sem navegador. Sem mudança de CSS ou JS, então o `?v=` não sobe.
+
 ## [7.4.4] — 2026-12-08
 - Falhas tratadas (L-13, C6 do MVP): página `404.html` da VEB. Hoje um endereço errado cai na página padrão do GitHub, sem saída. A nova página diz o que houve e leva a "Tenho caminhão", "Tenho carga" e ao início. Os caminhos começam com "/" porque o Pages serve a página em qualquer endereço. Ela tem `noindex`.
 - O servidor local (`scripts/servir.mjs`) passa a responder como o Pages: o que não existe recebe o `404.html`, com o status 404.

@@ -29,5 +29,5 @@ Acreditamos que **uma página por persona, com um único botão que diz o que ac
 | C8 | Acessibilidade básica | Parcial | axe no CI, ainda não no endereço publicado |
 | C9 | Segurança e conformidade | Parcial | a chave do Maps Embed é pública por natureza e precisa de restrição por domínio (ação do responsável) |
 | C10 | Entrega confiável | Parcial | CI roda; falta proteger a `main` |
-| C11 | Testes dos fluxos críticos | Parcial | os testes rodam local; falta o CI no repositório novo |
+| C11 | Testes dos fluxos críticos | Parcial | os testes rodam local, agora também o contrato dos links com a plataforma: rotas que existem e a persona certa no cadastro (7.4.5); falta o CI no repositório novo |
 | C12 | Documentação honesta | Parcial | README e este MVP.md revistos (esta entrega); falta publicar |
