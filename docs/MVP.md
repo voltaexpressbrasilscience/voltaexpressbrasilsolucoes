@@ -1,0 +1,33 @@
+# MVP · Landing Volta Express Brasil
+
+**Nível:** N2 (Vitrine) · **Resumo:** 1 de 12 critérios atendido por completo · **Finalizado:** não
+**Atualizado:** 08/12/2026 (medição por leitura do código e das branches locais; nada disso está publicado ainda)
+
+## Problema e público
+Quem chega à Volta Express precisa entender em segundos se é caminhoneiro ("Tenho caminhão") ou embarcador ("Tenho carga") e ir direto ao cadastro certo.
+
+## Hipótese
+Acreditamos que **uma página por persona, com um único botão que diz o que acontece**, fará **mais visitantes chegarem ao cadastro da plataforma com a persona marcada**. Saberemos quando **[meta a definir pelo responsável: % de visitas que clicam no cadastro]**, medido sem cookie.
+
+## Fora do MVP
+- Blog e conteúdo editorial.
+- Área logada.
+- Chat na página.
+- Prometer recursos que a plataforma ainda não tem (avaliação, chat, rastreio, verificação de identidade).
+- Versão em outros idiomas.
+
+## Os 12 critérios
+| # | Critério | Situação | Evidência hoje |
+|---|---|---|---|
+| C1 | Problema e público claros | Atende | a seção acima e os rótulos "Tenho caminhão" e "Tenho carga" (7.2.8) |
+| C2 | Hipótese com meta | Não atende | a meta ainda não foi definida pelo responsável |
+| C3 | Fluxo principal completo (e2e no CI) | Parcial | Playwright no CI (fluxo, modal, ícones, metadados); falta rodar no repositório novo |
+| C4 | Escopo enxuto | Parcial | a seção "Fora do MVP" acima, ainda a aprovar |
+| C5 | Medição de uso | Não atende | sem medição do funil |
+| C6 | Falhas tratadas | Parcial | o mapa do trajeto e os links externos sem alternativa |
+| C7 | Desempenho (LCP ≤ 2,5 s no ar) | Não atende | não medido no endereço novo; ícones já sem CDN (7.3.0) |
+| C8 | Acessibilidade básica | Parcial | axe no CI, ainda não no endereço publicado |
+| C9 | Segurança e conformidade | Parcial | a chave do Maps Embed é pública por natureza e precisa de restrição por domínio (ação do responsável) |
+| C10 | Entrega confiável | Parcial | CI roda; falta proteger a `main` |
+| C11 | Testes dos fluxos críticos | Parcial | os testes rodam local; falta o CI no repositório novo |
+| C12 | Documentação honesta | Parcial | README e este MVP.md revistos (esta entrega); falta publicar |

@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.1] — 2026-12-08
+- Documentação (L-11, parte local): o README sai de 504 para 37 linhas. Saem as notas internas (status de novembro, backlog, histórico das versões 2 a 5, marketing, listas de tarefas) e o que apontava para o repositório antigo. Entram as 3 páginas, os comandos conferidos no `package.json`, o gatilho real do CI e os links da conta nova. O texto antigo segue no histórico do git.
+- `docs/MVP.md` novo: problema, hipótese (a meta fica com o responsável), "Fora do MVP" e os 12 critérios com a situação de hoje.
+- A restrição da chave do Maps por domínio fica com o responsável (Google Cloud).
+
 ## [7.4.0] — 2026-12-07
 - Metadados (L-06): dados estruturados (JSON-LD) para a busca. A home diz quem é a VEB (`Organization`, com logo, e-mail de contato e as 4 redes) e qual é o site (`WebSite`). As 2 páginas de persona descrevem o serviço (`Service`), sem palavra de garantia. Fica de fora o `LocalBusiness`: falta confirmar a sede.
 - Descrições das personas revistas, sem promessa que a plataforma não cumpre. Motorista: sai "fretes que pagam mais" e "elimina viagens vazias". Embarcador: sai "motoristas qualificados" e "Segurança, agilidade e o melhor custo-benefício". As novas dizem o que existe: achar carga para a volta, publicar a carga, ver perfil e documentos e negociar direto.
