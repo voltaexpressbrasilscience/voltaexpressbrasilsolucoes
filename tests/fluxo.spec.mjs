@@ -149,7 +149,7 @@ for (const p of PERSONAS) {
     // L-12 (C6): se o mapa embutido não carregar, o link abre o mesmo trajeto no Google Maps, sem a chave.
     test("modal do trajeto: link alternativo para o Google Maps", async ({ page }) => {
       await page.locator(`${p.lista} [data-route]`).first().click();
-      const link = page.locator("#route-modal .modal-map-link");
+      const link = page.locator("#route-modal").getByRole("link", { name: /Abrir o trajeto no Google Maps/ });
       await expect(link).toBeVisible();
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", /noopener/);
