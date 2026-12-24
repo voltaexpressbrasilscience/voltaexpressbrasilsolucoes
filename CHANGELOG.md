@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.6] — 2026-12-24
+- Acessibilidade (C8 do MVP): em celular estreito e no tablet, o botão verde dos cartões ("Carregar Agora", "Transportar Agora") saía cortado, porque o cartão esconde o que passa da borda. Agora os 2 botões ficam lado a lado quando cabem e um embaixo do outro quando não cabem.
+- Teste novo nas 2 personas: os botões cabem no cartão de 320 a 1280 px. `?v=` de `components.css` sobe para 7.4.6.
+
 ## [7.4.5] — 2026-12-08
 - Testes (C11 do MVP): `tests/plataforma.spec.mjs` confere o contrato com a plataforma. Todo link para `voltaexpress.com.br` leva a uma rota que existe lá, o cadastro abre na persona da página (`quero-carregar` → `perfil=caminhao`, `quero-transportar` → `perfil=carga`) e o `site.js` aponta para a raiz. As rotas e os slugs vêm de `src/App.tsx` e `src/lib/personas.ts` da plataforma: se lá mudar, o teste muda junto.
 - Só lê os arquivos, sem navegador. Sem mudança de CSS ou JS, então o `?v=` não sobe.

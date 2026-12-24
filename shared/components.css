@@ -867,15 +867,17 @@ h3 {
   color: var(--color-text-muted);
 }
 
+/* Lado a lado quando cabem; senão, um embaixo do outro. O cartão corta o que passa da borda */
 .offer-actions {
   margin-top: auto;
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .offer-actions .btn {
-  padding-inline: 0.75rem;
+  flex: 1 1 auto;
+  padding-inline: 0.45rem;
   font-size: 0.92rem;
   white-space: nowrap;
 }

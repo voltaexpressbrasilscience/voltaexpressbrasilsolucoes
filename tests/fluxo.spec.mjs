@@ -228,6 +228,23 @@ test.describe("Metadados", () => {
   }
 });
 
+// C8: o cartão corta o que passa da borda, então os 2 botões têm de caber nele em toda largura.
+test.describe("Botões do cartão", () => {
+  for (const { caminho, lista } of PERSONAS) {
+    test(`cabem no cartão em ${caminho}`, async ({ page, isMobile }) => {
+      test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+      await page.goto(caminho);
+      for (const width of [320, 360, 390, 768, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        const passam = await page.locator(`${lista} .offer-actions`).evaluateAll((caixas) =>
+          caixas.map((c) => Math.max(...[...c.children].map((b) => b.getBoundingClientRect().right - c.getBoundingClientRect().right))));
+        expect(passam.length).toBeGreaterThan(0);
+        expect(Math.max(...passam), `px além da área do cartão a ${width} px`).toBeLessThan(1);
+      }
+    });
+  }
+});
+
 // L-13 (C6): endereço que não existe recebe a página 404 da VEB, com saída para as 2 personas e o início.
 test.describe("Página 404", () => {
   for (const caminho of ["/endereco-que-nao-existe", "/quero-carregar/pasta/que/nao/existe.html"]) {
