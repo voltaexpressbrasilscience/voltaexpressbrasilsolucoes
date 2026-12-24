@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.7] — 2026-12-24
+- Desempenho (C7 do MVP): a página não pula mais quando a fonte Poppins chega. A letra de reserva (Arial ou Roboto, do próprio aparelho) passa a ocupar o mesmo espaço dela, sem baixar nada. Medida local, com a fonte atrasada de propósito: no tablet, o pulo de "Tenho carga" cai de 0,240 para 0,003 (o recomendado é até 0,1).
+- Teste novo: a letra de reserva existe, vem do aparelho e está logo depois da Poppins. `?v=` de `tokens.css` sobe para 7.4.7. O mesmo bloco vale no Hub.
+
 ## [7.4.6] — 2026-12-24
 - Acessibilidade (C8 do MVP): em celular estreito e no tablet, o botão verde dos cartões ("Carregar Agora", "Transportar Agora") saía cortado, porque o cartão esconde o que passa da borda. Agora os 2 botões ficam lado a lado quando cabem e um embaixo do outro quando não cabem.
 - Teste novo nas 2 personas: os botões cabem no cartão de 320 a 1280 px. `?v=` de `components.css` sobe para 7.4.6.
