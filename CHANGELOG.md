@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.8] — 2026-12-24
+- Desempenho (C7 do MVP): a letra de reserva dos títulos ganha a sua própria medida. Em "Tenho carga", num celular de 320 px, o pulo cai de 0,081 para 0,001: antes, o título tinha 2 linhas e passava a 3 quando a Poppins chegava.
+- O teste da letra de reserva passa a acusar também uma medida trocada. `?v=` de `tokens.css` sobe para 7.4.8.
+
 ## [7.4.7] — 2026-12-24
 - Desempenho (C7 do MVP): a página não pula mais quando a fonte Poppins chega. A letra de reserva (Arial ou Roboto, do próprio aparelho) passa a ocupar o mesmo espaço dela, sem baixar nada. Medida local, com a fonte atrasada de propósito: no tablet, o pulo de "Tenho carga" cai de 0,240 para 0,003 (o recomendado é até 0,1).
 - Teste novo: a letra de reserva existe, vem do aparelho e está logo depois da Poppins. `?v=` de `tokens.css` sobe para 7.4.7. O mesmo bloco vale no Hub.

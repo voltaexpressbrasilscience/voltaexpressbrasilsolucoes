@@ -6,7 +6,8 @@
 /* Letra de reserva com a largura da Poppins: quando a Poppins chega, o texto não muda de tamanho nem empurra a página.
    Medido em 24/12/2026 com texto em português. Arial no Windows e no iPhone; Roboto no Android. */
 @font-face { font-family: "Poppins reserva"; font-weight: 400; src: local("Arial"), local("Roboto"); size-adjust: 112.7%; ascent-override: 93.2%; descent-override: 31.1%; line-gap-override: 8.9%; }
-@font-face { font-family: "Poppins reserva"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 107.1%; ascent-override: 98%; descent-override: 32.7%; line-gap-override: 9.3%; }
+@font-face { font-family: "Poppins reserva"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 106.8%; ascent-override: 98.3%; descent-override: 32.8%; line-gap-override: 9.4%; }
+@font-face { font-family: "Poppins reserva"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 110.5%; ascent-override: 95%; descent-override: 31.7%; line-gap-override: 9%; }
 @font-face { font-family: "Poppins reserva 2"; font-weight: 600 700; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 113.8%; ascent-override: 92.3%; descent-override: 30.8%; line-gap-override: 8.8%; }
 
 :root {
