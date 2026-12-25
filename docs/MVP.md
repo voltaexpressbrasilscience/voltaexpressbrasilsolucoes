@@ -25,8 +25,8 @@ Acreditamos que **uma página por persona, com um único botão que diz o que ac
 | C4 | Escopo enxuto | Parcial | a seção "Fora do MVP" acima, ainda a aprovar |
 | C5 | Medição de uso | Não atende | sem medição do funil |
 | C6 | Falhas tratadas | Parcial | o mapa do trajeto ganhou o link alternativo para o Google Maps (7.4.3) e o endereço errado tem a página 404 com saídas (7.4.4); falta conferir no ar com a chave restrita |
-| C7 | Desempenho (LCP ≤ 2,5 s no ar) | Não atende | não medido no endereço novo; ícones já sem CDN (7.3.0) |
-| C8 | Acessibilidade básica | Parcial | axe no CI, ainda não no endereço publicado |
+| C7 | Desempenho (LCP ≤ 2,5 s no ar) | Não atende | não medido no endereço novo; ícones já sem CDN (7.3.0); teto de peso das 3 páginas (branch `teto-de-peso`); a página não pula quando a fonte chega (7.4.8), medido só local |
+| C8 | Acessibilidade básica | Parcial | axe no CI, ainda não no endereço publicado; o botão dos cartões não sai mais cortado em tela estreita (branch `botao-do-cartao`) |
 | C9 | Segurança e conformidade | Parcial | a chave do Maps Embed é pública por natureza e precisa de restrição por domínio (ação do responsável) |
 | C10 | Entrega confiável | Parcial | CI roda; falta proteger a `main` |
 | C11 | Testes dos fluxos críticos | Parcial | os testes rodam local, agora também o contrato dos links com a plataforma: rotas que existem e a persona certa no cadastro (7.4.5); falta o CI no repositório novo |
