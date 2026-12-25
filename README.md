@@ -19,7 +19,7 @@ npm run check:links     # confere links, imagens, âncoras, manifesto e sitemap
 npm test                # Playwright: fluxo principal e acessibilidade (axe), em desktop e celular
 ```
 
-> **Atenção:** mesmo rodando no seu computador, os botões de cadastro levam ao site no ar (https://voltaexpress.com.br). Quem preencher ali cria um cadastro de verdade.
+> **Com `npm start`, dá para apertar tudo:** os botões de entrar, cadastrar e WhatsApp só mostram um aviso, sem abrir o site no ar. A trava vem do servidor de desenvolvimento (`scripts/trava-local.js`) e não vai para o site publicado. Ela não segura a opção "Abrir em nova guia" do botão direito.
 
 Para só olhar a página, basta `npm start`: ele não usa dependência nenhuma.
 

@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.10] — 2026-12-25
+- Desenvolvimento: com o `npm start`, os botões de entrar, cadastrar e WhatsApp mostram um aviso em vez de abrir o site no ar. A trava só existe no servidor local; o site publicado é o mesmo, então nenhum `?v=` muda.
+- Teste novo: `tests/trava-local.spec.mjs`.
+
 ## [7.4.9] — 2026-12-25
 - Desenvolvimento: o `npm start` atende só este computador. Para ver no celular, use o endereço publicado. O site é o mesmo, então nenhum `?v=` muda.
 
