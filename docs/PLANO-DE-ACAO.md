@@ -1,5 +1,8 @@
 # Plano de Ação — Landing Page Volta Express Brasil
 
+> **Registro histórico.** Plano da v7.0, de outubro de 2026. O estado atual está em [MVP.md](MVP.md).
+
+
 Legenda: ✅ feito · 🔄 com você · ⬜ a fazer
 
 ## Ciclo v7.0 (out/2026) — performance, UX, responsividade e design

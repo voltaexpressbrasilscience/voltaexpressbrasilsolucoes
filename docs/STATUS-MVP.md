@@ -1,5 +1,8 @@
 # Status e caminho até o MVP — Landing Volta Express Brasil
 
+> **Registro histórico.** Retrato de novembro de 2026. O estado atual está em [MVP.md](MVP.md).
+
+
 > Atualizado em 06/11/2026. Fonte: `CHANGELOG.md`, `docs/PLANO-DE-ACAO.md`, `docs/RELATORIO.md`, o backlog do README e o estado do repositório.
 > **MVP** aqui é: a landing publicada no domínio oficial com HTTPS, levando cada persona direto ao cadastro certo da plataforma, com links legais (LGPD) e medição do funil.
 
