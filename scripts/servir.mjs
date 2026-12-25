@@ -37,4 +37,4 @@ createServer((req, res) => {
   }
   res.writeHead(200, { "Content-Type": TIPOS[extname(arquivo).toLowerCase()] || "application/octet-stream", "Cache-Control": "no-store" });
   createReadStream(arquivo).pipe(res);
-}).listen(PORTA, () => console.log(`Landing em http://localhost:${PORTA}/  (Ctrl+C para parar)`));
+}).listen(PORTA, "localhost", () => console.log(`Landing em http://localhost:${PORTA}/  (Ctrl+C para parar)`));

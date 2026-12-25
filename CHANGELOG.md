@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.9] — 2026-12-25
+- Desenvolvimento: o `npm start` atende só este computador. Para ver no celular, use o endereço publicado. O site é o mesmo, então nenhum `?v=` muda.
+
 ## [7.4.8] — 2026-12-24
 - Desempenho (C7 do MVP): a letra de reserva dos títulos ganha a sua própria medida. Em "Tenho carga", num celular de 320 px, o pulo cai de 0,081 para 0,001: antes, o título tinha 2 linhas e passava a 3 quando a Poppins chegava.
 - O teste da letra de reserva passa a acusar também uma medida trocada. `?v=` de `tokens.css` sobe para 7.4.8.
