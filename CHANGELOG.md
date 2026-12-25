@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.11] — 2026-12-25
+- Acessibilidade: com o espaço entre letras aumentado pela pessoa (WCAG 1.4.12), as páginas não rolam mais de lado. O botão do topo quebra em 2 linhas e o e-mail do rodapé quebra dentro da coluna.
+- Testes: largura com o espaço aumentado, em 7 larguras.
+
 ## [7.4.10] — 2026-12-25
 - Desenvolvimento: com o `npm start`, os botões de entrar, cadastrar e WhatsApp mostram um aviso em vez de abrir o site no ar. A trava só existe no servidor local; o site publicado é o mesmo, então nenhum `?v=` muda.
 - Teste novo: `tests/trava-local.spec.mjs`.

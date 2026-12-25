@@ -245,6 +245,30 @@ test.describe("Botões do cartão", () => {
   }
 });
 
+// C8 (WCAG 1.4.12): com o espaço entre letras aumentado pela pessoa, a página não rola de lado.
+test.describe("Espaço entre letras aumentado", () => {
+  for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/", "/endereco-que-nao-existe"]) {
+    test(`cabe na largura em ${caminho}`, async ({ page, isMobile }) => {
+      test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+      await page.goto(caminho);
+      // Na letra normal, o botão do topo continua em 1 linha, mesmo na tela mais estreita.
+      const botao = page.locator(".header-actions .btn");
+      if (await botao.count()) {
+        await page.setViewportSize({ width: 320, height: 800 });
+        await page.evaluate(() => document.fonts.ready);
+        const linhas = await botao.evaluate((b) => { const r = document.createRange(); r.selectNodeContents(b); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size; });
+        expect(linhas, "linhas do botão do topo a 320 px").toBe(1);
+      }
+      await page.addStyleTag({ content: "* { letter-spacing: .12em !important; word-spacing: .16em !important; line-height: 1.5 !important } p { margin-bottom: 2em !important }" });
+      for (const width of [320, 360, 390, 768, 800, 1024, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(sobra, `px de rolagem lateral a ${width} px`).toBe(0);
+      }
+    });
+  }
+});
+
 // L-13 (C6): endereço que não existe recebe a página 404 da VEB, com saída para as 2 personas e o início.
 test.describe("Página 404", () => {
   for (const caminho of ["/endereco-que-nao-existe", "/quero-carregar/pasta/que/nao/existe.html"]) {
