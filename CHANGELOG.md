@@ -3,7 +3,7 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [7.4.12] — 2026-12-25
-- Falhas tratadas (C6 do MVP): sem JavaScript, ou se um script não carregar por causa da rede, a página não fica mais em "Carregando ofertas...". Ela avisa, leva à plataforma, esconde a busca e o "ver mais" e deixa o menu do celular aberto.
+- Falhas tratadas (C6 do MVP): sem JavaScript, ou se um script não carregar por causa da rede, a página não fica mais em "Carregando ofertas...". Ela avisa, esconde a busca e o "ver mais" e deixa o menu do celular aberto.
 - Teste novo: `tests/falha-dos-scripts.spec.mjs`. `?v=` de `components.css` sobe para 7.4.12.
 
 ## [7.4.11] — 2026-12-25

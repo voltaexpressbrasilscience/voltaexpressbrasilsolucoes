@@ -1626,11 +1626,6 @@ html:not(.js) .menu-toggle {
   display: none;
 }
 
-.offers-empty a {
-  color: var(--color-primary);
-  text-decoration: underline;
-}
-
 @media (max-width: 960px) {
   html:not(.js) .site-header {
     position: static;

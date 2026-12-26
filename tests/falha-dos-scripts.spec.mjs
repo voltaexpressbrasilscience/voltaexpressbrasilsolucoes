@@ -19,7 +19,8 @@ async function menuUtilizavel(page) {
 async function avisaNaLista(page, p) {
   const aviso = page.locator(`${p.lista} .sem-js`);
   await expect(aviso).toBeVisible();
-  await expect(aviso.getByRole("link")).toHaveAttribute("href", "https://voltaexpress.com.br/");
+  await expect(page.locator(`${p.lista} .offer-card`)).toHaveCount(0); // o aviso e a lista nunca aparecem juntos
+  await expect(page.locator(".notice a")).toBeVisible(); // a saída para a plataforma, logo acima
   await expect(page.getByText("Carregando ofertas...")).toBeHidden();
   await expect(page.locator(p.busca)).toBeHidden();
   await expect(page.locator("#load-more-btn")).toBeHidden();
