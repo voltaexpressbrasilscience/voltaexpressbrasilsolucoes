@@ -1712,4 +1712,11 @@ html:not(.js) .menu-toggle {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+
+  /* A regra acima dá uma transição a tudo, até à visibilidade que os links herdam do menu:
+     no clique eles ainda estavam escondidos e recusavam o foco do Tab. */
+  .site-nav,
+  .site-nav * {
+    transition: none !important;
+  }
 }

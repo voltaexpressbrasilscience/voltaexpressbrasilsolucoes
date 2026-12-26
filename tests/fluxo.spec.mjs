@@ -100,8 +100,9 @@ test.describe("Menu no celular", () => {
     });
   }
 
-  test("o menu recebe o foco no mesmo instante em que abre", async ({ page, isMobile }) => {
+  for (const movimento of ["no-preference", "reduce"]) test(`o menu recebe o foco no mesmo instante em que abre (movimento: ${movimento})`, async ({ page, isMobile }) => {
     test.skip(!isMobile, "o botão do menu só aparece no celular");
+    await page.emulateMedia({ reducedMotion: movimento });
     await page.goto("/");
     // Clique e Tab sem nenhum quadro no meio, como num aparelho lento.
     const focou = await page.evaluate(() => {

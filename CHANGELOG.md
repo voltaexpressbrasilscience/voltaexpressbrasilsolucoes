@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.22] — 2026-12-26
+- Acessibilidade: com "reduzir movimento" ligado, o menu do celular também aceita o Tab no mesmo instante em que abre.
+- Teste: o menu recebe o foco ao abrir, com e sem movimento reduzido. `?v=` de `components.css` sobe para 7.4.22.
+
 ## [7.4.21] — 2026-12-26
 - Mais 5 fotos com marca d'água de banco de imagens, que nenhuma página usa, saem da publicação (`_config.yml`). Continuam no repositório. As páginas não mudam, então nenhum `?v=` sobe.
 
