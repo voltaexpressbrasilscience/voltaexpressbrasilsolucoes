@@ -1,27 +1,40 @@
-// Quatro fotos têm marca d'água de banco de imagens. Sem licença, não aparecem no site nem são publicadas.
+// Os cards usam só desenhos nossos. As fotos antigas, sem licença confirmada, não aparecem no site nem são publicadas.
 import { test, expect } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
-const FOTOS = ["caminhao-azul-1", "caminhao-frota-4", "caminhao-laranja-3", "deposito-2"];
-const ler = (arq) => readFileSync(new URL(`../${arq}`, import.meta.url), "utf8");
+const FOTOS = [
+  "caminhao-azul-1", "caminhao-frota-frigorifico-2", "caminhao-laranja-3", "caminhao-frota-4", "caminhao-preto-5", "caminhao-azul-6", "caminhao-amarelo-8",
+  "caminhao-caixas-1", "caminhao-caixas-2", "caminhao-caixas-3", "caminhao-caixas-4", "caminhao-caixas-5", "deposito-1", "deposito-2", "deposito-3", "deposito-4",
+];
+const PASTAS = ["quero-transportar/assets/embarcador/buscar-caminhao", "quero-carregar/assets/transportador/buscar-carga"];
+const ler = (arq) => readFileSync(new URL(`../${arq}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const ehFoto = (arq) => FOTOS.some((f) => arq.startsWith(`${f}-`) || arq.startsWith(`${f}.`));
 
-test.beforeEach(({ isMobile }) => test.skip(isMobile, "não depende da tela"));
-
-test("nenhuma página usa as fotos com marca d'água, e o _config.yml as deixa fora", () => {
+test("nenhuma página usa as fotos antigas, e o _config.yml deixa todas fora", ({ isMobile }) => {
+  test.skip(isMobile, "não depende da tela");
   const site = ["index.html", "404.html", "quero-carregar/index.html", "quero-transportar/index.html", "quero-carregar/cargas.js", "quero-transportar/viagens.js"].map(ler).join("\n");
-  const fora = ler("_config.yml");
-  for (const f of FOTOS) {
-    expect(site, f).not.toMatch(new RegExp(`${f}[-.]`));
-    expect(fora, f).toMatch(new RegExp(`^  - quero-.*/${f}\\.jpg$`, "m"));
-    expect(fora, f).toMatch(new RegExp(`^  - quero-.*/${f}-400\\.webp$`, "m"));
-  }
+  for (const f of FOTOS) expect(site, f).not.toMatch(new RegExp(`/${f}[-.]`));
+  const fora = new Set(ler("_config.yml").split("\n").map((l) => l.replace(/^ {2}- /, "")));
+  const arquivos = PASTAS.flatMap((p) => readdirSync(new URL(`../${p}`, import.meta.url)).filter(ehFoto).map((a) => `${p}/${a}`));
+  expect(arquivos.length).toBe(47);
+  expect(arquivos.filter((a) => !fora.has(a))).toEqual([]);
 });
 
-for (const [pagina, desenhos] of [["quero-transportar", 3], ["quero-carregar", 1]]) {
-  test(`${pagina}: os desenhos carregam`, async ({ request }) => {
-    const dados = ler(pagina === "quero-carregar" ? "quero-carregar/cargas.js" : "quero-transportar/viagens.js");
-    const usados = new Set([...dados.matchAll(/"\.\/(assets\/[^"]*desenho-[^"]+\.svg)"/g)].map((m) => m[1]));
-    expect(usados.size).toBe(desenhos);
-    for (const u of usados) expect((await request.get(`/${pagina}/${u}`)).headers()["content-type"]).toContain("image/svg+xml");
+const VEICULO = { Vans: "van", VUC: "van", "3/4": "caminhao-azul", Toco: "caminhao-azul", Truck: "caminhao-azul", "Truck Baú": "caminhao-bau", "Truck Sider": "caminhao-bau", Refrigerado: "caminhao-bau" };
+
+for (const [pagina, total] of [["quero-transportar", 22], ["quero-carregar", 10]]) {
+  test(`${pagina}: todo card tem um desenho que carrega e combina com o tipo`, async ({ page }) => {
+    await page.goto(`/${pagina}/`);
+    const cards = await page.evaluate(() => (typeof viagensDisponiveis === "undefined" ? allCardsData : viagensDisponiveis).map((c) => ({ tipo: c.categoria, imagem: c.imagem })));
+    expect(cards.length).toBe(total);
+    for (const { tipo, imagem } of cards) {
+      expect(imagem).toMatch(/\/desenho-[a-z-]+\.svg$/);
+      if (tipo) expect(imagem, tipo).toContain(`desenho-${VEICULO[tipo] ?? "carreta-laranja"}.svg`);
+    }
+    for (const u of new Set(cards.map((c) => c.imagem))) {
+      const r = await page.request.get(`/${pagina}/${u}`);
+      expect(r.status(), u).toBe(200);
+      expect(r.headers()["content-type"]).toContain("image/svg+xml");
+    }
   });
 }

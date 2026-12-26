@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Sofá, geladeira, luminária e caixas de mudança. Desenho da Volta Express Brasil. -->
+  <path fill="#fdebdf" d="M0 0h400v300H0z"/><path fill="#f6d5c1" d="M0 206h400v10H0z"/><path fill="#d9a679" d="M0 216h400v84H0z"/><path stroke="#c98d55" stroke-width="3" d="M0 244h400M0 272h400"/>
+  <path fill="#dbeafe" d="M34 52h72v76H34z"/><path stroke="#fff" stroke-width="6" fill="none" d="M34 52h72v76H34zM70 52v76M34 90h72"/>
+  <ellipse cx="206" cy="250" rx="170" ry="7" fill="#1e293b" opacity=".25"/>
+  <path fill="#e2e8f0" d="M44 104h66v142H44z"/><path fill="#cbd5e1" d="M44 150h66v4H44zM44 238h66v8H44z"/><path fill="#64748b" d="M98 122h5v20h-5zM98 164h5v32h-5z"/>
+  <path fill="#0b3a9e" d="M134 160q0-14 14-14h102q14 0 14 14v44H134z"/><path fill="#104ac8" d="M122 186q0-10 11-10t11 10v14h110v-14q0-10 11-10t11 10v48H122z"/><path fill="#3f6fd8" d="M146 192h50v18h-50zM202 192h50v18h-50z"/><path fill="#5c3a1c" d="M130 234h10v12h-10zM258 234h10v12h-10z"/>
+  <path fill="#e0ad7a" d="M292 194h70v52h-70z"/><path fill="#c98d55" d="M292 240h70v6h-70z"/><path fill="#f3d3b0" d="M322 194h11v52h-11z"/><path fill="#e0ad7a" d="M300 148h54v44h-54z"/><path fill="#c98d55" d="M300 187h54v5h-54z"/><path fill="#f3d3b0" d="M322 148h10v44h-10z"/>
+  <path fill="#475569" d="M275 96h5v132h-5z"/><path fill="#fe5b3d" d="M264 70h27l12 32h-51z"/>
+</svg>

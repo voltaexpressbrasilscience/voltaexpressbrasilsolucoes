@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Van branca de entrega na cidade. Desenho da Volta Express Brasil. -->
+  <path fill="#dbeafe" d="M0 0h400v300H0z"/><path fill="#c3d3ea" d="M0 118h46v108H0zM58 84h52v142H58zM124 130h60v96h-60zM214 100h44v126h-44zM268 70h50v156h-50zM332 122h68v104h-68z"/><path fill="#e8f0fb" d="M68 98h12v12H68zM88 98h12v12H88zM68 122h12v12H68zM88 122h12v12H88zM278 84h12v12h-12zM298 84h12v12h-12zM278 108h12v12h-12zM298 108h12v12h-12zM346 136h14v12h-14zM372 136h14v12h-14zM10 132h12v12H10z"/>
+  <path fill="#475569" d="M0 226h400v74H0z"/><path fill="#94a3b8" d="M0 226h400v5H0z"/>
+  <path stroke="#f8fafc" stroke-width="5" stroke-dasharray="38 26" d="M-10 264h420"/>
+  <ellipse cx="202" cy="231" rx="112" ry="6" fill="#1e293b" opacity=".35"/>
+  <path fill="#f8fafc" d="M98 210V124q0-14 14-14h118q16 0 26 12l28 36 20 8q8 3 8 13v31z"/>
+  <path fill="#e2e8f0" d="M98 190h214v20H98z"/><path fill="#fe5b3d" d="M98 168h136v10H98z"/>
+  <path fill="#93b4f0" d="M228 122h6q8 0 13 6l24 31h-43z"/><path stroke="#94a3b8" stroke-width="3" d="M218 114v94M160 114v52"/>
+  <path fill="#475569" d="M226 172h13v4h-13zM204 172h9v4h-9z"/><path fill="#fff1c2" d="M301 177h11v12h-11z"/><path fill="#d9431f" d="M98 172h6v16h-6z"/><path fill="#94a3b8" d="M94 206h222v8H94z"/>
+  <circle cx="142" cy="213" r="18" fill="#1e293b"/><circle cx="142" cy="213" r="9.4" fill="#cbd5e1"/><circle cx="142" cy="213" r="3.2" fill="#475569"/>
+  <circle cx="272" cy="213" r="18" fill="#1e293b"/><circle cx="272" cy="213" r="9.4" fill="#cbd5e1"/><circle cx="272" cy="213" r="3.2" fill="#475569"/>
+</svg>

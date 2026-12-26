@@ -18,7 +18,6 @@ const viagensDisponiveis = [
     volume: "6m³",
     categoria: "Vans",
     descricao: "Ideal para entregas rápidas e percursos urbanos.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-caminhao-azul.svg",
   },
   {
     id: 2,
@@ -32,8 +31,6 @@ const viagensDisponiveis = [
     volume: "40m³",
     categoria: "Truck",
     descricao: "Rota frequente.",
-    imagem:
-      "./assets/embarcador/buscar-caminhao/caminhao-frota-frigorifico-2-400.webp",
   },
   {
     id: 3,
@@ -47,7 +44,6 @@ const viagensDisponiveis = [
     volume: "90m³",
     categoria: "Carreta Sider",
     descricao: "Grande capacidade de volume e carga protegida.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-carreta-laranja.svg",
   },
   {
     id: 4,
@@ -61,7 +57,6 @@ const viagensDisponiveis = [
     volume: "25m³",
     categoria: "Toco",
     descricao: "Especialista em logística regional e carga seca.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-frota.svg",
   },
   {
     id: 5,
@@ -75,7 +70,6 @@ const viagensDisponiveis = [
     volume: "120m³",
     categoria: "Bitrem",
     descricao: "Longas distâncias com máxima capacidade.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-preto-5-400.webp",
   },
   {
     id: 6,
@@ -89,7 +83,6 @@ const viagensDisponiveis = [
     volume: "15m³",
     categoria: "3/4",
     descricao: "Retorno programado com custo reduzido.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-azul-6-400.webp",
   },
   {
     id: 7,
@@ -103,7 +96,6 @@ const viagensDisponiveis = [
     volume: "30m³",
     categoria: "Refrigerado",
     descricao: "Ideal para alimentos e cargas sensíveis.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-amarelo-8-400.webp",
   },
   {
     id: 8,
@@ -117,7 +109,6 @@ const viagensDisponiveis = [
     volume: "18m³",
     categoria: "VUC",
     descricao: "Acesso livre em zonas urbanas restritas.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-caminhao-azul.svg",
   },
   {
     id: 9,
@@ -131,8 +122,6 @@ const viagensDisponiveis = [
     volume: "50m³",
     categoria: "Truck Baú",
     descricao: "Transporte fluvial e rodoviário integrado.",
-    imagem:
-      "./assets/embarcador/buscar-caminhao/caminhao-frota-frigorifico-2-400.webp",
   },
   {
     id: 10,
@@ -146,7 +135,6 @@ const viagensDisponiveis = [
     volume: "20m³",
     categoria: "Toco",
     descricao: "Agilidade no eixo central do país.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-carreta-laranja.svg",
   },
   {
     id: 11,
@@ -160,7 +148,6 @@ const viagensDisponiveis = [
     volume: "35m³",
     categoria: "Truck",
     descricao: "Atendimento diário no litoral sudeste.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-frota.svg",
   },
   {
     id: 12,
@@ -174,7 +161,6 @@ const viagensDisponiveis = [
     volume: "100m³",
     categoria: "Granelero",
     descricao: "Especialista em escoamento de safra.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-preto-5-400.webp",
   },
   {
     id: 13,
@@ -188,7 +174,6 @@ const viagensDisponiveis = [
     volume: "12m³",
     categoria: "3/4",
     descricao: "Transporte fracionado com segurança.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-azul-6-400.webp",
   },
   {
     id: 14,
@@ -202,7 +187,6 @@ const viagensDisponiveis = [
     volume: "22m³",
     categoria: "Toco",
     descricao: "Conexão rápida entre capitais do nordeste.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-amarelo-8-400.webp",
   },
   {
     id: 15,
@@ -216,7 +200,6 @@ const viagensDisponiveis = [
     volume: "85m³",
     categoria: "Carreta",
     descricao: "Transporte interestadual de longa distância.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-caminhao-azul.svg",
   },
   {
     id: 16,
@@ -230,8 +213,6 @@ const viagensDisponiveis = [
     volume: "16m³",
     categoria: "VUC",
     descricao: "Distribuição regional eficiente.",
-    imagem:
-      "./assets/embarcador/buscar-caminhao/caminhao-frota-frigorifico-2-400.webp",
   },
   {
     id: 17,
@@ -245,7 +226,6 @@ const viagensDisponiveis = [
     volume: "45m³",
     categoria: "Truck Sider",
     descricao: "Ideal para paletizados e carga seca.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-carreta-laranja.svg",
   },
   {
     id: 18,
@@ -259,7 +239,6 @@ const viagensDisponiveis = [
     volume: "28m³",
     categoria: "Toco",
     descricao: "Conexão rápida no Triângulo Mineiro.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-frota.svg",
   },
   {
     id: 19,
@@ -273,7 +252,6 @@ const viagensDisponiveis = [
     volume: "24m³",
     categoria: "VUC",
     descricao: "Entregas pontuais no litoral nordestino.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-preto-5-400.webp",
   },
   {
     id: 20,
@@ -287,7 +265,6 @@ const viagensDisponiveis = [
     volume: "70m³",
     categoria: "Truck",
     descricao: "Rota consolidada no coração do Brasil.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-azul-6-400.webp",
   },
   {
     id: 21,
@@ -301,7 +278,6 @@ const viagensDisponiveis = [
     volume: "10m³",
     categoria: "Vans",
     descricao: "Fretes curtos e urgentes.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-amarelo-8-400.webp",
   },
   {
     id: 22,
@@ -315,6 +291,24 @@ const viagensDisponiveis = [
     volume: "110m³",
     categoria: "Bitrem Sider",
     descricao: "Logística industrial de alta performance.",
-    imagem: "./assets/embarcador/buscar-caminhao/desenho-caminhao-azul.svg",
   },
 ];
+
+// 2. A imagem sai do tipo do veículo: o desenho combina com o selo do card.
+const pastaDesenhos = "./assets/embarcador/buscar-caminhao/";
+const desenhoPorTipo = {
+  "Vans": "desenho-van.svg",
+  "VUC": "desenho-van.svg",
+  "3/4": "desenho-caminhao-azul.svg",
+  "Toco": "desenho-caminhao-azul.svg",
+  "Truck": "desenho-caminhao-azul.svg",
+  "Truck Baú": "desenho-caminhao-bau.svg",
+  "Truck Sider": "desenho-caminhao-bau.svg",
+  "Refrigerado": "desenho-caminhao-bau.svg",
+  "Carreta": "desenho-carreta-laranja.svg",
+  "Carreta Sider": "desenho-carreta-laranja.svg",
+  "Granelero": "desenho-carreta-laranja.svg",
+  "Bitrem": "desenho-carreta-laranja.svg",
+  "Bitrem Sider": "desenho-carreta-laranja.svg",
+};
+viagensDisponiveis.forEach((v) => { v.imagem = pastaDesenhos + desenhoPorTipo[v.categoria]; });

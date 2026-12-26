@@ -14,7 +14,7 @@ const allCardsData = [
         peso: "500 kg",
         volume: "6 m³",
         unidades: "12",
-        imagem: "./assets/transportador/buscar-carga/caminhao-caixas-1-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-deposito.svg",
     },
     {
         id: 2,
@@ -26,7 +26,7 @@ const allCardsData = [
         peso: "800 kg",
         volume: "4 m³",
         unidades: "10",
-        imagem: "./assets/transportador/buscar-carga/caminhao-caixas-2-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-deposito.svg",
     },
     {
         id: 3,
@@ -38,7 +38,7 @@ const allCardsData = [
         peso: "1.500 kg",
         volume: "2.5 m³",
         unidades: "22",
-        imagem: "./assets/transportador/buscar-carga/caminhao-caixas-3-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-sacas.svg",
     },
     {
         id: 4,
@@ -50,7 +50,7 @@ const allCardsData = [
         peso: "350 kg",
         volume: "3 m³",
         unidades: "9",
-        imagem: "./assets/transportador/buscar-carga/caminhao-caixas-4-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-deposito.svg",
     },
     {
         id: 5,
@@ -62,7 +62,7 @@ const allCardsData = [
         peso: "200kg",
         volume: "1.5 m³",
         unidades: "14",
-        imagem: "./assets/transportador/buscar-carga/caminhao-caixas-5-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-deposito.svg",
     },
     {
         id: 6,
@@ -74,7 +74,7 @@ const allCardsData = [
         peso: "2.500 kg",
         volume: "5m³",
         unidades: "12",
-        imagem: "./assets/transportador/buscar-carga/deposito-1-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-construcao.svg",
     },
     {
         id: 7,
@@ -98,7 +98,7 @@ const allCardsData = [
         peso: "3.750kg",
         volume: "12m³",
         unidades: "34",
-        imagem: "./assets/transportador/buscar-carga/deposito-3-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-mudanca.svg",
     },
     {
         id: 9,
@@ -110,7 +110,7 @@ const allCardsData = [
         peso: "400kg",
         volume: "3m³",
         unidades: "7",
-        imagem: "./assets/transportador/buscar-carga/deposito-4-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-deposito.svg",
     },
     {
         id: 10,
@@ -122,6 +122,6 @@ const allCardsData = [
         peso: "10.000 kg",
         volume: "20 m³",
         unidades: "50",
-        imagem: "./assets/transportador/buscar-carga/caminhao-caixas-1-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-sacas.svg",
     },
 ];
