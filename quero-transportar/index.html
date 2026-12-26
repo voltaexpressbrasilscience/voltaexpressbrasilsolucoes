@@ -46,14 +46,18 @@
   }
   </script>
 
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    // Se um script da página não carregar, ela passa a valer como sem JavaScript (ver "sem-js" no components.css).
+    addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("js"); }, true);
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
 
   <link rel="stylesheet" href="../shared/tokens.css?v=7.4.8" />
-  <link rel="stylesheet" href="../shared/components.css?v=7.4.11" />
+  <link rel="stylesheet" href="../shared/components.css?v=7.4.12" />
   <link rel="stylesheet" href="./style.css?v=7.0.0" />
 
   <link rel="apple-touch-icon" sizes="180x180" href="./public/apple-touch-icon.png" />
@@ -170,17 +174,18 @@
           <a href="https://voltaexpress.com.br/">Ver ofertas na plataforma</a>
         </p>
 
-        <div class="search">
+        <div class="search so-com-js">
           <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-search"></use></svg>
           <label class="sr-only" for="search-input">Buscar caminhão por cidade ou tipo de veículo</label>
           <input type="search" id="search-input" placeholder="Para onde você quer transportar? (Ex: São Paulo, Sider, Van...)" autocomplete="off" />
         </div>
 
         <div class="offers" id="services-content" aria-live="polite">
-          <p class="offers-empty">Carregando ofertas...</p>
+          <p class="offers-empty so-com-js">Carregando ofertas...</p>
+          <p class="offers-empty sem-js">Os exemplos não carregaram. Recarregue a página ou <a href="https://voltaexpress.com.br/">veja as ofertas na plataforma</a>.</p>
         </div>
 
-        <div class="offers-more">
+        <div class="offers-more so-com-js">
           <button id="load-more-btn" class="btn btn-outline" type="button">Ver mais viagens</button>
           <p id="all-loaded-msg" class="offers-end" hidden>Isso é tudo! Todas as viagens foram exibidas.</p>
         </div>

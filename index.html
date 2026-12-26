@@ -54,7 +54,11 @@
   </script>
 
   <!-- Marca a página como "JS ativo" antes da pintura: habilita as animações de entrada -->
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    // Se um script da página não carregar, ela passa a valer como sem JavaScript (ver "sem-js" no components.css).
+    addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("js"); }, true);
+  </script>
 
   <!-- Uma família de fonte (Poppins 400/600/700), sem @import em cadeia -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -63,7 +67,7 @@
 
   <!-- Ícones com versão fixa, carregados sem bloquear a primeira pintura -->
   <link rel="stylesheet" href="./shared/tokens.css?v=7.4.8" />
-  <link rel="stylesheet" href="./shared/components.css?v=7.4.11" />
+  <link rel="stylesheet" href="./shared/components.css?v=7.4.12" />
   <link rel="stylesheet" href="./style.css?v=7.0.0" />
 
   <link rel="apple-touch-icon" sizes="180x180" href="./public/apple-touch-icon.png" />

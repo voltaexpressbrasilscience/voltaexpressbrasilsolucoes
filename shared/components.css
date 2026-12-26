@@ -1618,6 +1618,61 @@ body.has-modal {
   overflow: hidden;
 }
 
+/* --- Sem JavaScript, ou com um script que não carregou (C6) ---
+   Some o que só funciona com JS; o menu do celular fica aberto, abaixo do topo. */
+.js .sem-js,
+html:not(.js) .so-com-js,
+html:not(.js) .menu-toggle {
+  display: none;
+}
+
+.offers-empty a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  html:not(.js) .site-header {
+    position: static;
+    height: auto;
+  }
+
+  html:not(.js) {
+    --header-h: 0px; /* o topo deixa de flutuar: não precisa reservar espaço */
+  }
+
+  html:not(.js) .header-inner {
+    height: auto;
+    padding-block: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  html:not(.js) .site-nav {
+    position: static;
+    order: 3;
+    flex-basis: 100%;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    border-bottom: 0;
+    box-shadow: none;
+    transition: none;
+  }
+
+  html:not(.js) .site-nav ul {
+    flex-flow: row wrap;
+    padding: 0;
+  }
+
+  html:not(.js) .site-nav a {
+    width: auto;
+    min-height: var(--tap);
+    padding: 0 0.6rem;
+    border-bottom: 0;
+    font-size: 1rem;
+  }
+}
+
 /* --- 16. Animação de entrada (progressiva) ---
    O conteúdo nasce VISÍVEL. Só com JS ativo e sem "reduzir movimento" os blocos
    marcados com [data-reveal] começam ocultos e aparecem ao entrar na tela.
