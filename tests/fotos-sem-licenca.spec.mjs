@@ -58,3 +58,23 @@ for (const [pagina, total] of [["quero-transportar", 22], ["quero-carregar", 10]
     }
   });
 }
+
+// Exemplo não pode passar por anúncio de verdade.
+for (const [pagina, lista, total] of [["quero-transportar", "#services-content", 22], ["quero-carregar", "#cargas-list", 10]]) {
+  test(`${pagina}: todo card diz que é exemplo, sem selo nem data`, async ({ page }) => {
+    await page.goto(`/${pagina}/`);
+    const mais = page.locator("#load-more-btn"), cards = page.locator(`${lista} .offer-card`);
+    while (await mais.isVisible()) await mais.click();
+    await expect(cards).toHaveCount(total);
+    for (const texto of await cards.allInnerTexts()) {
+      expect(texto).toMatch(/exemplo/i);
+      expect(texto).not.toMatch(/verificad|\d{2}\/\d{2}/i);
+    }
+    const links = await cards.locator("a.btn-whatsapp").evaluateAll((as) => as.map((a) => decodeURIComponent(a.href)));
+    for (const l of links) expect(l).toContain("o exemplo de");
+    const etiquetas = await cards.evaluateAll((cs) => cs.map((c) => [...c.querySelectorAll(".offer-tag")].map((e) => e.getBoundingClientRect())).filter(([a, b]) => b && a.right > b.left));
+    expect(etiquetas).toEqual([]);
+    await cards.first().locator("[data-route]").click();
+    await expect(page.locator("#route-modal")).toContainText("Exemplo");
+  });
+}

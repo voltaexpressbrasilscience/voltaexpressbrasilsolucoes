@@ -51,6 +51,7 @@ Cada decisão tem contexto, escolha e consequência. Mudou de ideia? Acrescente 
 ## D12 — Mural rotulado como "Exemplos ilustrativos"
 - **Decisão:** selo acima da busca, com link para as ofertas reais na plataforma. Títulos, números e depoimentos foram mantidos (revisão de conteúdo fica no backlog).
 - **Consequência:** expectativa honesta sem mudar a mensagem nesta versão.
+- **Atualização (v7.4.23):** cada cartão também diz "Exemplo", sem "Verificado" e sem data.
 
 ## D13 — Rodapé único, sem links mortos
 - **Decisão:** mesmo rodapé nas 3 páginas: navegação, contato (e-mail e WhatsApp) e redes. Saem os links `#` (Privacidade, Termos, CNAE/MEI), o telefone de exemplo e a menção "learnTECH Ecosystem".

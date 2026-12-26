@@ -10,7 +10,7 @@ let filteredData = [];
 
 /** Mensagem de WhatsApp que identifica a carga para o atendimento. */
 const mensagemCarga = (carga) =>
-  `Olá! Vi no site do Volta Express a carga "${carga.titulo}" de ${carga.origem} para ${carga.destino} e tenho interesse.`;
+  `Olá! Vi no site do Volta Express o exemplo de carga "${carga.titulo}" de ${carga.origem} para ${carga.destino} e quero cargas assim.`;
 
 /* --- Card de carga (dados escapados; sem onclick inline) --- */
 function createCardHTML(carga) {
@@ -19,6 +19,7 @@ function createCardHTML(carga) {
     <article class="offer-card">
       <div class="offer-media">
         <img src="${e(carga.imagem)}" alt="" width="400" height="300" loading="lazy" decoding="async" />
+        <span class="offer-tag offer-tag--exemplo">Exemplo</span>
       </div>
       <div class="offer-body">
         <h3>${e(carga.titulo)}</h3>
@@ -27,7 +28,6 @@ function createCardHTML(carga) {
           <span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-map"></use></svg> Para: ${e(carga.destino)}</span>
         </p>
         <ul class="offer-specs">
-          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-calendar"></use></svg> ${e(carga.data)}</li>
           <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-package"></use></svg> ${e(carga.peso)}</li>
           <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-cube"></use></svg> ${e(carga.volume)}</li>
           <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-layer"></use></svg> ${e(carga.unidades)} un</li>
@@ -38,7 +38,7 @@ function createCardHTML(carga) {
             <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-map-alt"></use></svg> Ver Trajeto
           </button>
           <a href="${VEB.waLink(mensagemCarga(carga))}" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Carregar Agora
+            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Falar no WhatsApp
           </a>
         </div>
       </div>
@@ -84,7 +84,6 @@ function openRoute(id, trigger) {
   document.getElementById("route-modal-title").textContent = carga.titulo;
   document.getElementById("route-modal-route").textContent = `${carga.origem} → ${carga.destino}`;
   document.getElementById("route-modal-valor").textContent = carga.valor;
-  document.getElementById("route-modal-data").textContent = carga.data;
   document.getElementById("route-modal-peso").textContent = carga.peso;
   document.getElementById("route-modal-unidades").textContent = `${carga.unidades} un`;
   document.getElementById("route-modal-cta").href = VEB.waLink(mensagemCarga(carga));

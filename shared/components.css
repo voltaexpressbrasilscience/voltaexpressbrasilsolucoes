@@ -829,6 +829,14 @@ h3 {
   text-transform: uppercase;
 }
 
+.offer-tag--exemplo {
+  left: auto;
+  right: 12px;
+  background: #fff;
+  color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
 .offer-body {
   display: flex;
   flex-direction: column;

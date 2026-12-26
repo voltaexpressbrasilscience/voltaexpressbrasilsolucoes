@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.23] — 2026-12-26
+- Cada cartão do mural diz "Exemplo". Saem o selo "Verificado" e as datas vencidas, do cartão e do detalhe do trajeto. O botão passa a "Falar no WhatsApp", e a mensagem diz que a pessoa viu um exemplo.
+- "Tenho caminhão": os cartões mudam de ordem, para dois desenhos iguais não ficarem lado a lado. O tipo "Granelero" vira "Graneleiro", e um tipo sem desenho próprio usa o caminhão comum.
+- Teste: todo cartão tem a etiqueta e nenhum traz selo ou data. `?v=` de `components.css`, `viagens.js`, `cargas.js` e dos dois `script.js` sobe para 7.4.23.
+
 ## [7.4.22] — 2026-12-26
 - Acessibilidade: com "reduzir movimento" ligado, o menu do celular também aceita o Tab no mesmo instante em que abre.
 - Teste: o menu recebe o foco ao abrir, com e sem movimento reduzido. `?v=` de `components.css` sobe para 7.4.22.

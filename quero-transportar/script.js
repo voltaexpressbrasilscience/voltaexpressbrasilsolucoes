@@ -10,7 +10,7 @@ let exibidas = 0;
 
 /** Mensagem de WhatsApp que identifica o veículo para o atendimento. */
 const mensagemViagem = (viagem) =>
-  `Olá! Vi no site do Volta Express o veículo "${viagem.nome}" (${viagem.categoria}) de ${viagem.origem} para ${viagem.destino} e quero transportar minha carga.`;
+  `Olá! Vi no site do Volta Express o exemplo de ${viagem.categoria} de ${viagem.origem} para ${viagem.destino} e quero transportar minha carga.`;
 
 /* --- Card de veículo (dados escapados; sem onclick inline) --- */
 function createCardHTML(viagem) {
@@ -20,6 +20,7 @@ function createCardHTML(viagem) {
       <div class="offer-media">
         <img src="${e(viagem.imagem)}" alt="" width="400" height="300" loading="lazy" decoding="async" />
         <span class="offer-tag">${e(viagem.categoria)}</span>
+        <span class="offer-tag offer-tag--exemplo">Exemplo</span>
       </div>
       <div class="offer-body">
         <h3>${e(viagem.nome)}</h3>
@@ -28,10 +29,8 @@ function createCardHTML(viagem) {
           <span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-map"></use></svg> Para: ${e(viagem.destino)}</span>
         </p>
         <ul class="offer-specs">
-          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-calendar"></use></svg> ${e(viagem.data)}</li>
           <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-package"></use></svg> ${e(viagem.capacidade)}</li>
           <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-cube"></use></svg> ${e(viagem.volume)}</li>
-          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-check-shield"></use></svg> Verificado</li>
         </ul>
         <p class="offer-desc">${e(viagem.descricao)}</p>
         <div class="offer-actions">
@@ -39,7 +38,7 @@ function createCardHTML(viagem) {
             <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-map-alt"></use></svg> Ver Trajeto
           </button>
           <a href="${VEB.waLink(mensagemViagem(viagem))}" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Transportar Agora
+            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Falar no WhatsApp
           </a>
         </div>
       </div>
@@ -84,10 +83,9 @@ function abrirTrajeto(id, trigger) {
   const modal = document.getElementById("route-modal");
   if (!viagem || !modal) return;
 
-  document.getElementById("route-modal-categoria").textContent = viagem.categoria;
+  document.getElementById("route-modal-categoria").textContent = `Exemplo · ${viagem.categoria}`;
   document.getElementById("route-modal-title").textContent = viagem.nome;
   document.getElementById("route-modal-route").textContent = `${viagem.origem} → ${viagem.destino}`;
-  document.getElementById("route-modal-data").textContent = viagem.data;
   document.getElementById("route-modal-capacidade").textContent = viagem.capacidade;
   document.getElementById("route-modal-volume").textContent = viagem.volume;
   document.getElementById("route-modal-veiculo").textContent = viagem.categoria;
