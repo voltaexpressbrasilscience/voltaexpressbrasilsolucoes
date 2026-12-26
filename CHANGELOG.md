@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.26] — 2026-12-26
+- Os cartões mudam de ordem nas 2 páginas: dois desenhos iguais não ficam mais lado a lado, em 2 ou 3 colunas. "Alimentos não perecíveis" usa o desenho das sacas.
+- Teste: a ordem é conferida. `?v=` de `viagens.js` e `cargas.js` sobe para 7.4.26.
+
 ## [7.4.25] — 2026-12-26
 - Textos: saem números e promessas sem prova das 3 páginas ("+10k cargas", "24h", "100% Seguro", "Verificados", "bem avaliados", "Milhares de Fretes", "em minutos", "em tempo real") e recursos que a plataforma não tem (chat próprio, avaliações, propostas, acompanhamento da entrega). Entram frases que o produto cumpre.
 - A pergunta sobre verificação diz o que é conferido e o que não é.

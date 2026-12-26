@@ -51,6 +51,9 @@ for (const [pagina, total] of [["quero-transportar", 22], ["quero-carregar", 10]
       expect(imagem).toMatch(/\/desenho-[a-z-]+\.svg$/);
       if (tipo) expect(imagem, tipo).toContain(`desenho-${VEICULO[tipo] ?? "carreta-laranja"}.svg`);
     }
+    // Em 2 ou 3 colunas, vizinhos na lista ficam lado a lado.
+    const iguais = cards.map((c) => c.imagem).filter((img, i, todas) => i > 0 && img === todas[i - 1]);
+    expect(iguais, "desenhos iguais lado a lado").toEqual([]);
     for (const u of new Set(cards.map((c) => c.imagem))) {
       const r = await page.request.get(`/${pagina}/${u}`);
       expect(r.status(), u).toBe(200);
