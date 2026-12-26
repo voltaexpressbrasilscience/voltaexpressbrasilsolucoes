@@ -17,7 +17,7 @@ test.describe("Início", () => {
 
     await cards.first().click();
     await expect(page).toHaveURL(/\/quero-carregar\//);
-    await expect(page.locator("h1")).toContainText("Próxima Carga");
+    await expect(page.locator("h1")).toContainText("viagem de volta");
 
     await page.goBack();
     await cards.nth(1).click();

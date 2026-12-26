@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.28] — 2026-12-26
+- "Tenho caminhão": o título, um passo e o título das vantagens deixam de prometer carga certa.
+
 ## [7.4.27] — 2026-12-26
 - Textos: a frase do CPF repetido fica mais clara, o motivo da sugestão ganha um exemplo, e sai "no mesmo sentido", que nem toda busca confere.
 
