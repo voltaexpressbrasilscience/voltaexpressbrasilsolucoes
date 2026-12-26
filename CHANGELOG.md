@@ -12,7 +12,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões
 - Teste: o menu recebe o foco ao abrir, com e sem movimento reduzido. `?v=` de `components.css` sobe para 7.4.22.
 
 ## [7.4.21] — 2026-12-26
-- Mais 5 fotos com marca d'água de banco de imagens, que nenhuma página usa, saem da publicação (`_config.yml`). Continuam no repositório. As páginas não mudam, então nenhum `?v=` sobe.
+- Mais 5 fotos, que nenhuma página usa, saem da publicação (`_config.yml`). Continuam no repositório. As páginas não mudam, então nenhum `?v=` sobe.
 
 ## [7.4.20] — 2026-12-26
 - Todos os 32 cartões de exemplo usam desenhos nossos. Em "Tenho carga", o desenho sai do tipo do veículo: van, caminhão aberto, caminhão-baú ou carreta. Em "Tenho caminhão", sai da carga: caixas, sacas, material de construção ou mudança.
@@ -20,7 +20,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões
 - Teste: cada cartão tem um desenho que carrega e combina com o selo. `?v=` de `viagens.js` e `cargas.js` sobe para 7.4.20.
 
 ## [7.4.19] — 2026-12-26
-- Quatro fotos com marca d'água de banco de imagens dão lugar a desenhos nossos (SVG, de 2 a 3 KB cada), em 11 cartões de exemplo. As fotos continuam no repositório, mas saem da publicação (`_config.yml`).
+- Quatro fotos dão lugar a desenhos nossos (SVG, de 2 a 3 KB cada), em 11 cartões de exemplo. As fotos continuam no repositório, mas saem da publicação (`_config.yml`).
 - Teste novo: `tests/fotos-sem-licenca.spec.mjs`. `?v=` de `viagens.js` e `cargas.js` sobe para 7.4.19.
 
 ## [7.4.18] — 2026-12-26

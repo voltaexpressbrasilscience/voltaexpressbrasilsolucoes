@@ -1,4 +1,4 @@
-// Os cards usam só desenhos nossos. As fotos antigas, sem licença confirmada, não aparecem no site nem são publicadas.
+// Os cards usam só desenhos nossos. As fotos antigas não aparecem no site nem são publicadas.
 import { test, expect } from "@playwright/test";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
@@ -29,7 +29,7 @@ const SEM_USO = [
   "quero-transportar/assets/embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao.jpg",
 ];
 
-test("as 5 fotos sem uso, com marca d'água, ficam fora do site", ({ isMobile }) => {
+test("as 5 fotos sem uso ficam fora do site", ({ isMobile }) => {
   test.skip(isMobile, "não depende da tela");
   const site = ["index.html", "404.html", "quero-carregar/index.html", "quero-transportar/index.html", "quero-carregar/cargas.js", "quero-transportar/viagens.js"].map(ler).join("\n");
   const fora = new Set(ler("_config.yml").split("\n").map((l) => l.replace(/^ {2}- /, "").replaceAll('"', "")));

@@ -17,7 +17,7 @@ exclude:
   - playwright.config.mjs
   - test-results/
   - playwright-report/
-  # Fotos que saíram dos cards: ficam no repositório, mas fora do site enquanto não houver licença. Quatro têm marca d'água de banco de imagens.
+  # Imagens fora da publicação.
   - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-1-400.webp
   - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-1-736.webp
   - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-1.jpg
@@ -65,7 +65,7 @@ exclude:
   - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-preto-5-400.webp
   - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-preto-5-800.webp
   - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-preto-5.jpg
-  # Mais 5 com marca d'água de banco de imagens, que nenhuma página usa.
+  # Imagens fora da publicação.
   - assets/voltaexpressbrasil/Volta-Express-painel-1.jpg
   - assets/voltaexpressbrasil/Volta-Express-porto-1.jpg
   - assets/voltaexpressbrasil/caminhao-na-mecanica.jpg
