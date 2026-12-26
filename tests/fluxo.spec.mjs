@@ -247,6 +247,9 @@ test.describe("Botões do cartão", () => {
 
 // C8 (WCAG 1.4.12): com o espaço entre letras aumentado pela pessoa, a página não rola de lado.
 test.describe("Espaço entre letras aumentado", () => {
+  /** Em quantas linhas o texto do elemento aparece. */
+  const linhas = (e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size; };
+
   for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/", "/endereco-que-nao-existe"]) {
     test(`cabe na largura em ${caminho}`, async ({ page, isMobile }) => {
       test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
@@ -256,14 +259,26 @@ test.describe("Espaço entre letras aumentado", () => {
       if (await botao.count()) {
         await page.setViewportSize({ width: 320, height: 800 });
         await page.evaluate(() => document.fonts.ready);
-        const linhas = await botao.evaluate((b) => { const r = document.createRange(); r.selectNodeContents(b); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size; });
-        expect(linhas, "linhas do botão do topo a 320 px").toBe(1);
+        expect(await botao.evaluate(linhas), "linhas do botão do topo a 320 px").toBe(1);
+      }
+      // E o e-mail do rodapé, também.
+      const email = page.locator(".footer-contact .email");
+      if (await email.count()) for (const width of [320, 768, 800, 1024, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        expect(await email.evaluate(linhas), `linhas do e-mail a ${width} px`).toBe(1);
       }
       await page.addStyleTag({ content: "* { letter-spacing: .12em !important; word-spacing: .16em !important; line-height: 1.5 !important } p { margin-bottom: 2em !important }" });
       for (const width of [320, 360, 390, 768, 800, 1024, 1280]) {
         await page.setViewportSize({ width, height: 800 });
         const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(sobra, `px de rolagem lateral a ${width} px`).toBe(0);
+        // O e-mail do rodapé, quando não cabe, quebra só antes do @.
+        const partido = await page.locator(".footer-contact .email").evaluateAll((l) => l.some((e) => [...e.childNodes].some((n) => {
+          if (n.nodeType !== 3) return false;
+          const r = document.createRange(); r.selectNodeContents(n);
+          return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size > 1;
+        })));
+        expect(partido, `e-mail partido no meio a ${width} px`).toBe(false);
       }
     });
   }

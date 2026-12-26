@@ -3,7 +3,7 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [7.4.11] — 2026-12-25
-- Acessibilidade: com o espaço entre letras aumentado pela pessoa (WCAG 1.4.12), as páginas não rolam mais de lado. O botão do topo quebra em 2 linhas e o e-mail do rodapé quebra dentro da coluna.
+- Acessibilidade: com o espaço entre letras aumentado pela pessoa (WCAG 1.4.12), as páginas não rolam mais de lado. O botão do topo quebra em 2 linhas e o e-mail do rodapé quebra antes do @.
 - Testes: largura com o espaço aumentado, em 7 larguras.
 
 ## [7.4.10] — 2026-12-25

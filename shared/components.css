@@ -1302,7 +1302,7 @@ h3 {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(min-content, 1.2fr);
   gap: 2.5rem;
 }
 
@@ -1323,7 +1323,7 @@ h3 {
 }
 
 .footer-contact a {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .footer-links a,
@@ -1342,6 +1342,12 @@ h3 {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* O <wbr> do e-mail só funciona em texto corrido, não em flex */
+.footer-contact .email {
+  display: inline;
+  min-width: 0;
 }
 
 .footer-contact .bx {
@@ -1405,6 +1411,13 @@ h3 {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* No tablet, a coluna do contato tem a largura do e-mail inteiro, enquanto couber */
+@media (max-width: 1000px) {
+  .footer-grid {
+    grid-template-columns: minmax(min-content, 1.6fr) minmax(min-content, 1fr) auto;
+  }
 }
 
 @media (max-width: 760px) {
