@@ -4,9 +4,8 @@
    Menu, WhatsApp flutuante e animações ficam no shared/site.js.
    ========================================================================== */
 
-const PRIMEIRA_CARGA = 6; // múltiplo de 3 e 2: completa as linhas da grade no desktop e no tablet
 const CARDS_PER_STEP = 3;
-let visibleCount = PRIMEIRA_CARGA;
+let visibleCount = 0;
 let filteredData = [];
 
 /** Mensagem de WhatsApp que identifica a carga para o atendimento. */
@@ -71,7 +70,7 @@ function initSearch() {
     filteredData = allCardsData.filter((carga) =>
       [carga.origem, carga.destino, carga.titulo].some((campo) => campo.toLowerCase().includes(termo)),
     );
-    visibleCount = PRIMEIRA_CARGA;
+    visibleCount = VEB.primeirosCartoes();
     renderCargas();
   });
 }
@@ -97,6 +96,7 @@ function openRoute(id, trigger) {
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof allCardsData === "undefined") return;
   filteredData = [...allCardsData];
+  visibleCount = VEB.primeirosCartoes();
   renderCargas();
   initSearch();
 

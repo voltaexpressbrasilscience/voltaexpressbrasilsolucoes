@@ -82,12 +82,13 @@ for (const p of PERSONAS) {
       await page.goto(p.caminho);
     });
 
-    test("lista começa com 6 e o \"ver mais\" soma 3 até o fim", async ({ page }) => {
+    test("lista começa com 6 (3 no celular) e o \"ver mais\" soma 3 até o fim", async ({ page, isMobile }) => {
+      const inicio = isMobile ? 3 : 6;
       const cards = page.locator(`${p.lista} .offer-card`);
       const mais = page.locator("#load-more-btn");
-      await expect(cards).toHaveCount(6);
+      await expect(cards).toHaveCount(inicio);
 
-      let esperado = 6;
+      let esperado = inicio;
       while (esperado < p.total) {
         await mais.click();
         esperado = Math.min(esperado + 3, p.total);
@@ -97,7 +98,7 @@ for (const p of PERSONAS) {
       await expect(page.locator(p.fim)).toBeVisible();
     });
 
-    test("busca filtra e avisa quando não acha nada", async ({ page }) => {
+    test("busca filtra e avisa quando não acha nada", async ({ page, isMobile }) => {
       const cards = page.locator(`${p.lista} .offer-card`);
       const primeiraOrigem = (await cards.first().locator(".offer-route span").first().innerText())
         .replace(/^De:\s*/, "").trim();
@@ -112,7 +113,7 @@ for (const p of PERSONAS) {
       await expect(page.locator("#load-more-btn")).toBeHidden();
 
       await page.fill(p.busca, "");
-      await expect(cards).toHaveCount(6);
+      await expect(cards).toHaveCount(isMobile ? 3 : 6);
     });
 
     test("modal do trajeto: abre com os dados do card, prende o foco e fecha com Esc", async ({ page, isMobile }) => {

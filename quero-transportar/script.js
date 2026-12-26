@@ -4,7 +4,6 @@
    Menu, WhatsApp flutuante e animações ficam no shared/site.js.
    ========================================================================== */
 
-const PRIMEIRA_CARGA = 6; // cards na primeira exibição
 const INCREMENTO = 3;     // cards a cada "Ver mais"
 let listaAtual = [];      // resultado da busca atual (corrige o "Ver mais" que voltava à lista completa)
 let exibidas = 0;
@@ -55,7 +54,7 @@ function renderizarCards(reset = false) {
   if (!container) return;
 
   if (reset) exibidas = 0;
-  exibidas = Math.min(exibidas + (exibidas === 0 ? PRIMEIRA_CARGA : INCREMENTO), listaAtual.length);
+  exibidas = Math.min(exibidas + (exibidas === 0 ? VEB.primeirosCartoes() : INCREMENTO), listaAtual.length);
 
   container.innerHTML = listaAtual.length
     ? listaAtual.slice(0, exibidas).map(createCardHTML).join("")

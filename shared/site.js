@@ -22,6 +22,9 @@ VEB.waLink = (mensagem) =>
 VEB.esc = (valor) =>
   String(valor).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+/** Cartões na abertura da lista: 3 em uma coluna (celular), para a página não ficar longa; 6 nas telas maiores. */
+VEB.primeirosCartoes = () => (window.matchMedia("(max-width: 680px)").matches ? 3 : 6);
+
 /* --- Links de WhatsApp: todo elemento com data-wa recebe o número central --- */
 function setupWhatsappLinks(root = document) {
   root.querySelectorAll("[data-wa]").forEach((link) => {

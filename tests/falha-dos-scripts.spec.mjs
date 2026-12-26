@@ -48,9 +48,9 @@ test.describe("Um script não carrega", () => {
       });
     }
 
-    test(`${p.caminho} com tudo certo não mostra o aviso`, async ({ page }) => {
+    test(`${p.caminho} com tudo certo não mostra o aviso`, async ({ page, isMobile }) => {
       await page.goto(p.caminho);
-      await expect(page.locator(`${p.lista} .offer-card`)).toHaveCount(6);
+      await expect(page.locator(`${p.lista} .offer-card`)).toHaveCount(isMobile ? 3 : 6);
       await expect(page.locator(".sem-js")).toHaveCount(0);
       await expect(page.locator(p.busca)).toBeVisible();
     });
