@@ -39,7 +39,8 @@ Ordem de carregamento em cada página: `tokens.css` → `components.css` → `st
 | `.notice`, `.search`, `.offers`, `.offer-card` | Landings | Mural de exemplos; fotos com proporção fixa de 4:3 |
 | `.benefits` / `.benefit` | Landings | 4, 2 e 1 coluna |
 | `.about-grid`, `.stats`, `.features` | Landings | Seção "Sobre" |
-| `.testimonials` / `.testimonial`, `.testimonial--featured` | Landings | O destaque ocupa 2 colunas |
+| `.facts` / `.fact`, `.fact--exemplo`, `.fact-tag` | Landings | O exemplo ocupa a linha toda |
+| `.testimonials` / `.testimonial` | Landings | Só com depoimento autorizado (`shared/depoimentos.js`) |
 | `.faq` / `.faq-item` | Landings | `<details>` nativo; `name="faq"` abre um por vez nos navegadores que suportam |
 | `.cta-final` / `.cta-box` | Landings | Chamada final para a plataforma e o WhatsApp |
 | `.site-footer` | 3 páginas | Mesmo conteúdo nas 3 |

@@ -71,3 +71,5 @@ exclude:
   - assets/voltaexpressbrasil/caminhao-na-mecanica.jpg
   - "quero-transportar/assets/embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (3).jpg"
   - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao.jpg
+  - quero-carregar/assets/transportador/persona
+  - quero-transportar/assets/embarcador/persona

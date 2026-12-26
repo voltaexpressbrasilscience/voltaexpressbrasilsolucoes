@@ -38,7 +38,7 @@
 ## O que já foi feito
 - **v7.0 (26/10/2026):** performance (sem ScrollReveal, uma fonte, `defer`), design system em `shared/` (tokens, componentes e JS comum), contraste AA, header, rodapé e WhatsApp iguais nas 3 páginas, hero com 2 ações, alvos ≥ 44 px, FAQ nativo, modal acessível.
 - **v7.0.1 (28/10/2026):** contato oficial unificado com a plataforma e o Hub (e-mail e WhatsApp) e redes sociais (Instagram, Facebook, YouTube, X e TikTok) nas 3 páginas.
-- Páginas por persona: Home, Quero Carregar (caminhoneiro) e Quero Transportar (embarcador), com mural de cargas e veículos, trajeto no mapa, vantagens, depoimentos e FAQ.
+- Páginas por persona: Home, Quero Carregar (caminhoneiro) e Quero Transportar (embarcador), com mural de cargas e veículos, trajeto no mapa, vantagens, o que a plataforma confere e FAQ.
 
 ## O que falta para o MVP
 | # | Tarefa | Origem | Pronto quando |

@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.24] — 2026-12-26
+- As 2 páginas trocam os depoimentos por uma seção com o que a plataforma confere, o que mostra e o que fica com a pessoa, com um exemplo rotulado (D14).
+- O espaço para depoimentos reais fica pronto em `shared/depoimentos.js` e só aparece quando houver um autorizado.
+- As imagens dos depoimentos antigos saem da publicação (`_config.yml`). `?v=` de `components.css` sobe para 7.4.24.
+
 ## [7.4.23] — 2026-12-26
 - Cada cartão do mural diz "Exemplo". Saem o selo "Verificado" e as datas vencidas, do cartão e do detalhe do trajeto. O botão passa a "Falar no WhatsApp", e a mensagem diz que a pessoa viu um exemplo.
 - "Tenho caminhão": os cartões mudam de ordem, para dois desenhos iguais não ficarem lado a lado. O tipo "Granelero" vira "Graneleiro", e um tipo sem desenho próprio usa o caminhão comum.

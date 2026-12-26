@@ -10,6 +10,7 @@ Cada decisão tem contexto, escolha e consequência. Mudou de ideia? Acrescente 
 ## D2 — Depoimentos mantidos
 - **Decisão:** os depoimentos permanecem como estão nesta fase.
 - **Consequência:** a revisão de conteúdo dos depoimentos fica fora do plano atual.
+- **Substituída pela D14.**
 
 ## D3 — Imagens em WebP geradas por script
 - **Decisão:** conversão com `scripts/otimizar_imagens.py` (Python + Pillow), sem apagar os originais na geração, removendo o EXIF e com larguras por papel da imagem.
@@ -56,3 +57,8 @@ Cada decisão tem contexto, escolha e consequência. Mudou de ideia? Acrescente 
 ## D13 — Rodapé único, sem links mortos
 - **Decisão:** mesmo rodapé nas 3 páginas: navegação, contato (e-mail e WhatsApp) e redes. Saem os links `#` (Privacidade, Termos, CNAE/MEI), o telefone de exemplo e a menção "learnTECH Ecosystem".
 - **Consequência:** as páginas de Privacidade e Termos voltam ao rodapé quando existirem (backlog).
+
+## D14 — Depoimentos só reais e autorizados
+- **Decisão:** saem os depoimentos. No lugar entra uma seção com o que a plataforma confere, o que mostra e o que fica com a pessoa. O exemplo leva a etiqueta "Exemplo".
+- **Consequência:** um depoimento só aparece com o texto e a autorização por escrito da pessoa, em `shared/depoimentos.js`. Sem nenhum, a seção fica escondida. Sem foto e sem estrelas.
+- **Validade:** esta decisão vale quando o responsável aprovar a entrada na `main`.
