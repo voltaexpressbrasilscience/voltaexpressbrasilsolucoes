@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.16] — 2026-12-26
+- Acessibilidade (C8 do MVP): com o menu do celular aberto, o resto da página fica parado, e o leitor de tela não chega ao que está atrás dele. Se a tela alarga, o menu fecha.
+- Teste: o fundo para e volta nas 3 páginas. `?v=` de `site.js` sobe para 7.4.16.
+
 ## [7.4.15] — 2026-12-26
 - Acessibilidade (C8 do MVP): com o menu do celular aberto, o Tab pulava os links e ia para a página atrás dele. Agora dá a volta entre os links e o botão; Esc e tocar fora continuam fechando.
 - No celular deitado, o menu rola por dentro e o último link é alcançado.

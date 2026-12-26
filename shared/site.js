@@ -38,10 +38,15 @@ function setupMenu() {
   const nav = document.getElementById("site-nav");
   if (!toggle || !nav) return;
 
+  // Com o menu aberto, o resto da página fica inerte: o leitor de tela também não chega ao que está atrás.
+  const cabecalho = toggle.closest(".site-header");
+  const fundo = [...cabecalho.parentElement.children].filter((e) => e !== cabecalho && e.tagName !== "SCRIPT");
+
   const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     nav.classList.toggle("is-open", open);
+    fundo.forEach((e) => e.toggleAttribute("inert", open));
   };
 
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
@@ -69,6 +74,10 @@ function setupMenu() {
   });
   document.addEventListener("click", (e) => {
     if (nav.classList.contains("is-open") && !e.target.closest(".site-header")) setOpen(false);
+  });
+  // Se a tela alarga, o botão some: fecha, para o fundo não ficar parado.
+  window.addEventListener("resize", () => {
+    if (nav.classList.contains("is-open") && !toggle.getClientRects().length) setOpen(false);
   });
 }
 

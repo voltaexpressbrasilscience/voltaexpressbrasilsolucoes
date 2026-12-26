@@ -100,6 +100,23 @@ test.describe("Menu no celular", () => {
     });
   }
 
+  test("com o menu aberto, o fundo fica parado (inert) e volta ao fechar ou ao alargar a tela", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "o botão do menu só aparece no celular");
+    for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+      await page.setViewportSize({ width: 375, height: 700 });
+      await page.goto(caminho);
+      const botao = page.locator(".menu-toggle");
+      const parados = () => page.evaluate(() => ["main", ".site-footer", ".site-header"].map((s) => !!document.querySelector(s).closest("[inert]")));
+      await botao.click();
+      expect(await parados()).toEqual([true, true, false]);
+      await page.keyboard.press("Escape");
+      expect(await parados()).toEqual([false, false, false]);
+      await botao.click();
+      await page.setViewportSize({ width: 1280, height: 700 });
+      await expect.poll(parados).toEqual([false, false, false]);
+    }
+  });
+
   test("no celular deitado, o último item do menu é alcançado", async ({ page, isMobile }) => {
     test.skip(!isMobile, "o botão do menu só aparece no celular");
     await page.setViewportSize({ width: 640, height: 300 });
