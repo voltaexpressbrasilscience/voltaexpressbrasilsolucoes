@@ -285,6 +285,37 @@ test.describe("Espaço entre letras aumentado", () => {
   }
 });
 
+// C8: sem a fonte da web, o aparelho usa a letra que tiver. A Verdana (no Linux, a DejaVu Sans) é das mais largas.
+test.describe("Letra larga no lugar da fonte da web", () => {
+  for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/", "/endereco-que-nao-existe"]) {
+    test(`cabe na largura em ${caminho}`, async ({ page, isMobile }) => {
+      test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+      await page.setViewportSize({ width: 320, height: 800 });
+      await page.goto(caminho);
+      await page.addStyleTag({ content: '*, *::before, *::after { font-family: Verdana, "DejaVu Sans", sans-serif !important }' });
+      // Sem uma letra larga no computador, o teste não provaria nada.
+      const vezes = await page.locator("h1").first().evaluate((h) => {
+        const c = document.createElement("canvas").getContext("2d");
+        const largura = (letra) => { c.font = `700 100px ${letra}`; return c.measureText(h.textContent).width; };
+        return largura(getComputedStyle(h).fontFamily) / largura('Arial, "Liberation Sans", sans-serif');
+      });
+      expect(vezes, "largura da letra larga sobre a Arial").toBeGreaterThan(1.1);
+      const sobra = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      for (const width of [320, 375]) {
+        await page.setViewportSize({ width, height: 800 });
+        expect(await sobra(), `px de rolagem lateral a ${width} px`).toBe(0);
+      }
+      const menu = page.locator(".menu-toggle");
+      if (await menu.count()) await menu.click();
+      await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+      for (const width of [320, 375]) {
+        await page.setViewportSize({ width, height: 800 });
+        expect(await sobra(), `px de rolagem lateral a ${width} px, com tudo aberto`).toBe(0);
+      }
+    });
+  }
+});
+
 // L-13 (C6): endereço que não existe recebe a página 404 da VEB, com saída para as 2 personas e o início.
 test.describe("Página 404", () => {
   for (const caminho of ["/endereco-que-nao-existe", "/quero-carregar/pasta/que/nao/existe.html"]) {

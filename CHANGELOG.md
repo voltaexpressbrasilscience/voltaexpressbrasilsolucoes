@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.14] — 2026-12-26
+- Teste novo (C8 do MVP): sem a fonte da web e com uma letra bem mais larga (Verdana), nenhuma página rola de lado a 320 e a 375 px, com o menu e as perguntas abertos. O site é o mesmo, então nenhum `?v=` muda.
+
 ## [7.4.13] — 2026-12-25
 - Celular: a lista de exemplos abre com 3 cartões, e não 6, e as vantagens ficam mais perto do início. O "Ver mais" continua levando a todos. No computador e no tablet, nada muda.
 - `?v=` de `site.js` e dos 2 `script.js` sobe para 7.4.13.
