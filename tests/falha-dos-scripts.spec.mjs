@@ -57,6 +57,12 @@ test.describe("Um script não carrega", () => {
   }
 });
 
+test("404: o topo não cobre o título", async ({ page }) => {
+  await page.goto("/nao-existe");
+  const [topo, titulo] = await Promise.all([page.locator(".site-header").boundingBox(), page.locator("h1").boundingBox()]);
+  expect(titulo.y).toBeGreaterThanOrEqual(topo.y + topo.height);
+});
+
 test.describe("JavaScript desligado", () => {
   test.use({ javaScriptEnabled: false });
 
