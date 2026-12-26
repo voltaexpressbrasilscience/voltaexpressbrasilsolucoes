@@ -47,9 +47,24 @@ function setupMenu() {
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+    if (!nav.classList.contains("is-open")) return;
+    if (e.key === "Escape") {
       setOpen(false);
       toggle.focus();
+      return;
+    }
+    // Aberto, o Tab dá a volta entre o primeiro link e o botão, que vem depois do menu na página.
+    // Se a tela alargou com o menu aberto, o botão some: nada a segurar.
+    if (e.key !== "Tab" || !toggle.getClientRects().length) return;
+    const primeiro = nav.querySelector("a");
+    const ativo = document.activeElement;
+    const fora = !ativo.closest(".site-header");
+    if (e.shiftKey && (ativo === primeiro || fora)) {
+      e.preventDefault();
+      toggle.focus();
+    } else if (!e.shiftKey && (ativo === toggle || fora)) {
+      e.preventDefault();
+      primeiro.focus();
     }
   });
   document.addEventListener("click", (e) => {

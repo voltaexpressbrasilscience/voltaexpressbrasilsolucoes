@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.15] — 2026-12-26
+- Acessibilidade (C8 do MVP): com o menu do celular aberto, o Tab pulava os links e ia para a página atrás dele. Agora dá a volta entre os links e o botão; Esc e tocar fora continuam fechando.
+- No celular deitado, o menu rola por dentro e o último link é alcançado.
+- Testes: a volta do Tab, o menu deitado e o Shift+Tab sem item atrás do topo. `?v=` de `components.css` e `site.js` sobe para 7.4.15.
+
 ## [7.4.14] — 2026-12-26
 - Teste novo (C8 do MVP): sem a fonte da web e com uma letra bem mais larga (Verdana), nenhuma página rola de lado a 320 e a 375 px, com o menu e as perguntas abertos. O site é o mesmo, então nenhum `?v=` muda.
 

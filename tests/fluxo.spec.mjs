@@ -74,7 +74,62 @@ test.describe("Menu no celular", () => {
     await expect(botao).toHaveAttribute("aria-expanded", "false");
     await expect(botao).toBeFocused();
   });
+
+  for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+    test(`com o menu aberto, o Tab dá a volta sem sair dele em ${caminho}`, async ({ page, isMobile }) => {
+      test.skip(!isMobile, "o botão do menu só aparece no celular");
+      await page.goto(caminho);
+      const botao = page.locator(".menu-toggle"), itens = page.locator("#site-nav a");
+      await botao.click();
+      await page.keyboard.press("Tab");
+      await expect(itens.first()).toBeFocused();
+      await page.keyboard.press("Shift+Tab");
+      await expect(botao).toBeFocused();
+      const n = await itens.count();
+      for (let i = 0; i < n + 4; i++) {
+        await page.keyboard.press("Tab");
+        expect(await page.evaluate(() => !!document.activeElement.closest(".site-header")), `Tab ${i + 1}`).toBe(true);
+      }
+      await expect(botao).toHaveAttribute("aria-expanded", "true");
+      // Tocar fora fecha, e aí o Tab volta a ser livre.
+      await page.mouse.click(5, page.viewportSize().height - 5);
+      await expect(botao).toHaveAttribute("aria-expanded", "false");
+      await botao.focus();
+      await page.keyboard.press("Tab");
+      expect(await page.evaluate(() => !!document.activeElement.closest(".site-header"))).toBe(false);
+    });
+  }
+
+  test("no celular deitado, o último item do menu é alcançado", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "o botão do menu só aparece no celular");
+    await page.setViewportSize({ width: 640, height: 300 });
+    await page.goto("/quero-carregar/");
+    await page.locator(".menu-toggle").click();
+    const ultimo = page.locator("#site-nav a").last();
+    await ultimo.scrollIntoViewIfNeeded();
+    await expect(ultimo).toBeInViewport({ ratio: 1 });
+  });
 });
+
+// C8 (WCAG 2.4.11): quem volta com Shift+Tab não perde de vista o item, atrás do topo fixo.
+for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+  test(`Shift+Tab: o topo fixo não cobre o item em foco em ${caminho}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(caminho);
+    await page.locator("a[href]:visible").last().focus();
+    let paradas = 0;
+    for (; paradas < 150; paradas++) {
+      const px = await page.evaluate(() => {
+        const e = document.activeElement, topo = document.querySelector(".site-header");
+        return e === document.body || topo.contains(e) ? null : [topo.getBoundingClientRect().bottom - e.getBoundingClientRect().top, e.textContent.trim().slice(0, 40)];
+      });
+      if (!px) break;
+      expect(px[0], `px atrás do topo: ${px[1]}`).toBeLessThanOrEqual(0);
+      await page.keyboard.press("Shift+Tab");
+    }
+    expect(paradas).toBeGreaterThan(5);
+  });
+}
 
 for (const p of PERSONAS) {
   test.describe(p.nome, () => {
