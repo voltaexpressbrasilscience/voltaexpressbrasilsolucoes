@@ -1,6 +1,6 @@
 // Os cards usam só desenhos nossos. As fotos antigas, sem licença confirmada, não aparecem no site nem são publicadas.
 import { test, expect } from "@playwright/test";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 const FOTOS = [
   "caminhao-azul-1", "caminhao-frota-frigorifico-2", "caminhao-laranja-3", "caminhao-frota-4", "caminhao-preto-5", "caminhao-azul-6", "caminhao-amarelo-8",
@@ -18,6 +18,26 @@ test("nenhuma página usa as fotos antigas, e o _config.yml deixa todas fora", (
   const arquivos = PASTAS.flatMap((p) => readdirSync(new URL(`../${p}`, import.meta.url)).filter(ehFoto).map((a) => `${p}/${a}`));
   expect(arquivos.length).toBe(47);
   expect(arquivos.filter((a) => !fora.has(a))).toEqual([]);
+});
+
+// Estas nenhuma página usa, mas o endereço direto abria.
+const SEM_USO = [
+  "assets/voltaexpressbrasil/Volta-Express-painel-1.jpg",
+  "assets/voltaexpressbrasil/Volta-Express-porto-1.jpg",
+  "assets/voltaexpressbrasil/caminhao-na-mecanica.jpg",
+  "quero-transportar/assets/embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (3).jpg",
+  "quero-transportar/assets/embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao.jpg",
+];
+
+test("as 5 fotos sem uso, com marca d'água, ficam fora do site", ({ isMobile }) => {
+  test.skip(isMobile, "não depende da tela");
+  const site = ["index.html", "404.html", "quero-carregar/index.html", "quero-transportar/index.html", "quero-carregar/cargas.js", "quero-transportar/viagens.js"].map(ler).join("\n");
+  const fora = new Set(ler("_config.yml").split("\n").map((l) => l.replace(/^ {2}- /, "").replaceAll('"', "")));
+  for (const f of SEM_USO) {
+    expect(existsSync(new URL(`../${f}`, import.meta.url)), f).toBe(true);
+    expect(fora.has(f), f).toBe(true);
+    expect(site).not.toContain(f.split("/").pop());
+  }
 });
 
 const VEICULO = { Vans: "van", VUC: "van", "3/4": "caminhao-azul", Toco: "caminhao-azul", Truck: "caminhao-azul", "Truck Baú": "caminhao-bau", "Truck Sider": "caminhao-bau", Refrigerado: "caminhao-bau" };

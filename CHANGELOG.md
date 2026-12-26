@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.21] — 2026-12-26
+- Mais 5 fotos com marca d'água de banco de imagens, que nenhuma página usa, saem da publicação (`_config.yml`). Continuam no repositório. As páginas não mudam, então nenhum `?v=` sobe.
+
 ## [7.4.20] — 2026-12-26
 - Todos os 32 cartões de exemplo usam desenhos nossos. Em "Tenho carga", o desenho sai do tipo do veículo: van, caminhão aberto, caminhão-baú ou carreta. Em "Tenho caminhão", sai da carga: caixas, sacas, material de construção ou mudança.
 - As 16 fotos antigas dos cartões continuam no repositório, mas saem da publicação (`_config.yml`).
