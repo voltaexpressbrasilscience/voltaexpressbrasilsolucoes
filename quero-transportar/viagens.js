@@ -160,7 +160,7 @@ const viagensDisponiveis = [
     capacidade: "3.5T",
     volume: "12m³",
     categoria: "3/4",
-    descricao: "Transporte fracionado com segurança.",
+    descricao: "Transporte fracionado.",
   },
   {
     id: 14,

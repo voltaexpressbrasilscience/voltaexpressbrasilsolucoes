@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.25] — 2026-12-26
+- Textos: saem números e promessas sem prova das 3 páginas ("+10k cargas", "24h", "100% Seguro", "Verificados", "bem avaliados", "Milhares de Fretes", "em minutos", "em tempo real") e recursos que a plataforma não tem (chat próprio, avaliações, propostas, acompanhamento da entrega). Entram frases que o produto cumpre.
+- A pergunta sobre verificação diz o que é conferido e o que não é.
+- Teste: as 3 páginas não voltam a usar essas frases. `?v=` de `viagens.js` sobe para 7.4.25.
+
 ## [7.4.24] — 2026-12-26
 - As 2 páginas trocam os depoimentos por uma seção com o que a plataforma confere, o que mostra e o que fica com a pessoa, com um exemplo rotulado (D14).
 - O espaço para depoimentos reais fica pronto em `shared/depoimentos.js` e só aparece quando houver um autorizado.

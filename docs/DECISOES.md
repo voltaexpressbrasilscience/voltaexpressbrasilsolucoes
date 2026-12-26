@@ -62,3 +62,8 @@ Cada decisão tem contexto, escolha e consequência. Mudou de ideia? Acrescente 
 - **Decisão:** saem os depoimentos. No lugar entra uma seção com o que a plataforma confere, o que mostra e o que fica com a pessoa. O exemplo leva a etiqueta "Exemplo".
 - **Consequência:** um depoimento só aparece com o texto e a autorização por escrito da pessoa, em `shared/depoimentos.js`. Sem nenhum, a seção fica escondida. Sem foto e sem estrelas.
 - **Validade:** esta decisão vale quando o responsável aprovar a entrada na `main`.
+
+## D15 — Só frases que o produto cumpre
+- **Decisão:** a landing não usa número sem fonte nem cita recurso que a plataforma não tem.
+- **Consequência:** ao mudar um texto, confira a tela da plataforma. A conferência de CPF, CNPJ e WhatsApp é da versão nova da plataforma: estes textos entram no ar depois dela.
+- **Validade:** esta decisão vale quando o responsável aprovar a entrada na `main`.

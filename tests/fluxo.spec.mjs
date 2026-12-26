@@ -29,16 +29,17 @@ test.describe("Início", () => {
     await expect(page.locator("body")).not.toContainText(/segurança garantida/i);
   });
 
-  // L-02: nenhuma página promete o que a plataforma não mede. Os depoimentos ficam de fora: o texto é de quem fala.
+  // L-02: nenhuma página promete o que a plataforma não mede.
   for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
     test(`sem promessa de garantia em ${caminho}`, async ({ page }) => {
       await page.goto(caminho);
       const texto = await page.evaluate(() => {
         const copia = document.body.cloneNode(true);
-        copia.querySelectorAll("blockquote, script").forEach((el) => el.remove());
+        copia.querySelectorAll("script").forEach((el) => el.remove());
         return copia.textContent;
       });
       expect(texto).not.toMatch(/garant|segurança total|transparência total/i);
+      expect(texto).not.toMatch(/\+ ?\d+ ?k|100% segur|\b24 ?h\b|verificados|bem avaliad|milhares|vasta rede|qualificad|em minutos|tempo real|lucrativ|pagam mais|melhores ofertas|chat direto|histórico de entregas/i);
     });
   }
 
