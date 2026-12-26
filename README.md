@@ -16,6 +16,7 @@ npm ci
 npm run test:instalar   # uma vez: baixa o Chromium do Playwright
 npm start               # abre em http://localhost:5501 (Ctrl+C para)
 npm run check:links     # confere links, imagens, âncoras, manifesto e sitemap
+npm run check:whatsapp  # todo link de WhatsApp usa o número de shared/site.js
 npm test                # Playwright: fluxo principal e acessibilidade (axe), em desktop e celular
 ```
 

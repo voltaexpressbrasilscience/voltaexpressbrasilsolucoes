@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.17] — 2026-12-26
+- O número do WhatsApp passa a mudar num lugar só, `shared/site.js`. `npm run whatsapp:gravar` copia para os links do HTML, e um teste falha se algum link ficar com outro número. O número não mudou e o site é o mesmo, então nenhum `?v=` muda.
+
 ## [7.4.16] — 2026-12-26
 - Acessibilidade (C8 do MVP): com o menu do celular aberto, o resto da página fica parado, e o leitor de tela não chega ao que está atrás dele. Se a tela alarga, o menu fecha.
 - Teste: o fundo para e volta nas 3 páginas. `?v=` de `site.js` sobe para 7.4.16.

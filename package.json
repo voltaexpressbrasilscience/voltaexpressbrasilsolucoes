@@ -1,12 +1,14 @@
 {
   "name": "voltaexpressbrasil-landing",
-  "version": "7.4.16",
+  "version": "7.4.17",
   "private": true,
   "description": "Landing da Volta Express Brasil (HTML, CSS e JS puros, publicada no GitHub Pages sem build)",
   "type": "module",
   "scripts": {
     "start": "node scripts/servir.mjs",
     "check:links": "node scripts/checar-links.mjs",
+    "check:whatsapp": "node scripts/whatsapp.mjs",
+    "whatsapp:gravar": "node scripts/whatsapp.mjs --gravar",
     "test": "playwright test",
     "test:instalar": "playwright install --with-deps chromium"
   },

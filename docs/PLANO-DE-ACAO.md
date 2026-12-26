@@ -76,12 +76,18 @@ A `v6.3-incubacao` está 4 commits atrás da `main` e agora tem commits próprio
 
 ## Trocar o número do WhatsApp
 
-O número de teste aparece em `shared/site.js` (fonte única) e nos `href` do HTML (reserva para quem está sem JS). Um comando troca tudo:
+O número mora num lugar só: `whatsapp`, em `shared/site.js` (hoje, um número de teste). O HTML guarda uma cópia nos links, para quem está sem JavaScript.
 
-```bash
-grep -rl "5532988367667" --include=*.html --include=*.js . | xargs sed -i 's/5532988367667/NOVO_NUMERO/g'
-grep -rn "5532988367667" --include=*.html --include=*.js .   # esperado: nenhuma linha
-```
+1. Mude o número em `shared/site.js`: 55, DDD e o celular, só números.
+2. Copie para os links e confira:
+
+   ```bash
+   npm run whatsapp:gravar
+   npm run check:whatsapp
+   ```
+3. Suba o `?v=` de `site.js` nas 3 páginas.
+
+Se um link ficar com outro número, `npm test` falha e diz o arquivo e a linha.
 
 ## Exclusão das imagens órfãs (passo a passo)
 
