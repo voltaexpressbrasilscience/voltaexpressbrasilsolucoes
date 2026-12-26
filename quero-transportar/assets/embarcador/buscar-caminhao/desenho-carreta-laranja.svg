@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Carreta laranja com carroceria sider. Desenho da Volta Express Brasil. -->
+  <path fill="#cfe6fb" d="M0 0h400v300H0z"/><path fill="#f8fafc" d="M40 62q4-16 22-14 10-16 28-6 20-4 20 20zM282 48q4-12 18-10 10-12 24-4 16-2 16 14z"/>
+  <path fill="#b7c9b0" d="M0 208q100-26 200-8t200-4v32H0z"/>
+  <path fill="#475569" d="M0 226h400v74H0z"/><path fill="#94a3b8" d="M0 226h400v5H0z"/>
+  <path stroke="#f8fafc" stroke-width="5" stroke-dasharray="38 26" d="M-10 264h420"/>
+  <ellipse cx="202" cy="231" rx="184" ry="6" fill="#1e293b" opacity=".35"/>
+  <path fill="#334155" d="M28 200h330v10H28z"/>
+  <path fill="#f8fafc" d="M22 98h234v102H22z"/><path fill="#e2e8f0" d="M22 188h234v12H22z"/><path fill="#94a3b8" d="M20 92h238v9H20z"/>
+  <path stroke="#cbd5e1" stroke-width="3" d="M48 101v87M74 101v87M100 101v87M126 101v87M152 101v87M178 101v87M204 101v87M230 101v87"/>
+  <path fill="#fe5b3d" d="M22 136h234v16H22z"/>
+  <path fill="#fe5b3d" d="M270 206v-90q0-14 14-14h38q14 0 19 12l15 38q4 9 4 18v36z"/><path fill="#d9431f" d="M270 180h90v26h-90z"/><path fill="#fe5b3d" d="M272 102l12-14h30q8 0 10 14z"/>
+  <path fill="#dbeafe" d="M312 116h12q5 0 7 5l13 33h-32z"/><path fill="#9cc3e6" d="M282 116h20v38h-20z"/><path fill="#fff1c2" d="M348 178h12v11h-12z"/><path fill="#cbd5e1" d="M284 164h14v4h-14zM340 200h24v9h-24z"/>
+  <circle cx="52" cy="214" r="17" fill="#1e293b"/><circle cx="52" cy="214" r="8.84" fill="#cbd5e1"/><circle cx="52" cy="214" r="3.06" fill="#475569"/>
+  <circle cx="90" cy="214" r="17" fill="#1e293b"/><circle cx="90" cy="214" r="8.84" fill="#cbd5e1"/><circle cx="90" cy="214" r="3.06" fill="#475569"/>
+  <circle cx="128" cy="214" r="17" fill="#1e293b"/><circle cx="128" cy="214" r="8.84" fill="#cbd5e1"/><circle cx="128" cy="214" r="3.06" fill="#475569"/>
+  <circle cx="284" cy="214" r="17" fill="#1e293b"/><circle cx="284" cy="214" r="8.84" fill="#cbd5e1"/><circle cx="284" cy="214" r="3.06" fill="#475569"/>
+  <circle cx="334" cy="214" r="17" fill="#1e293b"/><circle cx="334" cy="214" r="8.84" fill="#cbd5e1"/><circle cx="334" cy="214" r="3.06" fill="#475569"/>
+</svg>

@@ -18,7 +18,7 @@ const viagensDisponiveis = [
     volume: "6m³",
     categoria: "Vans",
     descricao: "Ideal para entregas rápidas e percursos urbanos.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-azul-1-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-caminhao-azul.svg",
   },
   {
     id: 2,
@@ -47,7 +47,7 @@ const viagensDisponiveis = [
     volume: "90m³",
     categoria: "Carreta Sider",
     descricao: "Grande capacidade de volume e carga protegida.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-laranja-3-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-carreta-laranja.svg",
   },
   {
     id: 4,
@@ -61,7 +61,7 @@ const viagensDisponiveis = [
     volume: "25m³",
     categoria: "Toco",
     descricao: "Especialista em logística regional e carga seca.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-frota-4-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-frota.svg",
   },
   {
     id: 5,
@@ -117,7 +117,7 @@ const viagensDisponiveis = [
     volume: "18m³",
     categoria: "VUC",
     descricao: "Acesso livre em zonas urbanas restritas.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-azul-1-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-caminhao-azul.svg",
   },
   {
     id: 9,
@@ -146,7 +146,7 @@ const viagensDisponiveis = [
     volume: "20m³",
     categoria: "Toco",
     descricao: "Agilidade no eixo central do país.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-laranja-3-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-carreta-laranja.svg",
   },
   {
     id: 11,
@@ -160,7 +160,7 @@ const viagensDisponiveis = [
     volume: "35m³",
     categoria: "Truck",
     descricao: "Atendimento diário no litoral sudeste.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-frota-4-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-frota.svg",
   },
   {
     id: 12,
@@ -216,7 +216,7 @@ const viagensDisponiveis = [
     volume: "85m³",
     categoria: "Carreta",
     descricao: "Transporte interestadual de longa distância.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-azul-1-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-caminhao-azul.svg",
   },
   {
     id: 16,
@@ -245,7 +245,7 @@ const viagensDisponiveis = [
     volume: "45m³",
     categoria: "Truck Sider",
     descricao: "Ideal para paletizados e carga seca.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-laranja-3-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-carreta-laranja.svg",
   },
   {
     id: 18,
@@ -259,7 +259,7 @@ const viagensDisponiveis = [
     volume: "28m³",
     categoria: "Toco",
     descricao: "Conexão rápida no Triângulo Mineiro.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-frota-4-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-frota.svg",
   },
   {
     id: 19,
@@ -315,6 +315,6 @@ const viagensDisponiveis = [
     volume: "110m³",
     categoria: "Bitrem Sider",
     descricao: "Logística industrial de alta performance.",
-    imagem: "./assets/embarcador/buscar-caminhao/caminhao-azul-1-400.webp",
+    imagem: "./assets/embarcador/buscar-caminhao/desenho-caminhao-azul.svg",
   },
 ];

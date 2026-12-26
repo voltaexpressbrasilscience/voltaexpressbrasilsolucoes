@@ -86,7 +86,7 @@ const allCardsData = [
         peso: "600kg",
         volume: "4m³",
         unidades: "32",
-        imagem: "./assets/transportador/buscar-carga/deposito-2-400.webp",
+        imagem: "./assets/transportador/buscar-carga/desenho-deposito.svg",
     },
     {
         id: 8,

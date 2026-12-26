@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Caixas empilhadas e paleteira no depósito. Desenho da Volta Express Brasil. -->
+  <path fill="#e2e8f0" d="M0 0h400v300H0z"/><path fill="#cbd5e1" d="M0 0h400v34H0z"/><path stroke="#94a3b8" stroke-width="5" d="M0 34h400"/><path fill="#fff" d="M70 12h90v9H70zM240 12h90v9h-90z"/><path fill="#94a3b8" d="M0 244h400v56H0z"/>
+  <path fill="#104ac8" d="M12 70h7v176h-7zM98 70h7v176h-7zM295 70h7v176h-7zM381 70h7v176h-7z"/><path fill="#fe5b3d" d="M12 128h93v8H12zM12 196h93v8H12zM295 128h93v8h-93zM295 196h93v8h-93z"/>
+  <path fill="#e0ad7a" d="M24 92h34v36h-34z"/><path fill="#c98d55" d="M24 123h34v5h-34z"/><path fill="#f3d3b0" d="M36 92h10v36h-10z"/>
+  <path fill="#e0ad7a" d="M62 100h32v28h-32z"/><path fill="#c98d55" d="M62 123h32v5h-32z"/><path fill="#f3d3b0" d="M73 100h10v28h-10z"/>
+  <path fill="#e0ad7a" d="M24 164h68v32h-68z"/><path fill="#c98d55" d="M24 191h68v5h-68z"/><path fill="#f3d3b0" d="M53 164h10v32h-10z"/>
+  <path fill="#e0ad7a" d="M26 212h36v32h-36z"/><path fill="#c98d55" d="M26 239h36v5h-36z"/><path fill="#f3d3b0" d="M39 212h10v32h-10z"/>
+  <path fill="#e0ad7a" d="M306 98h68v30h-68z"/><path fill="#c98d55" d="M306 123h68v5h-68z"/><path fill="#f3d3b0" d="M335 98h10v30h-10z"/>
+  <path fill="#e0ad7a" d="M306 160h32v36h-32z"/><path fill="#c98d55" d="M306 191h32v5h-32z"/><path fill="#f3d3b0" d="M317 160h10v36h-10z"/>
+  <path fill="#e0ad7a" d="M342 168h34v28h-34z"/><path fill="#c98d55" d="M342 191h34v5h-34z"/><path fill="#f3d3b0" d="M354 168h10v28h-10z"/>
+  <path fill="#e0ad7a" d="M334 210h42v34h-42z"/><path fill="#c98d55" d="M334 239h42v5h-42z"/><path fill="#f3d3b0" d="M350 210h10v34h-10z"/>
+  <ellipse cx="204" cy="252" rx="86" ry="7" fill="#1e293b" opacity=".3"/>
+  <path fill="#e0ad7a" d="M134 180h62v46h-62z"/><path fill="#c98d55" d="M134 221h62v5h-62z"/><path fill="#f3d3b0" d="M160 180h10v46h-10z"/>
+  <path fill="#e0ad7a" d="M200 180h62v46h-62z"/><path fill="#c98d55" d="M200 221h62v5h-62z"/><path fill="#f3d3b0" d="M226 180h10v46h-10z"/>
+  <path fill="#e0ad7a" d="M134 130h62v46h-62z"/><path fill="#c98d55" d="M134 171h62v5h-62z"/><path fill="#f3d3b0" d="M160 130h10v46h-10z"/>
+  <path fill="#e0ad7a" d="M200 130h62v46h-62z"/><path fill="#c98d55" d="M200 171h62v5h-62z"/><path fill="#f3d3b0" d="M226 130h10v46h-10z"/>
+  <path fill="#e0ad7a" d="M166 82h64v44h-64z"/><path fill="#c98d55" d="M166 121h64v5h-64z"/><path fill="#f3d3b0" d="M193 82h10v44h-10z"/>
+  <path fill="#8a5c33" d="M128 228h140v7H128z"/><path fill="#d9431f" d="M124 236h166v8H124z"/>
+  <path stroke="#1e293b" stroke-width="7" stroke-linecap="round" fill="none" d="M286 238l22-92m-13-3l26 6"/>
+  <circle cx="140" cy="247" r="7" fill="#1e293b"/><circle cx="140" cy="247" r="3.64" fill="#cbd5e1"/><circle cx="140" cy="247" r="1.26" fill="#475569"/>
+  <circle cx="286" cy="247" r="9" fill="#1e293b"/><circle cx="286" cy="247" r="4.68" fill="#cbd5e1"/><circle cx="286" cy="247" r="1.6199999999999999" fill="#475569"/>
+</svg>

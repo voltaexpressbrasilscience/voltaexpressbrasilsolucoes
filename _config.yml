@@ -17,3 +17,15 @@ exclude:
   - playwright.config.mjs
   - test-results/
   - playwright-report/
+  # Fotos com marca d'água de banco de imagens: ficam no repositório, mas fora do site enquanto não houver licença.
+  - quero-carregar/assets/transportador/buscar-carga/deposito-2-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-2-598.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-2.jpg
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-azul-1-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-azul-1.jpg
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-frota-4-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-frota-4-800.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-frota-4.jpg
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-laranja-3-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-laranja-3-537.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-laranja-3.jpg
