@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.27] — 2026-12-26
+- Textos: a frase do CPF repetido fica mais clara, o motivo da sugestão ganha um exemplo, e sai "no mesmo sentido", que nem toda busca confere.
+
 ## [7.4.26] — 2026-12-26
 - Os cartões mudam de ordem nas 2 páginas: dois desenhos iguais não ficam mais lado a lado, em 2 ou 3 colunas. "Alimentos não perecíveis" usa o desenho das sacas.
 - Teste: a ordem é conferida. `?v=` de `viagens.js` e `cargas.js` sobe para 7.4.26.
