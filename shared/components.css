@@ -406,6 +406,10 @@ h3 {
     visibility: visible;
     opacity: 1;
     transform: none;
+    /* Visível já no clique: com a transição, o menu ficava escondido até o 1º quadro e recusava o foco do Tab. */
+    transition:
+      opacity var(--t-fast),
+      transform var(--t-fast);
   }
 
   .site-nav ul {

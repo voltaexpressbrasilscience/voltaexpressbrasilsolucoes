@@ -100,6 +100,20 @@ test.describe("Menu no celular", () => {
     });
   }
 
+  test("o menu recebe o foco no mesmo instante em que abre", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "o botão do menu só aparece no celular");
+    await page.goto("/");
+    // Clique e Tab sem nenhum quadro no meio, como num aparelho lento.
+    const focou = await page.evaluate(() => {
+      const botao = document.querySelector(".menu-toggle");
+      botao.focus();
+      botao.click();
+      botao.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }));
+      return document.activeElement === document.querySelector("#site-nav a");
+    });
+    expect(focou).toBe(true);
+  });
+
   test("com o menu aberto, o fundo fica parado (inert) e volta ao fechar ou ao alargar a tela", async ({ page, isMobile }) => {
     test.skip(!isMobile, "o botão do menu só aparece no celular");
     for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {

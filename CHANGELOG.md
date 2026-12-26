@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.18] — 2026-12-26
+- Acessibilidade (C8 do MVP): num aparelho lento, o Tab apertado logo depois de abrir o menu do celular se perdia, porque o menu ainda estava escondido. Agora ele recebe o foco no mesmo instante.
+- Teste: abrir e apertar Tab sem nenhum quadro no meio. `?v=` de `components.css` sobe para 7.4.18.
+
 ## [7.4.17] — 2026-12-26
 - O número do WhatsApp passa a mudar num lugar só, `shared/site.js`. `npm run whatsapp:gravar` copia para os links do HTML, e um teste falha se algum link ficar com outro número. O número não mudou e o site é o mesmo, então nenhum `?v=` muda.
 
