@@ -213,7 +213,8 @@ for (const p of PERSONAS) {
       await gatilho.click();
       await expect(modal).toBeVisible();
       await expect(page.locator("#route-modal-title")).toHaveText(titulo);
-      await expect(page.locator("#route-modal-route")).toContainText("→");
+      await expect(page.locator("#route-modal-route")).toHaveText(/\S → para \S/);
+      await expect(page.locator("#route-modal-route [aria-hidden=true]")).toHaveText("→");
       await expect(page.locator("#route-modal-cta")).toHaveAttribute("href", /^https:\/\/wa\.me\/\d+\?text=.+/);
       await expect(modal.locator(".modal-close")).toBeFocused();
 

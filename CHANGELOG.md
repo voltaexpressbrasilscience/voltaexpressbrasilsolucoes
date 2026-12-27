@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.29] — 2026-12-27
+- Trajeto do exemplo: o leitor de tela ouve "para" entre as duas cidades, no lugar da seta. `?v=` dos 2 `script.js` sobe para 7.4.29.
+
 ## [7.4.28] — 2026-12-26
 - "Tenho caminhão": o título, um passo e o título das vantagens deixam de prometer carga certa.
 

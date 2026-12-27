@@ -82,7 +82,8 @@ function openRoute(id, trigger) {
   if (!carga || !modal) return;
 
   document.getElementById("route-modal-title").textContent = carga.titulo;
-  document.getElementById("route-modal-route").textContent = `${carga.origem} → ${carga.destino}`;
+  // A seta é só para quem vê; quem ouve a página ouve "para".
+  document.getElementById("route-modal-route").innerHTML = `${VEB.esc(carga.origem)} <span aria-hidden="true">→</span> <span class="sr-only">para</span> ${VEB.esc(carga.destino)}`;
   document.getElementById("route-modal-valor").textContent = carga.valor;
   document.getElementById("route-modal-peso").textContent = carga.peso;
   document.getElementById("route-modal-unidades").textContent = `${carga.unidades} un`;

@@ -85,7 +85,8 @@ function abrirTrajeto(id, trigger) {
 
   document.getElementById("route-modal-categoria").textContent = `Exemplo · ${viagem.categoria}`;
   document.getElementById("route-modal-title").textContent = viagem.nome;
-  document.getElementById("route-modal-route").textContent = `${viagem.origem} → ${viagem.destino}`;
+  // A seta é só para quem vê; quem ouve a página ouve "para".
+  document.getElementById("route-modal-route").innerHTML = `${VEB.esc(viagem.origem)} <span aria-hidden="true">→</span> <span class="sr-only">para</span> ${VEB.esc(viagem.destino)}`;
   document.getElementById("route-modal-capacidade").textContent = viagem.capacidade;
   document.getElementById("route-modal-volume").textContent = viagem.volume;
   document.getElementById("route-modal-veiculo").textContent = viagem.categoria;
