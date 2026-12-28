@@ -4,6 +4,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões
 
 ## [7.4.29] — 2026-12-27
 - Trajeto do exemplo: o leitor de tela ouve "para" entre as duas cidades, no lugar da seta. `?v=` dos 2 `script.js` sobe para 7.4.29.
+- O botão "Entrar / Cadastrar" só fica menor até 340 px. De 341 a 380 px, volta à letra e à folga de antes. `?v=` de `components.css` sobe para 7.4.29.
 
 ## [7.4.28] — 2026-12-26
 - "Tenho caminhão": o título, um passo e o título das vantagens deixam de prometer carga certa.
