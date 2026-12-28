@@ -350,6 +350,10 @@ test.describe("Espaço entre letras aumentado", () => {
         await page.setViewportSize({ width: 320, height: 800 });
         await page.evaluate(() => document.fonts.ready);
         expect(await botao.evaluate(linhas), "linhas do botão do topo a 320 px").toBe(1);
+        // Sem a fonte da web, com a letra mais larga do aparelho, também. A Verdana e, no Linux, a DejaVu Sans.
+        await botao.evaluate((b) => { b.style.fontFamily = 'Verdana, "DejaVu Sans", sans-serif'; });
+        expect(await botao.evaluate(linhas), "linhas do botão do topo a 320 px, com letra larga").toBe(1);
+        await botao.evaluate((b) => { b.style.fontFamily = ""; });
       }
       // E o e-mail do rodapé, também.
       const email = page.locator(".footer-contact .email");
