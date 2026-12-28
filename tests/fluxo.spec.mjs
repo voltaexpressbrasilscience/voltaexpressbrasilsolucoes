@@ -295,6 +295,22 @@ test.describe("Ícones em SVG", () => {
 // L-06 — Metadados: JSON-LD válido (Organization e WebSite na home, Service nas personas), sem promessa de garantia,
 // e manifesto com a cor da marca e o início na própria página.
 test.describe("Metadados", () => {
+  test("a prévia do link usa o título e a descrição da página, e cada página tem os seus", async ({ page, isMobile }) => {
+    test.skip(isMobile, "o HTML é o mesmo no celular");
+    const vistos = [];
+    for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+      await page.goto(caminho);
+      const meta = (nome) => page.locator(`meta[property="${nome}"], meta[name="${nome}"]`).getAttribute("content");
+      const [titulo, descricao] = [await page.title(), await meta("description")];
+      expect(await meta("og:title"), caminho).toBe(titulo);
+      expect(await meta("og:description"), caminho).toBe(descricao);
+      expect(`${titulo} ${descricao}`, caminho).toMatch(/frete|carga/i);
+      vistos.push(titulo, descricao);
+    }
+    expect(new Set(vistos).size).toBe(6);
+    expect(vistos[0], "a página inicial diz o que é").toMatch(/frete de retorno/i);
+  });
+
   const TIPOS = { "/": ["Organization", "WebSite"], "/quero-carregar/": ["Service"], "/quero-transportar/": ["Service"] };
   for (const [caminho, tipos] of Object.entries(TIPOS)) {
     test(`JSON-LD e manifesto em ${caminho}`, async ({ page, isMobile }) => {

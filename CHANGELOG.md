@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.30] — 2026-12-28
+- Página inicial: o título e a descrição dizem o que é o Volta Express e para quem. É o que aparece na busca e na prévia do WhatsApp.
+- Teste: nas 3 páginas, o título e a descrição da prévia são os da página, e cada página tem os seus.
+
 ## [7.4.29] — 2026-12-27
 - Trajeto do exemplo: o leitor de tela ouve "para" entre as duas cidades, no lugar da seta. `?v=` dos 2 `script.js` sobe para 7.4.29.
 - O botão "Entrar / Cadastrar" só fica menor até 340 px. De 341 a 380 px, volta à letra e à folga de antes. `?v=` de `components.css` sobe para 7.4.29.
