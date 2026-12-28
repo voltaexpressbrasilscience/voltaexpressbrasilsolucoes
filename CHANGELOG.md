@@ -4,6 +4,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões
 
 ## [7.4.28] — 2026-12-26
 - "Tenho caminhão": o título, um passo e o título das vantagens deixam de prometer carga certa.
+- O botão "Entrar / Cadastrar" cabe em 1 linha a 320 px com qualquer letra comum do aparelho. No GitHub, sem a fonte da web, ele quebrava em 2 e o teste falhava. O teste passa a conferir também a letra larga. `?v=` de `components.css` sobe para 7.4.28.
 
 ## [7.4.27] — 2026-12-26
 - Textos: a frase do CPF repetido fica mais clara, o motivo da sugestão ganha um exemplo, e sai "no mesmo sentido", que nem toda busca confere.
