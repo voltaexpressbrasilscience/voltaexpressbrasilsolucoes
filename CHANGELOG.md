@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.31] — 2026-12-30
+- Rodapé no tablet: o e-mail segue em 1 linha com qualquer letra comum do aparelho. Antes, em algumas larguras ele quebrava em 2, e no GitHub o teste falhava a 768 px. O teste passa a conferir mais larguras e a letra larga. `?v=` de `components.css` sobe para 7.4.31.
+
 ## [7.4.28] — 2026-12-26
 - "Tenho caminhão": o título, um passo e o título das vantagens deixam de prometer carga certa.
 - O botão "Entrar / Cadastrar" cabe em 1 linha a 320 px com qualquer letra comum do aparelho. No GitHub, sem a fonte da web, ele quebrava em 2 e o teste falhava. O teste passa a conferir também a letra larga. `?v=` de `components.css` sobe para 7.4.28.

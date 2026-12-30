@@ -356,9 +356,14 @@ test.describe("Espaço entre letras aumentado", () => {
       }
       // E o e-mail do rodapé, também.
       const email = page.locator(".footer-contact .email");
-      if (await email.count()) for (const width of [320, 768, 800, 1024, 1280]) {
-        await page.setViewportSize({ width, height: 800 });
-        expect(await email.evaluate(linhas), `linhas do e-mail a ${width} px`).toBe(1);
+      // Com a letra larga também: a largura muda de um aparelho para outro, e a coluna precisa de folga.
+      if (await email.count()) for (const letra of ["", 'Verdana, "DejaVu Sans", sans-serif']) {
+        await page.locator(".site-footer").evaluate((r, l) => { r.style.fontFamily = l; }, letra);
+        for (const width of [320, 761, 768, 800, 1000, 1001, 1024, 1100, 1101, 1280]) {
+          await page.setViewportSize({ width, height: 800 });
+          expect(await email.evaluate(linhas), `linhas do e-mail a ${width} px${letra && ", com letra larga"}`).toBe(1);
+        }
+        await page.locator(".site-footer").evaluate((r) => { r.style.fontFamily = ""; });
       }
       await page.addStyleTag({ content: "* { letter-spacing: .12em !important; word-spacing: .16em !important; line-height: 1.5 !important } p { margin-bottom: 2em !important }" });
       for (const width of [320, 360, 390, 768, 800, 1024, 1280]) {
