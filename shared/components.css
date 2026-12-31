@@ -332,6 +332,10 @@ h3 {
   line-height: 1.1;
 }
 
+.header-actions .btn-sm:hover {
+  transform: none; /* com a letra a 200%, subir 2 px tirava o botão da tela */
+}
+
 /* Botão do menu: desenhado em CSS, funciona mesmo sem a fonte de ícones */
 .menu-toggle {
   display: none;

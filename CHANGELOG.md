@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.38] — 2026-12-31
+- O botão "Entrar / Cadastrar" do topo não sobe mais com o mouse em cima. Com a letra a 200%, ele saía 2 px da tela. `?v=` de `components.css` sobe para 7.4.38.
+- Teste: mede o topo também com o mouse no botão.
+
 ## [7.4.37] — 2026-12-31
 - Celular com a letra a 200%: o botão "Entrar / Cadastrar" fica dentro da barra do topo. Antes, passava dela em cima e embaixo. `?v=` de `components.css` sobe para 7.4.37.
 - Teste: confere a altura do botão em cada largura e letra.

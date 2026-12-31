@@ -505,8 +505,9 @@ for (const [letra, larguras] of [[100, [320, 960, 961, 1024, 1100, 1101, 1280]],
       await page.addStyleTag({ content: `* { transition: none !important; animation: none !important } html { font-size: ${letra}% !important }` });
       for (const width of larguras) {
         await page.setViewportSize({ width, height: 800 });
-        await page.mouse.move(1, 790); // fora do topo: com o mouse em cima, o botão sobe 2 px
         expect(await foraDaTela(page), `fora da tela em ${caminho} a ${width} px`).toEqual([]);
+        await page.locator(".header-actions .btn-sm").hover();
+        expect(await foraDaTela(page), `fora da tela em ${caminho} a ${width} px, com o mouse no botão do topo`).toEqual([]);
         const botao = page.locator(".menu-toggle");
         if (!(await botao.isVisible())) continue;
         await botao.click();
