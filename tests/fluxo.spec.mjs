@@ -459,18 +459,22 @@ test("Rodapé: cada texto do contato fica na altura do seu ícone", async ({ pag
   for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
     await page.goto(caminho);
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [320, 375, 768, 1024, 1280]) {
+    for (const [letra, width] of [100, 200].flatMap((l) => [320, 375, 768, 1024, 1280].map((w) => [l, w]))) {
+      await page.evaluate((l) => { document.documentElement.style.fontSize = `${l}%`; }, letra);
       await page.setViewportSize({ width, height: 800 });
       const linhas = await page.locator(".footer-contact li > *").evaluateAll((l) => l.map((e) => {
         const nos = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, (n) => (n.data.trim() ? 1 : 2)), r = document.createRange();
-        r.selectNodeContents(nos.nextNode());
-        const meio = (c) => c.top + c.height / 2, texto = r.getClientRects()[0];
-        return { texto: e.textContent.trim(), desvio: Math.abs(meio(texto) - meio(e.querySelector("svg").getBoundingClientRect())), altura: e.getBoundingClientRect().height };
+        const partes = []; // todas as linhas do texto, para comparar o meio do bloco inteiro
+        while (nos.nextNode()) { r.selectNodeContents(nos.currentNode); partes.push(...r.getClientRects()); }
+        const meioDoTexto = (Math.min(...partes.map((c) => c.top)) + Math.max(...partes.map((c) => c.bottom))) / 2;
+        const icone = e.querySelector("svg").getBoundingClientRect();
+        return { texto: e.textContent.trim(), linhas: new Set(partes.map((c) => Math.round(c.top))).size, desvio: Math.abs(meioDoTexto - (icone.top + icone.height / 2)), altura: e.getBoundingClientRect().height };
       }));
       expect(linhas.length).toBe(3);
+      if (letra === 200 && width === 320) expect(linhas[1].linhas, "a 320 px com a letra a 200%, o e-mail ocupa 2 linhas").toBe(2);
       for (const { texto, desvio, altura } of linhas) {
-        expect(desvio, `px entre o meio de "${texto}" e o do ícone, em ${caminho} a ${width} px`).toBeLessThanOrEqual(2);
-        expect(altura, `altura de "${texto}" em ${caminho} a ${width} px`).toBeGreaterThanOrEqual(44);
+        expect(desvio, `px entre o meio de "${texto}" e o do ícone, em ${caminho} a ${width} px, letra a ${letra}%`).toBeLessThanOrEqual(2);
+        expect(altura, `altura de "${texto}" em ${caminho} a ${width} px, letra a ${letra}%`).toBeGreaterThanOrEqual(44);
       }
     }
   }
