@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.36] — 2026-12-31
+- Celular com a letra a 200%: com o menu aberto, os nomes compridos quebram em 2 linhas em vez de passar da borda. `?v=` de `components.css` sobe para 7.4.36.
+- Teste: abre o menu em cada largura e letra; e confere, de 961 a 1100 px, que o menu fica recolhido e o botão "Entrar / Cadastrar" segue em 1 linha.
+
 ## [7.4.35] — 2026-12-31
 - Topo: até 1100 px, o menu fica recolhido (antes, até 960). Em "Tenho Carga", de 961 a cerca de 1030 px, o botão "Entrar / Cadastrar" saía da tela.
 - Celular e tablet com a letra a 150% e a 200%: textos do topo, dos cartões, dos botões e do rodapé não ficam mais cortados na borda. O link "Pular para o conteúdo" fica todo escondido até receber o foco. `?v=` de `components.css` e dos 3 `style.css` sobe para 7.4.35.

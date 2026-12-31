@@ -504,7 +504,33 @@ for (const [letra, larguras] of [[100, [320, 960, 961, 1024, 1100, 1101, 1280]],
       for (const width of larguras) {
         await page.setViewportSize({ width, height: 800 });
         expect(await foraDaTela(page), `fora da tela em ${caminho} a ${width} px`).toEqual([]);
+        const botao = page.locator(".menu-toggle");
+        if (!(await botao.isVisible())) continue;
+        await botao.click();
+        await expect(page.locator("#site-nav a").first()).toBeVisible();
+        expect(await foraDaTela(page), `fora da tela em ${caminho} a ${width} px, com o menu aberto`).toEqual([]);
+        await botao.click();
       }
     }
   });
 }
+
+// Até 1100 px o menu fica recolhido: aberto, ele espreme o botão "Entrar / Cadastrar" em 2 linhas.
+test("Topo: o menu recolhe até 1100 px, e o botão de entrar fica em 1 linha", async ({ page, isMobile }) => {
+  test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+  for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+    await page.goto(caminho);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [961, 1000, 1030, 1060, 1100, 1101, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const onde = `em ${caminho} a ${width} px`;
+      await expect(page.locator(".menu-toggle"), `botão do menu ${onde}`).toBeVisible({ visible: width <= 1100 });
+      const linhas = await page.locator(".header-actions .btn-sm").evaluate((e) => {
+        const r = document.createRange();
+        r.selectNodeContents(e);
+        return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size;
+      });
+      expect(linhas, `linhas do botão de entrar ${onde}`).toBe(1);
+    }
+  }
+});
