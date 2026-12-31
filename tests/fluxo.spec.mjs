@@ -491,6 +491,8 @@ const foraDaTela = (page) => page.evaluate(() => {
     if ([...faixa.getClientRects()].some((r) => r.right > borda || r.left < -1)) fora.push(no.data.trim().slice(0, 30));
   }
   if (document.querySelector(".menu-toggle")?.getBoundingClientRect().right > borda) fora.push("botão do menu");
+  const entrar = document.querySelector(".header-actions .btn-sm")?.getBoundingClientRect(), barra = document.querySelector(".site-header")?.getBoundingClientRect();
+  if (entrar && (entrar.top < barra.top || entrar.bottom > barra.bottom)) fora.push(`botão do topo maior que a barra: ${Math.round(entrar.height)} px`);
   if (document.querySelector(".skip-link")?.getBoundingClientRect().bottom > 0) fora.push("link de pular à vista");
   return fora;
 });
@@ -503,6 +505,7 @@ for (const [letra, larguras] of [[100, [320, 960, 961, 1024, 1100, 1101, 1280]],
       await page.addStyleTag({ content: `* { transition: none !important; animation: none !important } html { font-size: ${letra}% !important }` });
       for (const width of larguras) {
         await page.setViewportSize({ width, height: 800 });
+        await page.mouse.move(1, 790); // fora do topo: com o mouse em cima, o botão sobe 2 px
         expect(await foraDaTela(page), `fora da tela em ${caminho} a ${width} px`).toEqual([]);
         const botao = page.locator(".menu-toggle");
         if (!(await botao.isVisible())) continue;

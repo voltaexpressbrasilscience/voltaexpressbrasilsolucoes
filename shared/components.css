@@ -328,7 +328,8 @@ h3 {
 }
 
 .header-actions .btn-sm {
-  padding-inline: min(1.1rem, 17.6px);
+  padding: 0 min(1.1rem, 17.6px); /* a altura vem do min-height; com a letra aumentada, 2 linhas cabem na barra */
+  line-height: 1.1;
 }
 
 /* Botão do menu: desenhado em CSS, funciona mesmo sem a fonte de ícones */

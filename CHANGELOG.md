@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.37] — 2026-12-31
+- Celular com a letra a 200%: o botão "Entrar / Cadastrar" fica dentro da barra do topo. Antes, passava dela em cima e embaixo. `?v=` de `components.css` sobe para 7.4.37.
+- Teste: confere a altura do botão em cada largura e letra.
+
 ## [7.4.36] — 2026-12-31
 - Celular com a letra a 200%: com o menu aberto, os nomes compridos quebram em 2 linhas em vez de passar da borda. `?v=` de `components.css` sobe para 7.4.36.
 - Teste: abre o menu em cada largura e letra; e confere, de 961 a 1100 px, que o menu fica recolhido e o botão "Entrar / Cadastrar" segue em 1 linha.
