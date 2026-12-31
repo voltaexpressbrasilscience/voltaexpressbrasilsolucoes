@@ -1467,9 +1467,11 @@ h3 {
   text-underline-offset: 3px;
 }
 
-/* No tablet, a coluna do contato tem a largura do e-mail inteiro, enquanto couber */
-@media (max-width: 1000px) {
+/* No tablet, a coluna do contato tem a largura do e-mail inteiro, enquanto couber. O espaço menor entre as colunas
+   dá folga para a letra variar de um aparelho para outro */
+@media (max-width: 1100px) {
   .footer-grid {
+    column-gap: 1.5rem;
     grid-template-columns: minmax(min-content, 1.6fr) minmax(min-content, 1fr) auto;
   }
 }

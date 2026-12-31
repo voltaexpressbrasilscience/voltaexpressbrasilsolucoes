@@ -2,6 +2,12 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.32] — 2026-12-30
+- Junta a correção do rodapé (7.4.31) com as entregas 7.4.29 e 7.4.30. `?v=` de `components.css` sobe para 7.4.32, porque o arquivo muda de novo.
+
+## [7.4.31] — 2026-12-30
+- Rodapé no tablet: o e-mail segue em 1 linha com qualquer letra comum do aparelho. Antes, em algumas larguras ele quebrava em 2, e no GitHub o teste falhava a 768 px. O teste passa a conferir mais larguras e a letra larga. `?v=` de `components.css` sobe para 7.4.31.
+
 ## [7.4.30] — 2026-12-28
 - Página inicial: o título e a descrição dizem o que é o Volta Express e para quem. É o que aparece na busca e na prévia do WhatsApp.
 - Teste: nas 3 páginas, o título e a descrição da prévia são os da página, e cada página tem os seus.
