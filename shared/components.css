@@ -1500,6 +1500,7 @@ h3 {
 
   .social {
     justify-content: center;
+    gap: 0.5rem;
   }
 }
 
