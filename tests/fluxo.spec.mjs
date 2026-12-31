@@ -452,3 +452,26 @@ test.describe("Página 404", () => {
     });
   }
 });
+
+// C8: no contato do rodapé, o texto fica na altura do ícone, e o link mantém a altura do toque.
+test("Rodapé: cada texto do contato fica na altura do seu ícone", async ({ page, isMobile }) => {
+  test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+  for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+    await page.goto(caminho);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 375, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const linhas = await page.locator(".footer-contact li > *").evaluateAll((l) => l.map((e) => {
+        const nos = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, (n) => (n.data.trim() ? 1 : 2)), r = document.createRange();
+        r.selectNodeContents(nos.nextNode());
+        const meio = (c) => c.top + c.height / 2, texto = r.getClientRects()[0];
+        return { texto: e.textContent.trim(), desvio: Math.abs(meio(texto) - meio(e.querySelector("svg").getBoundingClientRect())), altura: e.getBoundingClientRect().height };
+      }));
+      expect(linhas.length).toBe(3);
+      for (const { texto, desvio, altura } of linhas) {
+        expect(desvio, `px entre o meio de "${texto}" e o do ícone, em ${caminho} a ${width} px`).toBeLessThanOrEqual(2);
+        expect(altura, `altura de "${texto}" em ${caminho} a ${width} px`).toBeGreaterThanOrEqual(44);
+      }
+    }
+  }
+});

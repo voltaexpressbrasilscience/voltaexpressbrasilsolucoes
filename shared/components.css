@@ -1398,10 +1398,11 @@ h3 {
   text-underline-offset: 3px;
 }
 
-/* O <wbr> do e-mail só funciona em texto corrido, não em flex */
+/* O <wbr> do e-mail só funciona em texto corrido, não em flex. A altura do toque é do link: aqui, ela subiria o texto */
 .footer-contact .email {
   display: inline;
   min-width: 0;
+  min-height: 0;
 }
 
 .footer-contact .bx {

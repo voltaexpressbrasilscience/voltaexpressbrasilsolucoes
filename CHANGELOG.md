@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.34] — 2026-12-31
+- Rodapé: o e-mail fica na altura do ícone, como as outras linhas do contato. Antes, ficava 9 px acima. `?v=` de `components.css` sobe para 7.4.34.
+
 ## [7.4.33] — 2026-12-31
 - Rodapé no tablet: "Tenho Caminhão" e "Entrar / Cadastrar" seguem em 1 linha de 761 a 781 px. O teste confere cada link, também com a letra larga. `?v=` de `components.css` sobe para 7.4.33.
 
