@@ -35,6 +35,7 @@ body {
   background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-wrap: break-word; /* C8: com a letra aumentada, a palavra que não cabe quebra em vez de ser cortada na borda */
 }
 
 img {
@@ -92,7 +93,8 @@ h3 {
 .skip-link {
   position: absolute;
   left: 16px;
-  top: -100px;
+  top: 12px;
+  transform: translateY(calc(-100% - 24px)); /* pela altura dele: com a letra aumentada, -100px deixava um pedaço à vista */
   z-index: 2000;
   background: var(--color-primary);
   color: #fff;
@@ -102,7 +104,7 @@ h3 {
 }
 
 .skip-link:focus {
-  top: 12px;
+  transform: none;
 }
 
 .sr-only {
@@ -159,6 +161,7 @@ h3 {
 /* --- 3. Botões --- */
 .btn {
   display: inline-flex;
+  max-width: 100%;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -272,7 +275,7 @@ h3 {
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: min(1.5rem, 24px); /* os espaços do topo não crescem com a letra: o botão do menu fica dentro da tela */
 }
 
 .brand {
@@ -320,13 +323,18 @@ h3 {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
+  gap: min(0.5rem, 8px);
+  min-width: 0;
+}
+
+.header-actions .btn-sm {
+  padding-inline: min(1.1rem, 17.6px);
 }
 
 /* Botão do menu: desenhado em CSS, funciona mesmo sem a fonte de ícones */
 .menu-toggle {
   display: none;
+  flex-shrink: 0;
   width: var(--tap);
   height: var(--tap);
   border: 0;
@@ -371,7 +379,8 @@ h3 {
   transform: rotate(-45deg);
 }
 
-@media (max-width: 960px) {
+/* O menu aberto pede cerca de 1030 px em "Tenho Carga". Em em, o limite acompanha a letra escolhida no navegador: 68.75em = 1100px */
+@media (max-width: 68.75em) {
   .menu-toggle {
     display: inline-block;
   }
@@ -431,35 +440,26 @@ h3 {
 
 @media (max-width: 380px) {
   .header-actions .btn-sm {
-    padding-inline: 0.8rem;
+    padding-inline: min(0.8rem, 12.8px);
     font-size: 0.9rem;
     white-space: normal;
   }
 
   /* C8: com o espaço entre letras aumentado, o botão quebra em 2 linhas em vez de empurrar o menu para fora */
   .header-inner {
-    gap: 0.75rem;
-  }
-
-  .header-actions {
-    flex-shrink: 1;
-    min-width: 0;
-  }
-
-  .menu-toggle {
-    flex-shrink: 0;
+    gap: min(0.75rem, 12px);
   }
 }
 
 /* O texto do botão cabe em 1 linha a 320 px mesmo com a letra mais larga do aparelho, sem a fonte da web */
 @media (max-width: 340px) {
   .header-actions .btn-sm {
-    padding-inline: 0.5rem;
+    padding-inline: min(0.5rem, 8px);
     font-size: 0.85rem;
   }
 
   .header-inner {
-    gap: 0.5rem;
+    gap: min(0.5rem, 8px);
   }
 }
 
@@ -472,13 +472,13 @@ h3 {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(24px, 4vw, 56px);
 }
 
 .hero h1 {
-  font-size: var(--fs-h1);
+  font-size: min(var(--fs-h1), 18vw); /* o vw só age no celular com a letra muito aumentada: a palavra cabe na linha */
   letter-spacing: -0.02em;
   margin-bottom: 1.25rem;
 }
@@ -601,7 +601,7 @@ h3 {
 
 @media (max-width: 960px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
   }
 
@@ -634,7 +634,7 @@ h3 {
 /* --- 6. Como funciona (passos numerados) --- */
 .steps {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.25rem;
   counter-reset: step;
 }
@@ -693,7 +693,7 @@ h3 {
 
 @media (max-width: 1100px) {
   .steps {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   /* 5 passos em 2 colunas: o último ocupa a linha inteira, centralizado (sem card "sobrando") */
@@ -707,7 +707,7 @@ h3 {
 
 @media (max-width: 600px) {
   .steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .step:last-child:nth-child(odd) {
@@ -776,19 +776,19 @@ h3 {
 
 .offers {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
 @media (max-width: 1100px) {
   .offers {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
   .offers {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -880,7 +880,7 @@ h3 {
 
 .offer-specs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.5rem;
   padding: 0.75rem;
   border-radius: var(--radius-sm);
@@ -922,7 +922,7 @@ h3 {
   flex: 1 1 auto;
   padding-inline: 0.45rem;
   font-size: 0.92rem;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .offers-more {
@@ -948,19 +948,19 @@ h3 {
 /* --- 8. Vantagens --- */
 .benefits {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
 @media (max-width: 1100px) {
   .benefits {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
   .benefits {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1001,7 +1001,7 @@ h3 {
 /* --- 9. Sobre --- */
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
 }
@@ -1020,6 +1020,7 @@ h3 {
   position: absolute;
   right: 16px;
   bottom: -20px;
+  max-width: calc(100% - 32px);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -1027,6 +1028,10 @@ h3 {
   border-radius: var(--radius-md);
   background: #fff;
   box-shadow: var(--shadow-md);
+}
+
+.about-badge > div {
+  min-width: 0;
 }
 
 .about-badge .bx {
@@ -1093,7 +1098,7 @@ h3 {
 
 .features {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.75rem;
   margin: 1.25rem 0 1.5rem;
 }
@@ -1112,7 +1117,7 @@ h3 {
 
 @media (max-width: 960px) {
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .about-media {
@@ -1123,14 +1128,14 @@ h3 {
 
 @media (max-width: 600px) {
   .features {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /* --- 10. O que a plataforma faz e o que fica com a pessoa --- */
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -1138,11 +1143,12 @@ h3 {
   background: #fff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
+  padding: min(1.75rem, 28px);
   color: var(--color-text-muted);
 }
 
 .fact h3 {
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1200,26 +1206,26 @@ h3 {
 
 @media (max-width: 900px) {
   .facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /* --- 10b. Depoimentos reais (shared/depoimentos.js) --- */
 .testimonials {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
 @media (max-width: 1100px) {
   .testimonials {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
   .testimonials {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1348,6 +1354,7 @@ h3 {
 
 /* --- 13. Rodapé --- */
 .site-footer {
+  container-type: inline-size;
   background: var(--color-dark);
   color: var(--color-dark-text);
   border-top: 4px solid var(--color-brand);
@@ -1377,7 +1384,7 @@ h3 {
 }
 
 .footer-contact a {
-  overflow-wrap: break-word;
+  max-width: 100%;
 }
 
 .footer-links a,
@@ -1466,6 +1473,19 @@ h3 {
   color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* C8: tablet com a letra aumentada: uma coluna, como no celular */
+@container (max-width: 30rem) {
+  .footer-grid.footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  .footer-brand img,
+  .footer-brand p {
+    margin-inline: auto;
+  }
 }
 
 /* No tablet, a coluna do contato tem a largura do e-mail inteiro, enquanto couber. O espaço menor entre as colunas
@@ -1611,7 +1631,7 @@ h3 {
 
 .modal-data {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -1632,7 +1652,7 @@ h3 {
 
 @media (max-width: 600px) {
   .modal-data {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -1695,7 +1715,7 @@ html:not(.js) .menu-toggle {
   display: none;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 68.75em) {
   html:not(.js) .site-header {
     position: static;
     height: auto;

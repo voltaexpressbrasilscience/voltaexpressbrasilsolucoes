@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.35] — 2026-12-31
+- Topo: até 1100 px, o menu fica recolhido (antes, até 960). Em "Tenho Carga", de 961 a cerca de 1030 px, o botão "Entrar / Cadastrar" saía da tela.
+- Celular e tablet com a letra a 150% e a 200%: textos do topo, dos cartões, dos botões e do rodapé não ficam mais cortados na borda. O link "Pular para o conteúdo" fica todo escondido até receber o foco. `?v=` de `components.css` e dos 3 `style.css` sobe para 7.4.35.
+
 ## [7.4.34] — 2026-12-31
 - Rodapé: o e-mail fica na altura do ícone, como as outras linhas do contato. Antes, ficava 9 px acima. `?v=` de `components.css` sobe para 7.4.34.
 

@@ -20,6 +20,6 @@
   .about-badge {
     right: 50%;
     transform: translateX(50%);
-    white-space: nowrap;
+    width: max-content; /* 1 linha enquanto couber; o max-width do selo segura na tela */
   }
 }

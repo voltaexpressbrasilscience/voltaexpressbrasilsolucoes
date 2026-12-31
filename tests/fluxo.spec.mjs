@@ -471,7 +471,7 @@ test("Rodapé: cada texto do contato fica na altura do seu ícone", async ({ pag
         return { texto: e.textContent.trim(), linhas: new Set(partes.map((c) => Math.round(c.top))).size, desvio: Math.abs(meioDoTexto - (icone.top + icone.height / 2)), altura: e.getBoundingClientRect().height };
       }));
       expect(linhas.length).toBe(3);
-      if (letra === 200 && width === 320) expect(linhas[1].linhas, "a 320 px com a letra a 200%, o e-mail ocupa 2 linhas").toBe(2);
+      if (letra === 200 && width === 320) expect(linhas[1].linhas, "a 320 px com a letra a 200%, o e-mail ocupa mais de 1 linha").toBeGreaterThan(1);
       for (const { texto, desvio, altura } of linhas) {
         expect(desvio, `px entre o meio de "${texto}" e o do ícone, em ${caminho} a ${width} px, letra a ${letra}%`).toBeLessThanOrEqual(2);
         expect(altura, `altura de "${texto}" em ${caminho} a ${width} px, letra a ${letra}%`).toBeGreaterThanOrEqual(44);
@@ -479,3 +479,32 @@ test("Rodapé: cada texto do contato fica na altura do seu ícone", async ({ pag
     }
   }
 });
+
+// C8: o site esconde o que passa da borda; aqui, nenhum texto nem o botão do menu pode ficar cortado.
+const foraDaTela = (page) => page.evaluate(() => {
+  const borda = document.documentElement.clientWidth + 1, fora = [];
+  const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), faixa = document.createRange();
+  while (textos.nextNode()) {
+    const no = textos.currentNode, e = no.parentElement;
+    if (!no.data.trim() || e.closest(".sr-only, .skip-link, script, style, noscript, dialog") || !e.checkVisibility({ visibilityProperty: true })) continue;
+    faixa.selectNodeContents(no);
+    if ([...faixa.getClientRects()].some((r) => r.right > borda || r.left < -1)) fora.push(no.data.trim().slice(0, 30));
+  }
+  if (document.querySelector(".menu-toggle")?.getBoundingClientRect().right > borda) fora.push("botão do menu");
+  if (document.querySelector(".skip-link")?.getBoundingClientRect().bottom > 0) fora.push("link de pular à vista");
+  return fora;
+});
+for (const [letra, larguras] of [[100, [320, 960, 961, 1024, 1100, 1101, 1280]], [150, [320, 360, 390, 768, 960]], [200, [320, 360, 390, 412, 480, 640, 768, 820, 960]]]) {
+  test(`C8: com a letra a ${letra}%, nenhum texto fica cortado na borda da tela`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+    for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+      await page.goto(caminho);
+      await page.evaluate(() => document.fonts.ready);
+      await page.addStyleTag({ content: `* { transition: none !important; animation: none !important } html { font-size: ${letra}% !important }` });
+      for (const width of larguras) {
+        await page.setViewportSize({ width, height: 800 });
+        expect(await foraDaTela(page), `fora da tela em ${caminho} a ${width} px`).toEqual([]);
+      }
+    }
+  });
+}
