@@ -380,9 +380,10 @@ test.describe("Espaço entre letras aumentado", () => {
       // Com a letra larga também: a largura muda de um aparelho para outro, e a coluna precisa de folga.
       if (await email.count()) for (const letra of ["", 'Verdana, "DejaVu Sans", sans-serif']) {
         await page.locator(".site-footer").evaluate((r, l) => { r.style.fontFamily = l; }, letra);
-        for (const width of [320, 761, 768, 800, 1000, 1001, 1024, 1100, 1101, 1280]) {
+        for (const width of [320, 600, 640, 700, 761, 768, 781, 800, 1000, 1001, 1024, 1100, 1101, 1280]) {
           await page.setViewportSize({ width, height: 800 });
           expect(await email.evaluate(linhas), `linhas do e-mail a ${width} px${letra && ", com letra larga"}`).toBe(1);
+          for (const link of await page.locator(".footer-links a").all()) expect(await link.evaluate(linhas), `linhas de "${await link.innerText()}" a ${width} px${letra && ", com letra larga"}`).toBe(1);
         }
         await page.locator(".site-footer").evaluate((r) => { r.style.fontFamily = ""; });
       }

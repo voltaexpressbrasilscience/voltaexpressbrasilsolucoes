@@ -1471,8 +1471,19 @@ h3 {
    dá folga para a letra variar de um aparelho para outro */
 @media (max-width: 1100px) {
   .footer-grid {
-    column-gap: 1.5rem;
+    column-gap: 1.25rem;
     grid-template-columns: minmax(min-content, 1.6fr) minmax(min-content, 1fr) auto;
+  }
+
+  /* A coluna dos links também cabe o maior deles em 1 linha. Quem cede espaço são os ícones das redes: ficam mais
+     juntos e, em último caso, passam para a linha de baixo */
+  .footer-links a {
+    white-space: nowrap;
+  }
+
+  .social {
+    flex-wrap: wrap;
+    gap: 0.25rem;
   }
 }
 

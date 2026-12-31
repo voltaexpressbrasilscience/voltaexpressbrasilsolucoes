@@ -2,6 +2,9 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.33] — 2026-12-31
+- Rodapé no tablet: "Tenho Caminhão" e "Entrar / Cadastrar" seguem em 1 linha de 761 a 781 px. O teste confere cada link, também com a letra larga. `?v=` de `components.css` sobe para 7.4.33.
+
 ## [7.4.32] — 2026-12-30
 - Junta a correção do rodapé (7.4.31) com as entregas 7.4.29 e 7.4.30. `?v=` de `components.css` sobe para 7.4.32, porque o arquivo muda de novo.
 
