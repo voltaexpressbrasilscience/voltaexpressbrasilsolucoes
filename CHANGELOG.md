@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.40] — 2027-01-01
+- Celular com a letra a 200%: a barra do topo cresce com a letra, e o anel de foco do botão "Entrar / Cadastrar" aparece inteiro. Antes, perdia até 6 px em cima. Na letra normal, a barra segue com 72 px.
+- Celular com a letra a 150% e a 200%: os cartões da página inicial e, sem a fonte da web, o botão "Voltar para o início" e as perguntas cabem na tela. Antes, passavam da borda em até 70 px.
+- Testes: o anel de foco e as caixas, com a letra de reserva e com uma letra larga. `?v=` de `tokens.css`, `components.css` e do `style.css` da página inicial sobe para 7.4.40.
+
 ## [7.4.39] — 2027-01-01
 - Documentação (C12 do MVP): o `docs/MVP.md` estava com a data de 08/12 e dizia que os testes ainda não tinham rodado neste repositório. Agora traz o que passou e o que falhou no GitHub. O C1 passa de "Atende" para "Parcial": a seção do problema e do público ainda não está na `main`.
 - Teste novo: `tests/mvp.spec.mjs` confere o resumo, a data (real e não mais nova que este histórico), as versões e os arquivos citados. O site é o mesmo, então nenhum `?v=` muda.

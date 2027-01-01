@@ -520,6 +520,52 @@ for (const [letra, larguras] of [[100, [320, 960, 961, 1024, 1100, 1101, 1280]],
 }
 
 // Até 1100 px o menu fica recolhido: aberto, ele espreme o botão "Entrar / Cadastrar" em 2 linhas.
+// C8: as caixas também cabem na tela sem a fonte da web, com a letra de reserva e com uma bem larga (a Verdana e, no Linux, a DejaVu Sans).
+for (const [nome, familia] of [["de reserva", ""], ["larga", 'Verdana, "DejaVu Sans", sans-serif']]) {
+  test(`C8: com a letra ${nome} a 150% e a 200%, nenhuma caixa passa da borda`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+    for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) for (const letra of [150, 200]) {
+      await page.goto(caminho);
+      await page.addStyleTag({ content: `* { transition: none !important; animation: none !important; ${familia && `font-family: ${familia} !important`} } html { font-size: ${letra}% !important }` });
+      await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.removeAttribute("name"); d.open = true; }));
+      for (const width of [320, 340, 360, 381, 412, 480, 640]) {
+        await page.setViewportSize({ width, height: 800 });
+        const fora = await page.evaluate(() => {
+          const borda = document.documentElement.clientWidth + 1;
+          const caixas = [...document.querySelectorAll(".persona-card, .hero-home, .eyebrow, .faq-item, .faq-item summary, .faq-item p")];
+          if (!caixas.length) return ["nenhuma caixa medida"];
+          return caixas.filter((e) => e.getBoundingClientRect().right > borda || e.scrollWidth > e.clientWidth + 1)
+            .map((e) => `${e.className || e.tagName}: ${e.textContent.trim().slice(0, 25)}`);
+        });
+        expect(fora, `caixas fora da borda em ${caminho} a ${width} px, letra a ${letra}%`).toEqual([]);
+      }
+    }
+  });
+}
+
+// C8 (WCAG 2.4.7): o anel de foco do botão do topo aparece inteiro, dentro da tela, também com a letra aumentada.
+test("Topo: o anel de foco do botão de entrar não é cortado", async ({ page, isMobile }) => {
+  test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+  await page.goto("/");
+  await page.addStyleTag({ content: "* { transition: none !important }" });
+  for (const letra of [100, 150, 200]) {
+    await page.evaluate((l) => { document.documentElement.style.fontSize = `${l}%`; }, letra);
+    for (const width of [320, 360, 381, 412, 480, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.locator(".brand").focus();
+      await page.keyboard.press("Tab");
+      const { foco, anel, acima } = await page.evaluate(() => {
+        const b = document.activeElement, c = getComputedStyle(b);
+        const anel = c.outlineStyle === "none" ? 0 : parseFloat(c.outlineWidth) + parseFloat(c.outlineOffset);
+        return { foco: b.matches(".header-actions .btn-sm"), anel, acima: b.getBoundingClientRect().top - anel };
+      });
+      expect(foco, "o Tab chega ao botão de entrar").toBe(true);
+      expect(anel, "px do anel").toBeGreaterThan(0);
+      expect(acima, `px entre a borda da tela e o anel a ${width} px, letra a ${letra}%`).toBeGreaterThanOrEqual(0);
+    }
+  }
+});
+
 test("Topo: o menu recolhe até 1100 px, e o botão de entrar fica em 1 linha", async ({ page, isMobile }) => {
   test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
   for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {

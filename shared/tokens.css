@@ -58,7 +58,7 @@
 
   /* --- Interação --- */
   --tap: 44px;                     /* alvo de toque mínimo (WCAG 2.2 recomenda 44px) */
-  --header-h: 72px;
+  --header-h: max(72px, 2.75rem);  /* cresce com a letra: a 200%, o botão e o anel de foco cabem na barra */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --t-fast: 0.2s var(--ease);
   --t-base: 0.35s var(--ease);
