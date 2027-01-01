@@ -618,12 +618,12 @@ for (const letra of ["do site", "larga"]) test(`Topo, letra ${letra}: o menu rec
       });
       expect(linhas, `linhas do botão de entrar ${onde}`).toBe(1);
       if (width <= 1100) continue;
-      // O menu aberto cede o respiro, mas nenhum nome encosta no vizinho nem sai da barra.
+      // O menu aberto cede o respiro antes do texto: cada nome segue em 1 linha, sem encostar no vizinho nem sair da barra.
       const fora = await page.evaluate(() => {
         const barra = document.querySelector(".site-header").getBoundingClientRect();
-        const nomes = [...document.querySelectorAll(".site-nav a")].map((a) => { const r = document.createRange(); r.selectNodeContents(a); return [a.textContent, r.getBoundingClientRect()]; });
+        const nomes = [...document.querySelectorAll(".site-nav a")].map((a) => { const r = document.createRange(); r.selectNodeContents(a); return [a.textContent, r.getBoundingClientRect(), new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size]; });
         const entrar = document.querySelector(".header-actions").getBoundingClientRect();
-        return nomes.filter(([, r], i) => r.right + 8 > (nomes[i + 1]?.[1] ?? entrar).left || r.top < barra.top || r.bottom > barra.bottom).map(([nome]) => nome);
+        return nomes.filter(([, r, linhas], i) => linhas > 1 || r.right + 8 > (nomes[i + 1]?.[1] ?? entrar).left || r.top < barra.top || r.bottom > barra.bottom).map(([nome]) => nome);
       });
       expect(fora, `nomes do menu apertados ${onde}`).toEqual([]);
     }
