@@ -17,3 +17,59 @@ exclude:
   - playwright.config.mjs
   - test-results/
   - playwright-report/
+  # Imagens fora da publicação.
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-1-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-1-736.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-1.jpg
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-2-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-2-736.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-2.jpg
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-3-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-3-736.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-3.jpg
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-4-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-4-736.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-4.jpg
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-5-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-5-736.webp
+  - quero-carregar/assets/transportador/buscar-carga/caminhao-caixas-5.jpg
+  - quero-carregar/assets/transportador/buscar-carga/deposito-1-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-1-736.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-1.jpg
+  - quero-carregar/assets/transportador/buscar-carga/deposito-2-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-2-598.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-2.jpg
+  - quero-carregar/assets/transportador/buscar-carga/deposito-3-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-3-736.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-3.jpg
+  - quero-carregar/assets/transportador/buscar-carga/deposito-4-400.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-4-736.webp
+  - quero-carregar/assets/transportador/buscar-carga/deposito-4.jpg
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-amarelo-8-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-amarelo-8-800.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-amarelo-8.jpg
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-azul-1-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-azul-1.jpg
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-azul-6-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-azul-6-800.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-azul-6.png
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-frota-4-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-frota-4-800.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-frota-4.jpg
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-frota-frigorifico-2-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-frota-frigorifico-2-800.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-frota-frigorifico-2.jpg
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-laranja-3-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-laranja-3-537.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-laranja-3.jpg
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-preto-5-400.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-preto-5-800.webp
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-preto-5.jpg
+  # Imagens fora da publicação.
+  - assets/voltaexpressbrasil/Volta-Express-painel-1.jpg
+  - assets/voltaexpressbrasil/Volta-Express-porto-1.jpg
+  - assets/voltaexpressbrasil/caminhao-na-mecanica.jpg
+  - "quero-transportar/assets/embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao (3).jpg"
+  - quero-transportar/assets/embarcador/buscar-caminhao/caminhao-no-centro-de-distribuicao.jpg
+  - quero-carregar/assets/transportador/persona
+  - quero-transportar/assets/embarcador/persona

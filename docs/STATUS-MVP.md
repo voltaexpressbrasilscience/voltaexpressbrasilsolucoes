@@ -1,5 +1,8 @@
 # Status e caminho até o MVP — Landing Volta Express Brasil
 
+> **Registro histórico.** Retrato de novembro de 2026. O estado atual está em [MVP.md](MVP.md).
+
+
 > Atualizado em 06/11/2026. Fonte: `CHANGELOG.md`, `docs/PLANO-DE-ACAO.md`, `docs/RELATORIO.md`, o backlog do README e o estado do repositório.
 > **MVP** aqui é: a landing publicada no domínio oficial com HTTPS, levando cada persona direto ao cadastro certo da plataforma, com links legais (LGPD) e medição do funil.
 
@@ -35,7 +38,7 @@
 ## O que já foi feito
 - **v7.0 (26/10/2026):** performance (sem ScrollReveal, uma fonte, `defer`), design system em `shared/` (tokens, componentes e JS comum), contraste AA, header, rodapé e WhatsApp iguais nas 3 páginas, hero com 2 ações, alvos ≥ 44 px, FAQ nativo, modal acessível.
 - **v7.0.1 (28/10/2026):** contato oficial unificado com a plataforma e o Hub (e-mail e WhatsApp) e redes sociais (Instagram, Facebook, YouTube, X e TikTok) nas 3 páginas.
-- Páginas por persona: Home, Quero Carregar (caminhoneiro) e Quero Transportar (embarcador), com mural de cargas e veículos, trajeto no mapa, vantagens, depoimentos e FAQ.
+- Páginas por persona: Home, Quero Carregar (caminhoneiro) e Quero Transportar (embarcador), com mural de cargas e veículos, trajeto no mapa, vantagens, o que a plataforma confere e FAQ.
 
 ## O que falta para o MVP
 | # | Tarefa | Origem | Pronto quando |

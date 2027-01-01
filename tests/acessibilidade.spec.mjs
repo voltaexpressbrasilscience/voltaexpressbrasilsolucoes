@@ -1,9 +1,9 @@
-// #35 — Acessibilidade: nenhuma violação do axe (WCAG 2.1 A e AA) nas 3 páginas e no modal aberto.
+// #35 — Acessibilidade: nenhuma violação do axe (WCAG 2.1 A e AA e WCAG 2.2 AA) nas 3 páginas e no modal aberto.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { semRedeExterna } from "./apoio.mjs";
 
-const REGRAS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
+const REGRAS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 test.use({ reducedMotion: "reduce" }); // sem animação de entrada: o axe mede as cores finais
 
@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
   await semRedeExterna(page);
 });
 
-for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/", "/endereco-que-nao-existe/"]) {
   test(`axe sem violações em ${caminho}`, async ({ page }) => {
     await page.goto(caminho);
     await page.waitForLoadState("load");

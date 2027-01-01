@@ -22,6 +22,9 @@ VEB.waLink = (mensagem) =>
 VEB.esc = (valor) =>
   String(valor).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+/** Cartões na abertura da lista: 3 em uma coluna (celular), para a página não ficar longa; 6 nas telas maiores. */
+VEB.primeirosCartoes = () => (window.matchMedia("(max-width: 680px)").matches ? 3 : 6);
+
 /* --- Links de WhatsApp: todo elemento com data-wa recebe o número central --- */
 function setupWhatsappLinks(root = document) {
   root.querySelectorAll("[data-wa]").forEach((link) => {
@@ -35,22 +38,46 @@ function setupMenu() {
   const nav = document.getElementById("site-nav");
   if (!toggle || !nav) return;
 
+  // Com o menu aberto, o resto da página fica inerte: o leitor de tela também não chega ao que está atrás.
+  const cabecalho = toggle.closest(".site-header");
+  const fundo = [...cabecalho.parentElement.children].filter((e) => e !== cabecalho && e.tagName !== "SCRIPT");
+
   const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     nav.classList.toggle("is-open", open);
+    fundo.forEach((e) => e.toggleAttribute("inert", open));
   };
 
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+    if (!nav.classList.contains("is-open")) return;
+    if (e.key === "Escape") {
       setOpen(false);
       toggle.focus();
+      return;
+    }
+    // Aberto, o Tab dá a volta entre o primeiro link e o botão, que vem depois do menu na página.
+    // Se a tela alargou com o menu aberto, o botão some: nada a segurar.
+    if (e.key !== "Tab" || !toggle.getClientRects().length) return;
+    const primeiro = nav.querySelector("a");
+    const ativo = document.activeElement;
+    const fora = !ativo.closest(".site-header");
+    if (e.shiftKey && (ativo === primeiro || fora)) {
+      e.preventDefault();
+      toggle.focus();
+    } else if (!e.shiftKey && (ativo === toggle || fora)) {
+      e.preventDefault();
+      primeiro.focus();
     }
   });
   document.addEventListener("click", (e) => {
     if (nav.classList.contains("is-open") && !e.target.closest(".site-header")) setOpen(false);
+  });
+  // Se a tela alarga, o botão some: fecha, para o fundo não ficar parado.
+  window.addEventListener("resize", () => {
+    if (nav.classList.contains("is-open") && !toggle.getClientRects().length) setOpen(false);
   });
 }
 
@@ -142,11 +169,17 @@ VEB.modal = (() => {
   return { open, close };
 })();
 
-/** Mapa de trajeto (Google Maps Embed) carregado só quando o modal abre. */
+/** Mapa de trajeto (Google Maps Embed) carregado só quando o modal abre.
+ *  O link abaixo do mapa é a alternativa (L-12, C6): abre o mesmo trajeto no Google Maps sem a chave,
+ *  e vale quando o mapa embutido não carrega (rede, bloqueio ou chave restrita). */
 VEB.mapEmbed = (origem, destino) => {
+  const o = encodeURIComponent(origem);
+  const d = encodeURIComponent(destino);
   const src = `https://www.google.com/maps/embed/v1/directions?key=${VEB.mapsKey}` +
-    `&origin=${encodeURIComponent(origem)}&destination=${encodeURIComponent(destino)}&mode=driving`;
-  return `<iframe src="${src}" title="Mapa do trajeto de ${VEB.esc(origem)} até ${VEB.esc(destino)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    `&origin=${o}&destination=${d}&mode=driving`;
+  const link = `https://www.google.com/maps/dir/?api=1&amp;origin=${o}&amp;destination=${d}&amp;travelmode=driving`;
+  return `<iframe src="${src}" title="Mapa do trajeto de ${VEB.esc(origem)} até ${VEB.esc(destino)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>` +
+    `<a class="modal-map-link" href="${link}" target="_blank" rel="noopener">Abrir o trajeto no Google Maps <span class="sr-only">(abre em nova aba)</span></a>`;
 };
 
 document.addEventListener("DOMContentLoaded", () => {

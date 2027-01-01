@@ -1,5 +1,8 @@
 # Relatório — Landing Page Volta Express Brasil
 
+> **Registro histórico.** Relatório da v7.0, de 26/10/2026. O estado atual está em [MVP.md](MVP.md).
+
+
 > Atualizado em 26/10/2026, versão 7.0 (branch `v6.3-incubacao`). Escopo: `index.html` (home), `/quero-carregar` (caminhoneiro) e `/quero-transportar` (embarcador).
 > Premissa: preservar regras de negócio, nome e logos. O diagnóstico de set/2026 está no fim deste arquivo.
 

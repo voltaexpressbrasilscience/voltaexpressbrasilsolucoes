@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Volta Express Brasil | Quero Transportar</title>
-  <meta name="description" content="Conecte sua mercadoria a uma rede de motoristas qualificados em todo o Brasil. Segurança, agilidade e o melhor custo-benefício para sua logística." />
+  <meta name="description" content="Publique a sua carga e encontre motoristas para levá-la. Veja caminhões que passam pelo trecho e negocie o frete direto." />
   <meta name="theme-color" content="#104ac8" />
   <!-- Compartilhamento (WhatsApp, redes) e buscadores (#38) -->
   <link rel="canonical" href="https://voltaexpressbrasil.com.br/quero-transportar/" />
@@ -12,7 +12,7 @@
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Volta Express Brasil" />
   <meta property="og:title" content="Volta Express Brasil | Quero Transportar" />
-  <meta property="og:description" content="Conecte sua mercadoria a uma rede de motoristas qualificados em todo o Brasil. Segurança, agilidade e o melhor custo-benefício para sua logística." />
+  <meta property="og:description" content="Publique a sua carga e encontre motoristas para levá-la. Veja caminhões que passam pelo trecho e negocie o frete direto." />
   <meta property="og:url" content="https://voltaexpressbrasil.com.br/quero-transportar/" />
   <meta property="og:image" content="https://voltaexpressbrasil.com.br/quero-transportar/assets/embarcador/buscar-caminhao/banner-caminhao-1536.webp" />
   <meta property="og:image:type" content="image/webp" />
@@ -20,28 +20,55 @@
   <meta property="og:image:height" content="1024" />
   <meta property="og:image:alt" content="Caminhão baú pronto para transportar a sua carga" />
   <meta name="twitter:card" content="summary_large_image" />
+  <!-- Dados estruturados para a busca (L-06): quem é a VEB e o que a página oferece -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Motoristas para a sua carga",
+    "serviceType": "Conexão entre embarcadores e motoristas",
+    "url": "https://voltaexpressbrasil.com.br/quero-transportar/",
+    "provider": {
+      "@type": "Organization",
+      "@id": "https://voltaexpressbrasil.com.br/#organizacao",
+      "name": "Volta Express Brasil",
+      "url": "https://voltaexpressbrasil.com.br/"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Brasil"
+    },
+    "audience": {
+      "@type": "Audience",
+      "audienceType": "Embarcadores"
+    },
+    "description": "Publique a sua carga e encontre motoristas para levá-la. Veja caminhões que passam pelo trecho e negocie o frete direto."
+  }
+  </script>
 
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    // Se um script da página não carregar, ela passa a valer como sem JavaScript (ver "sem-js" no components.css).
+    addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("js"); }, true);
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" /></noscript>
-
-  <link rel="stylesheet" href="../shared/tokens.css?v=7.0.0" />
-  <link rel="stylesheet" href="../shared/components.css?v=7.2.3" />
-  <link rel="stylesheet" href="./style.css?v=7.0.0" />
+  <link rel="stylesheet" href="../shared/tokens.css?v=7.4.40" />
+  <link rel="stylesheet" href="../shared/components.css?v=7.4.42" />
+  <link rel="stylesheet" href="./style.css?v=7.4.35" />
 
   <link rel="apple-touch-icon" sizes="180x180" href="./public/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="./public/favicon-16x16.png" />
   <link rel="manifest" href="./public/site.webmanifest" />
 
-  <script src="../shared/site.js?v=7.1.3" defer></script>
-  <script src="./viagens.js?v=7.0.0" defer></script>
-  <script src="./script.js?v=7.0.0" defer></script>
+  <script src="../shared/site.js?v=7.4.16" defer></script>
+  <script src="./viagens.js?v=7.4.26" defer></script>
+  <script src="./script.js?v=7.4.29" defer></script>
+  <script src="../shared/depoimentos.js?v=7.4.24" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -78,9 +105,9 @@
         <div class="hero-text">
           <p class="eyebrow">Sou Embarcador</p>
           <h1>Sua <span class="hl">Carga</span> no <span class="hl">Caminhão</span> Certo</h1>
-          <p class="lead">Conecte sua mercadoria a uma rede de motoristas qualificados em todo o Brasil. Segurança, agilidade e o melhor custo-benefício para sua logística.</p>
+          <p class="lead">Publique a sua carga e encontre caminhões que já vão passar pelo seu trecho. Você negocia o frete direto com o motorista.</p>
                     <a href="../index.html" class="hero-home" aria-label="Voltar para a página inicial do Volta Express Brasil">
-            <span class="hero-home-arrow" aria-hidden="true"><i class="bx bx-left-arrow-alt"></i></span>
+            <span class="hero-home-arrow" aria-hidden="true"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-left-arrow-alt"></use></svg></span>
             <span class="hero-home-logo" aria-hidden="true">
               <img src="../assets/logo-volta-express-120.webp" srcset="../assets/logo-volta-express-120.webp 120w, ../assets/logo-volta-express-240.webp 240w" sizes="48px" alt="" width="48" height="32" decoding="async" />
             </span>
@@ -89,8 +116,8 @@
             </span>
           </a>
           <div class="hero-actions">
-            <a href="https://voltaexpress.com.br/cadastro?perfil=carga" class="btn btn-primary btn-lg"><i class="bx bxs-package" aria-hidden="true"></i> Encontrar Caminhão</a>
-            <a href="https://wa.me/5532988367667" data-wa="Olá! Tenho uma carga e vim pela página Quero Transportar do Volta Express." class="btn btn-whatsapp-outline btn-lg" target="_blank" rel="noopener"><i class="bx bxl-whatsapp" aria-hidden="true"></i> Falar no WhatsApp</a>
+            <a href="https://voltaexpress.com.br/cadastro?perfil=carga" class="btn btn-primary btn-lg"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-package"></use></svg> Encontrar Caminhão</a>
+            <a href="https://wa.me/5532988367667" data-wa="Olá! Tenho uma carga e vim pela página Quero Transportar do Volta Express." class="btn btn-whatsapp-outline btn-lg" target="_blank" rel="noopener"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Falar no WhatsApp</a>
           </div>
         </div>
         <div class="hero-media">
@@ -108,29 +135,29 @@
         </div>
         <ol class="steps">
           <li class="step" data-reveal>
-            <span class="step-icon"><i class="bx bxs-edit-location" aria-hidden="true"></i></span>
+            <span class="step-icon"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-edit-location"></use></svg></span>
             <h3>Anuncie sua Carga</h3>
             <p>Insira os detalhes da mercadoria, origem, destino e o tipo de veículo necessário.</p>
           </li>
           <li class="step" data-reveal>
-            <span class="step-icon"><i class="bx bxs-megaphone" aria-hidden="true"></i></span>
-            <h3>Receba Propostas</h3>
-            <p>Motoristas qualificados visualizarão seu anúncio e enviarão propostas de frete.</p>
+            <span class="step-icon"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-megaphone"></use></svg></span>
+            <h3>Veja quem passa por ali</h3>
+            <p>A plataforma procura caminhões no caminho e na data da sua carga.</p>
           </li>
           <li class="step" data-reveal>
-            <span class="step-icon"><i class="bx bxs-user-check" aria-hidden="true"></i></span>
-            <h3>Analise Perfis</h3>
-            <p>Verifique avaliações, histórico de entregas e documentos dos motoristas interessados.</p>
+            <span class="step-icon"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-user-check"></use></svg></span>
+            <h3>Confira antes de fechar</h3>
+            <p>Peça os documentos do motorista e do caminhão e tire as suas dúvidas.</p>
           </li>
           <li class="step" data-reveal>
-            <span class="step-icon"><i class="bx bxs-chat" aria-hidden="true"></i></span>
+            <span class="step-icon"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-chat"></use></svg></span>
             <h3>Combine os Detalhes</h3>
-            <p>Use nosso chat direto para alinhar prazos, valores e detalhes específicos da carga.</p>
+            <p>Pelo WhatsApp, acertem o valor, o prazo e os cuidados com a carga.</p>
           </li>
           <li class="step" data-reveal>
-            <span class="step-icon"><i class="bx bxs-truck" aria-hidden="true"></i></span>
+            <span class="step-icon"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-truck"></use></svg></span>
             <h3>Carga em Trânsito</h3>
-            <p>Confirme a contratação e acompanhe o sucesso da sua entrega com tranquilidade.</p>
+            <p>Combine com o motorista como ele vai avisar da coleta e da entrega.</p>
           </li>
         </ol>
       </div>
@@ -141,24 +168,25 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Oportunidades Disponíveis</p>
-          <h2>Explore as melhores ofertas dos motoristas bem avaliados</h2>
+          <h2>Veja como os caminhões aparecem para você</h2>
         </div>
         <p class="notice">
-          <span><i class="bx bx-info-circle" aria-hidden="true"></i> Exemplos ilustrativos. As ofertas reais estão na plataforma.</span>
+          <span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-info-circle"></use></svg> Exemplos ilustrativos. As ofertas reais estão na plataforma.</span>
           <a href="https://voltaexpress.com.br/">Ver ofertas na plataforma</a>
         </p>
 
-        <div class="search">
-          <i class="bx bx-search" aria-hidden="true"></i>
+        <div class="search so-com-js">
+          <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-search"></use></svg>
           <label class="sr-only" for="search-input">Buscar caminhão por cidade ou tipo de veículo</label>
           <input type="search" id="search-input" placeholder="Para onde você quer transportar? (Ex: São Paulo, Sider, Van...)" autocomplete="off" />
         </div>
 
         <div class="offers" id="services-content" aria-live="polite">
-          <p class="offers-empty">Carregando ofertas...</p>
+          <p class="offers-empty so-com-js">Carregando ofertas...</p>
+          <p class="offers-empty sem-js">Os exemplos não carregaram. Recarregue a página para ver de novo.</p>
         </div>
 
-        <div class="offers-more">
+        <div class="offers-more so-com-js">
           <button id="load-more-btn" class="btn btn-outline" type="button">Ver mais viagens</button>
           <p id="all-loaded-msg" class="offers-end" hidden>Isso é tudo! Todas as viagens foram exibidas.</p>
         </div>
@@ -178,7 +206,6 @@
         </div>
         <div class="modal-body">
           <dl class="modal-data">
-            <div><dt>Data</dt><dd id="route-modal-data"></dd></div>
             <div><dt>Capacidade</dt><dd id="route-modal-capacidade"></dd></div>
             <div><dt>Volume</dt><dd id="route-modal-volume"></dd></div>
             <div><dt>Veículo</dt><dd id="route-modal-veiculo"></dd></div>
@@ -186,7 +213,7 @@
           <div class="modal-map" id="modal-map"></div>
         </div>
         <div class="modal-footer">
-          <a href="https://wa.me/5532988367667" class="btn btn-whatsapp btn-lg" id="route-modal-cta" target="_blank" rel="noopener"><i class="bx bxl-whatsapp" aria-hidden="true"></i> Transportar Agora</a>
+          <a href="https://wa.me/5532988367667" class="btn btn-whatsapp btn-lg" id="route-modal-cta" target="_blank" rel="noopener"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Falar no WhatsApp</a>
           <p class="modal-note">O trajeto exibido é uma estimativa baseada nas cidades de origem e destino.</p>
         </div>
       </div>
@@ -197,28 +224,28 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">Vantagens</p>
-          <h2>Eficiência logística na palma da sua mão</h2>
+          <h2>O que você encontra na plataforma</h2>
         </div>
         <div class="benefits">
           <article class="benefit" data-reveal>
             <img src="./assets/embarcador/vantagem-1-400.webp" alt="" width="72" height="72" loading="lazy" decoding="async" />
-            <h3>Agilidade na Contratação</h3>
-            <p>Reduza o tempo de espera. Encontre o veículo ideal para sua carga em minutos, conectando-se diretamente com motoristas prontos para carregar.</p>
+            <h3>Caminhão que já vai passar</h3>
+            <p>Encontre motoristas que já têm viagem marcada no seu trecho e têm espaço para a sua carga.</p>
           </article>
           <article class="benefit" data-reveal>
             <img src="./assets/embarcador/vantagem-2-400.webp" alt="" width="72" height="72" loading="lazy" decoding="async" />
-            <h3>Segurança Garantida</h3>
-            <p>Sua mercadoria em boas mãos. Todos os transportadores passam por um processo de verificação, garantindo integridade do embarque ao destino.</p>
+            <h3>Você escolhe com quem fechar</h3>
+            <p>Veja o tipo do caminhão e a capacidade, e peça os documentos antes de combinar. O frete e as condições são acertados direto entre vocês.</p>
           </article>
           <article class="benefit" data-reveal>
             <img src="./assets/embarcador/vantagem-3-400.webp" alt="" width="72" height="72" loading="lazy" decoding="async" />
-            <h3>Redução de Custos</h3>
-            <p>Elimine intermediários desnecessários. Obtenha cotações competitivas e otimize seu orçamento logístico com o melhor custo-benefício.</p>
+            <h3>Negociação direta</h3>
+            <p>O valor é combinado entre você e o motorista, sem intermediário no frete. O cadastro é gratuito.</p>
           </article>
           <article class="benefit" data-reveal>
             <img src="./assets/embarcador/vantagem-4-400.webp" alt="" width="72" height="72" loading="lazy" decoding="async" />
-            <h3>Gestão em Tempo Real</h3>
-            <p>Tenha controle total sobre seus envios. Acompanhe o status do transporte com transparência e autonomia em todas as etapas da operação.</p>
+            <h3>Sugestão explicada</h3>
+            <p>Cada sugestão mostra o motivo, como o desvio da rota, a data e o espaço no caminhão.</p>
           </article>
         </div>
       </div>
@@ -229,84 +256,84 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">O Volta Express Brasil</p>
-          <h2>Sua Carga no Destino Certo, Sempre</h2>
+          <h2>A sua carga no caminhão que já vai passar</h2>
         </div>
         <div class="about-grid">
           <div class="about-media" data-reveal>
             <img src="./assets/embarcador/buscar-caminhao/caminhao-480.webp" srcset="./assets/embarcador/buscar-caminhao/caminhao-240.webp 240w, ./assets/embarcador/buscar-caminhao/caminhao-480.webp 480w, ./assets/embarcador/buscar-caminhao/caminhao-800.webp 800w" sizes="(max-width: 960px) 90vw, 50vw" alt="Logística Inteligente" width="800" height="447" loading="lazy" decoding="async" />
             <div class="about-badge">
-              <i class="bx bxs-bolt-circle" aria-hidden="true"></i>
+              <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-bolt-circle"></use></svg>
               <div>
-                <strong>Logística 4.0</strong>
+                <strong>Frete de retorno</strong>
               </div>
             </div>
           </div>
 
           <div class="about-text" data-reveal>
-            <p class="eyebrow">Inovação no Transporte</p>
-            <h3>Revolucionando a forma como você movimenta o mercado</h3>
-            <p>No <strong>Volta Express Brasil</strong>, sua carga é a nossa prioridade. Sabemos que a agilidade e a segurança são cruciais para o seu negócio. Criamos uma solução que conecta você de maneira inteligente à frota ideal.</p>
+            <p class="eyebrow">Como ajudamos</p>
+            <h3>Aproveite o espaço do caminhão que voltaria vazio</h3>
+            <p>O <strong>Volta Express Brasil</strong> é uma plataforma de frete de retorno. Muitos caminhões entregam a carga e voltam vazios. Nós mostramos quais deles passam pelo caminho da sua.</p>
             <ul class="features">
-              <li><i class="bx bx-check-shield" aria-hidden="true"></i> Transportadores Verificados</li>
-              <li><i class="bx bx-time-five" aria-hidden="true"></i> Contratação em Minutos</li>
+              <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-check-shield"></use></svg> Negociação direta</li>
+              <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-time-five"></use></svg> Cadastro gratuito</li>
             </ul>
-            <p>Ganhe controle total sobre seus fretes, acompanhando cada etapa do processo com <strong>transparência e tranquilidade</strong>. Junte-se a nós e experimente a confiança de ter sua logística nas mãos de quem entende de futuro.</p>
-            <a href="#services" class="btn btn-primary">Começar agora <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+            <p>Você publica a carga com o trajeto, o peso e o volume, fala com o motorista pelo WhatsApp e <strong>decide com quem fechar</strong>.</p>
+            <a href="#services" class="btn btn-primary">Começar agora <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-right-arrow-alt"></use></svg></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. Depoimentos -->
+    <!-- 6. O que a plataforma faz e o que fica com a pessoa -->
     <section class="section section--soft" id="testimonials">
       <div class="container">
         <div class="section-head" data-reveal>
+          <p class="eyebrow">Antes de fechar</p>
+          <h2>O que a plataforma faz e o que fica com você</h2>
+        </div>
+        <div class="facts">
+          <article class="fact fact--exemplo" data-reveal>
+            <p class="fact-tag">Exemplo</p>
+            <h3>Uma carga de São Paulo para Juiz de Fora</h3>
+            <p>Um caminhão levou uma entrega até São Paulo e voltaria vazio para Juiz de Fora. Você anuncia a sua carga nesse trecho, e a plataforma procura caminhões que já vão passar por ali.</p>
+          </article>
+          <article class="fact" data-reveal>
+            <h3><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-check-shield"></use></svg> A plataforma confere</h3>
+            <ul>
+              <li>Se os números do CPF e do CNPJ são válidos.</li>
+              <li>Se o WhatsApp tem o formato de um telefone.</li>
+              <li>Se o CPF não está cadastrado em outra conta.</li>
+            </ul>
+            <p class="fact-note">Não consultamos a Receita Federal nem os documentos do caminhão.</p>
+          </article>
+          <article class="fact" data-reveal>
+            <h3><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-search-alt"></use></svg> A plataforma mostra</h3>
+            <ul>
+              <li>Caminhões no caminho e na data da sua carga.</li>
+              <li>O motivo de cada sugestão, como "12 km a mais na estrada".</li>
+              <li>O botão para falar com quem anunciou.</li>
+            </ul>
+          </article>
+          <article class="fact" data-reveal>
+            <h3><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-user-check"></use></svg> Você confere</h3>
+            <ul>
+              <li>Quem é o motorista e os documentos dele e do caminhão.</li>
+              <li>O valor, o prazo e a forma de pagamento.</li>
+              <li>A nota fiscal, o seguro e as regras da ANTT.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos reais: só aparece quando houver um autorizado (shared/depoimentos.js) -->
+    <section class="section" id="depoimentos" data-depoimentos="carga" aria-labelledby="titulo-depoimentos" hidden>
+      <div class="container">
+        <div class="section-head">
           <p class="eyebrow">Depoimentos</p>
-          <h2>Quem usa, confia e recomenda</h2>
+          <h2 id="titulo-depoimentos">Quem já usou conta como foi</h2>
         </div>
-        <div class="testimonials">
-          <figure class="testimonial testimonial--featured" data-reveal>
-            <blockquote>
-              <p>O Volta Express Brasil transformou nossa logística. Encontramos os transportadores certos, com preços justos, sem dor de cabeça. É a eficiência que precisávamos para nossas mercadorias chegarem no prazo.</p>
-            </blockquote>
-            <figcaption class="testimonial-author">
-              <img src="./assets/embarcador/persona/marcos-viana-160.webp" srcset="./assets/embarcador/persona/marcos-viana-160.webp 160w, ./assets/embarcador/persona/marcos-viana-320.webp 320w" sizes="52px" alt="" width="52" height="52" loading="lazy" decoding="async" />
-              <span><span class="testimonial-name">Marcos Viana</span><br /><span class="testimonial-role">Empresário</span></span>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial" data-reveal>
-            <blockquote><p>Agilidade! Em minutos consegui um caminhão de confiança para minha carga.</p></blockquote>
-            <figcaption class="testimonial-author">
-              <img src="./assets/embarcador/persona/ana-lucia-160.webp" srcset="./assets/embarcador/persona/ana-lucia-160.webp 160w, ./assets/embarcador/persona/ana-lucia-320.webp 320w" sizes="52px" alt="" width="52" height="52" loading="lazy" decoding="async" />
-              <span><span class="testimonial-name">Ana Lúcia</span><br /><span class="testimonial-role">Gerente de Logística</span></span>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial" data-reveal>
-            <blockquote><p>Para o meu café, preciso de ingredientes frescos. Com o Volta Express, garantir que meu estoque esteja sempre em dia ficou muito mais simples e confiável!</p></blockquote>
-            <figcaption class="testimonial-author">
-              <img src="./assets/embarcador/persona/roberto-mattos-160.webp" srcset="./assets/embarcador/persona/roberto-mattos-160.webp 160w, ./assets/embarcador/persona/roberto-mattos-320.webp 320w" sizes="52px" alt="" width="52" height="52" loading="lazy" decoding="async" />
-              <span><span class="testimonial-name">Roberto Mattos</span><br /><span class="testimonial-role">Barista</span></span>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial" data-reveal>
-            <blockquote><p>Confiança total! Sei que minhas cargas estão em boas mãos. A plataforma é intuitiva e segura.</p></blockquote>
-            <figcaption class="testimonial-author">
-              <img src="./assets/embarcador/persona/sofia-guedes-160.webp" srcset="./assets/embarcador/persona/sofia-guedes-160.webp 160w, ./assets/embarcador/persona/sofia-guedes-320.webp 320w" sizes="52px" alt="" width="52" height="52" loading="lazy" decoding="async" />
-              <span><span class="testimonial-name">Sofia Guedes</span><br /><span class="testimonial-role">Distribuidora</span></span>
-            </figcaption>
-          </figure>
-
-          <figure class="testimonial" data-reveal>
-            <blockquote><p>Precisei enviar móveis para outra cidade e foi a solução mais fácil que encontrei. Tudo chegou perfeito!</p></blockquote>
-            <figcaption class="testimonial-author">
-              <img src="./assets/embarcador/persona/maria-braga-160.webp" srcset="./assets/embarcador/persona/maria-braga-160.webp 160w, ./assets/embarcador/persona/maria-braga-320.webp 320w" sizes="52px" alt="" width="52" height="52" loading="lazy" decoding="async" />
-              <span><span class="testimonial-name">Maria Braga</span><br /><span class="testimonial-role">Dona de Casa</span></span>
-            </figcaption>
-          </figure>
-        </div>
+        <div class="testimonials"></div>
       </div>
     </section>
 
@@ -319,20 +346,20 @@
         </div>
         <div class="faq">
           <details class="faq-item" name="faq">
-            <summary>Sou Embarcador. Por que o Volta Express Brasil é a solução ideal?</summary>
-            <p>O Volta Express Brasil simplifica sua logística conectando você a uma vasta rede de transportadores qualificados. Você encontra o caminhão certo, compara cotações e otimiza custos em um só lugar, garantindo agilidade e segurança total.</p>
+            <summary>Sou embarcador. Como o Volta Express Brasil me ajuda?</summary>
+            <p>Você publica a carga, e a plataforma procura caminhões que passam pelo trecho na data certa. Depois, você fala com o motorista e combina o frete direto com ele. A quantidade depende dos anúncios ativos no dia.</p>
           </details>
           <details class="faq-item" name="faq">
             <summary>Como faço para anunciar uma carga e encontrar um caminhão?</summary>
-            <p>O processo é intuitivo: você cadastra os detalhes da carga (origem, destino, peso e volume). Em poucos cliques, sua demanda é publicada e você começa a receber propostas de transportadores interessados via WhatsApp.</p>
+            <p>Crie a conta e informe a origem, o destino, a data, o peso e o volume da carga. O anúncio é publicado, a plataforma sugere caminhões, e motoristas interessados podem chamar você no WhatsApp.</p>
           </details>
           <details class="faq-item" name="faq">
-            <summary>Posso confiar na segurança dos transportadores?</summary>
-            <p>Sim, a segurança é nossa prioridade. Todos os transportadores passam por um processo de verificação de cadastro. Além disso, incentivamos a transparência nas negociações diretas para sua total tranquilidade.</p>
+            <summary>A plataforma verifica os motoristas?</summary>
+            <p>Conferimos só se os números do CPF e do CNPJ são válidos e se o WhatsApp tem o formato de um telefone. Não conferimos a habilitação, o caminhão nem o seguro. Peça os documentos antes de fechar.</p>
           </details>
           <details class="faq-item" name="faq">
-            <summary>Quais os benefícios de preço e agilidade?</summary>
-            <p>Ao conectar-se diretamente com os motoristas, você elimina intermediários e taxas ocultas. Isso resulta em fretes mais justos e rapidez imbatível na busca por veículos disponíveis.</p>
+            <summary>Quanto custa usar?</summary>
+            <p>Hoje, o cadastro e o uso da plataforma são gratuitos. O valor do frete é combinado e pago direto entre você e o motorista.</p>
           </details>
         </div>
       </div>
@@ -346,7 +373,7 @@
           <p>Acesse o Volta Express, anuncie sua carga e receba o contato de motoristas que fazem a sua rota.</p>
           <div class="hero-actions">
             <a href="https://voltaexpress.com.br/cadastro?perfil=carga" class="btn btn-primary btn-lg">Anunciar Carga</a>
-            <a href="https://wa.me/5532988367667" data-wa="Olá! Tenho uma carga e quero saber mais sobre o Volta Express." class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener"><i class="bx bxl-whatsapp" aria-hidden="true"></i> Falar no WhatsApp</a>
+            <a href="https://wa.me/5532988367667" data-wa="Olá! Tenho uma carga e quero saber mais sobre o Volta Express." class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Falar no WhatsApp</a>
           </div>
         </div>
       </div>
@@ -357,13 +384,13 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <img src="../assets/logo-volta-express-120.webp" srcset="../assets/logo-volta-express-120.webp 120w, ../assets/logo-volta-express-240.webp 240w" sizes="80px" alt="Volta Express Brasil" width="80" height="53" loading="lazy" decoding="async" />
-        <p>Conectando cargas e caminhões com inteligência, segurança e rentabilidade máxima na estrada. O seu parceiro estratégico.</p>
+        <p>Frete de retorno: quem tem caminhão encontra quem tem carga no mesmo caminho, e os dois negociam direto.</p>
         <div class="social">
-          <a href="https://www.instagram.com/voltaexpressbrasil/" target="_blank" rel="noopener" aria-label="Instagram da Volta Express"><i class="bx bxl-instagram" aria-hidden="true"></i></a>
-          <a href="https://www.facebook.com/voltaexpressbrasil" target="_blank" rel="noopener" aria-label="Facebook da Volta Express"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
-          <a href="https://www.youtube.com/@voltaexpressbrasil" target="_blank" rel="noopener" aria-label="YouTube da Volta Express"><i class="bx bxl-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/voltaexpressbrasil/" target="_blank" rel="noopener" aria-label="Instagram da Volta Express"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-instagram"></use></svg></a>
+          <a href="https://www.facebook.com/voltaexpressbrasil" target="_blank" rel="noopener" aria-label="Facebook da Volta Express"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-facebook"></use></svg></a>
+          <a href="https://www.youtube.com/@voltaexpressbrasil" target="_blank" rel="noopener" aria-label="YouTube da Volta Express"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-youtube"></use></svg></a>
           <a href="https://x.com/voltaexpressbrasil" target="_blank" rel="noopener" aria-label="X da Volta Express"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="https://www.tiktok.com/@voltaexpressbrasil" target="_blank" rel="noopener" aria-label="TikTok da Volta Express"><i class="bx bxl-tiktok" aria-hidden="true"></i></a>
+          <a href="https://www.tiktok.com/@voltaexpressbrasil" target="_blank" rel="noopener" aria-label="TikTok da Volta Express"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-tiktok"></use></svg></a>
         </div>
       </div>
 
@@ -380,9 +407,9 @@
       <div>
         <h2 class="footer-title">Contato</h2>
         <ul class="footer-contact">
-          <li><span><i class="bx bxs-map" aria-hidden="true"></i> Juiz de Fora, MG</span></li>
-          <li><a href="mailto:voltaexpressbrasil@gmail.com"><i class="bx bxs-envelope" aria-hidden="true"></i> voltaexpressbrasil@gmail.com</a></li>
-          <li><a href="https://wa.me/5532988367667" data-wa="Olá! Vim pelo site do Volta Express e gostaria de suporte." target="_blank" rel="noopener"><i class="bx bxl-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+          <li><span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-map"></use></svg> Juiz de Fora, MG</span></li>
+          <li><a href="mailto:voltaexpressbrasil@gmail.com"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-envelope"></use></svg> <span class="email">voltaexpressbrasil<wbr>@gmail.com</span></a></li>
+          <li><a href="https://wa.me/5532988367667" data-wa="Olá! Vim pelo site do Volta Express e gostaria de suporte." target="_blank" rel="noopener"><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> WhatsApp</a></li>
         </ul>
       </div>
     </div>
@@ -396,7 +423,7 @@
   </footer>
 
   <a href="https://wa.me/5532988367667" data-wa="Olá! Tenho uma carga e vim pela página Quero Transportar do Volta Express." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <i class="bx bxl-whatsapp" aria-hidden="true"></i>
+    <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg>
   </a>
 </body>
 </html>

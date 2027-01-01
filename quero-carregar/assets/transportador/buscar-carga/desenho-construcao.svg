@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Tijolos e sacos de cimento em palete, no depósito. Desenho da Volta Express Brasil. -->
+  <path fill="#e2e8f0" d="M0 0h400v300H0z"/><path fill="#cbd5e1" d="M0 0h400v34H0z"/><path stroke="#94a3b8" stroke-width="5" d="M0 34h400"/><path fill="#fff" d="M70 12h90v9H70zM240 12h90v9h-90z"/><path fill="#94a3b8" d="M0 244h400v56H0z"/>
+  <path fill="#104ac8" d="M12 70h7v176h-7zM98 70h7v176h-7zM295 70h7v176h-7zM381 70h7v176h-7z"/><path fill="#fe5b3d" d="M12 128h93v8H12zM12 196h93v8H12zM295 128h93v8h-93zM295 196h93v8h-93z"/>
+  <ellipse cx="200" cy="252" rx="104" ry="7" fill="#1e293b" opacity=".3"/><path fill="#8a5c33" d="M104 228h192v7H104zM108 235h16v9h-16zM192 235h16v9h-16zM276 235h16v9h-16z"/>
+  <path fill="#b5482c" d="M110 114h94v114h-94z"/><path fill="#e0694a" d="M112 212h21v14h-21zM135 212h21v14h-21zM158 212h21v14h-21zM181 212h21v14h-21zM112 196h21v14h-21zM135 196h21v14h-21zM158 196h21v14h-21zM181 196h21v14h-21zM112 180h21v14h-21zM135 180h21v14h-21zM158 180h21v14h-21zM181 180h21v14h-21zM112 164h21v14h-21zM135 164h21v14h-21zM158 164h21v14h-21zM181 164h21v14h-21zM112 148h21v14h-21zM135 148h21v14h-21zM158 148h21v14h-21zM181 148h21v14h-21zM112 132h21v14h-21zM135 132h21v14h-21zM158 132h21v14h-21zM181 132h21v14h-21zM112 116h21v14h-21zM135 116h21v14h-21zM158 116h21v14h-21zM181 116h21v14h-21z"/>
+  <path fill="#cbd5e1" d="M212 200q38-8 76 0q5 13 0 26q-38 5-76 0q-5-13 0-26z"/><path fill="#104ac8" d="M232 205h36v13h-36z"/><path fill="#94a3b8" d="M212 222q38 5 76 0v4q-38 5-76 0z"/>
+  <path fill="#cbd5e1" d="M212 168q38-8 76 0q5 13 0 26q-38 5-76 0q-5-13 0-26z"/><path fill="#104ac8" d="M232 173h36v13h-36z"/><path fill="#94a3b8" d="M212 190q38 5 76 0v4q-38 5-76 0z"/>
+  <path fill="#cbd5e1" d="M212 136q38-8 76 0q5 13 0 26q-38 5-76 0q-5-13 0-26z"/><path fill="#104ac8" d="M232 141h36v13h-36z"/><path fill="#94a3b8" d="M212 158q38 5 76 0v4q-38 5-76 0z"/>
+</svg>

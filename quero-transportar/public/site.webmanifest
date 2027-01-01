@@ -1,6 +1,9 @@
 {
   "name": "Volta Express Brasil | Quero Transportar",
-  "short_name": "Volta Express Brasil",
+  "short_name": "Volta Express",
+  "lang": "pt-BR",
+  "start_url": "../",
+  "scope": "../",
   "icons": [
     {
       "src": "./android-chrome-192x192.png",
@@ -13,7 +16,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#ffffff",
+  "theme_color": "#104ac8",
   "background_color": "#ffffff",
   "display": "standalone"
 }

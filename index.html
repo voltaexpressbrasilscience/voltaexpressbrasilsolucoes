@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Volta Express Brasil | Logística e Transporte Inteligente</title>
-  <meta name="description" content="Soluções eficientes em transporte e logística. Conectamos sua carga ao destino com tecnologia e agilidade." />
+  <title>Volta Express Brasil | Frete de retorno para caminhão e carga</title>
+  <meta name="description" content="Tem caminhão voltando vazio ou carga para enviar? No Volta Express, motorista e dono da carga negociam o frete direto." />
   <meta name="theme-color" content="#104ac8" />
   <!-- Compartilhamento (WhatsApp, redes) e buscadores (#38) -->
   <link rel="canonical" href="https://voltaexpressbrasil.com.br/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Volta Express Brasil" />
-  <meta property="og:title" content="Volta Express Brasil | Logística e Transporte Inteligente" />
-  <meta property="og:description" content="Soluções eficientes em transporte e logística. Conectamos sua carga ao destino com tecnologia e agilidade." />
+  <meta property="og:title" content="Volta Express Brasil | Frete de retorno para caminhão e carga" />
+  <meta property="og:description" content="Tem caminhão voltando vazio ou carga para enviar? No Volta Express, motorista e dono da carga negociam o frete direto." />
   <meta property="og:url" content="https://voltaexpressbrasil.com.br/" />
   <meta property="og:image" content="https://voltaexpressbrasil.com.br/assets/banner-caixas-caminhao-1536.webp" />
   <meta property="og:image:type" content="image/webp" />
@@ -20,9 +20,45 @@
   <meta property="og:image:height" content="1024" />
   <meta property="og:image:alt" content="Caminhão da Volta Express com caixas prontas para o frete" />
   <meta name="twitter:card" content="summary_large_image" />
+  <!-- Dados estruturados para a busca (L-06): quem é a VEB e o que a página oferece -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://voltaexpressbrasil.com.br/#organizacao",
+        "name": "Volta Express Brasil",
+        "url": "https://voltaexpressbrasil.com.br/",
+        "logo": "https://voltaexpressbrasil.com.br/assets/logo-volta-express-480.webp",
+        "email": "voltaexpressbrasil@gmail.com",
+        "sameAs": [
+          "https://www.instagram.com/voltaexpressbrasil/",
+          "https://www.facebook.com/voltaexpressbrasil",
+          "https://www.tiktok.com/@voltaexpressbrasil",
+          "https://www.youtube.com/@voltaexpressbrasil"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://voltaexpressbrasil.com.br/#site",
+        "name": "Volta Express Brasil",
+        "url": "https://voltaexpressbrasil.com.br/",
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@id": "https://voltaexpressbrasil.com.br/#organizacao"
+        }
+      }
+    ]
+  }
+  </script>
 
   <!-- Marca a página como "JS ativo" antes da pintura: habilita as animações de entrada -->
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    // Se um script da página não carregar, ela passa a valer como sem JavaScript (ver "sem-js" no components.css).
+    addEventListener("error", (e) => { if (e.target.tagName === "SCRIPT") document.documentElement.classList.remove("js"); }, true);
+  </script>
 
   <!-- Uma família de fonte (Poppins 400/600/700), sem @import em cadeia -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,19 +66,16 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
 
   <!-- Ícones com versão fixa, carregados sem bloquear a primeira pintura -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" integrity="sha384-42kyIPf7HDYLkGffmxDhSx/3Z/53wGBs3nD6wEFxsbeDc7rMO6mkYbkAcpRsnMU2" crossorigin="anonymous" /></noscript>
-
-  <link rel="stylesheet" href="./shared/tokens.css?v=7.0.0" />
-  <link rel="stylesheet" href="./shared/components.css?v=7.2.3" />
-  <link rel="stylesheet" href="./style.css?v=7.0.0" />
+  <link rel="stylesheet" href="./shared/tokens.css?v=7.4.40" />
+  <link rel="stylesheet" href="./shared/components.css?v=7.4.42" />
+  <link rel="stylesheet" href="./style.css?v=7.4.40" />
 
   <link rel="apple-touch-icon" sizes="180x180" href="./public/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="./public/favicon-16x16.png" />
   <link rel="manifest" href="./public/site.webmanifest" />
 
-  <script src="./shared/site.js?v=7.1.3" defer></script>
+  <script src="./shared/site.js?v=7.4.16" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -74,25 +107,25 @@
       <div class="container hero-grid">
         <div class="hero-text">
           <h1>No <span class="hl">Volta Express</span> temos a <span class="hl">sua solução!</span></h1>
-          <p class="lead">Conectamos motoristas a fretes de retorno com agilidade e segurança.</p>
+          <p class="lead">Conectamos quem tem caminhão a quem tem carga no mesmo caminho. A negociação é direta.</p>
 
           <div class="persona-grid">
             <a href="./quero-carregar/index.html" class="persona-card">
-              <span class="persona-icon"><i class="bx bxs-truck" aria-hidden="true"></i></span>
+              <span class="persona-icon"><svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxs-truck"></use></svg></span>
               <span class="persona-info">
-                <span class="persona-subtitle">Sou Motorista</span>
-                <span class="persona-title">Quero Carregar</span>
+                <span class="persona-subtitle">Sou motorista</span>
+                <span class="persona-title">Tenho caminhão</span>
               </span>
-              <i class="bx bx-chevron-right persona-arrow" aria-hidden="true"></i>
+              <svg class="bx persona-arrow" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bx-chevron-right"></use></svg>
             </a>
 
             <a href="./quero-transportar/index.html" class="persona-card">
-              <span class="persona-icon"><i class="bx bxs-package" aria-hidden="true"></i></span>
+              <span class="persona-icon"><svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxs-package"></use></svg></span>
               <span class="persona-info">
-                <span class="persona-subtitle">Sou Embarcador</span>
-                <span class="persona-title">Quero Transportar</span>
+                <span class="persona-subtitle">Sou embarcador</span>
+                <span class="persona-title">Tenho carga</span>
               </span>
-              <i class="bx bx-chevron-right persona-arrow" aria-hidden="true"></i>
+              <svg class="bx persona-arrow" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bx-chevron-right"></use></svg>
             </a>
           </div>
         </div>
@@ -108,13 +141,13 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <img src="./assets/logo-volta-express-120.webp" srcset="./assets/logo-volta-express-120.webp 120w, ./assets/logo-volta-express-240.webp 240w" sizes="80px" alt="Volta Express Brasil" width="80" height="53" loading="lazy" decoding="async" />
-        <p>Conectando cargas e caminhões com inteligência, segurança e rentabilidade máxima na estrada. O seu parceiro estratégico.</p>
+        <p>Frete de retorno: quem tem caminhão encontra quem tem carga no mesmo caminho, e os dois negociam direto.</p>
         <div class="social">
-          <a href="https://www.instagram.com/voltaexpressbrasil/" target="_blank" rel="noopener" aria-label="Instagram da Volta Express"><i class="bx bxl-instagram" aria-hidden="true"></i></a>
-          <a href="https://www.facebook.com/voltaexpressbrasil" target="_blank" rel="noopener" aria-label="Facebook da Volta Express"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
-          <a href="https://www.youtube.com/@voltaexpressbrasil" target="_blank" rel="noopener" aria-label="YouTube da Volta Express"><i class="bx bxl-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/voltaexpressbrasil/" target="_blank" rel="noopener" aria-label="Instagram da Volta Express"><svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxl-instagram"></use></svg></a>
+          <a href="https://www.facebook.com/voltaexpressbrasil" target="_blank" rel="noopener" aria-label="Facebook da Volta Express"><svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxl-facebook"></use></svg></a>
+          <a href="https://www.youtube.com/@voltaexpressbrasil" target="_blank" rel="noopener" aria-label="YouTube da Volta Express"><svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxl-youtube"></use></svg></a>
           <a href="https://x.com/voltaexpressbrasil" target="_blank" rel="noopener" aria-label="X da Volta Express"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="https://www.tiktok.com/@voltaexpressbrasil" target="_blank" rel="noopener" aria-label="TikTok da Volta Express"><i class="bx bxl-tiktok" aria-hidden="true"></i></a>
+          <a href="https://www.tiktok.com/@voltaexpressbrasil" target="_blank" rel="noopener" aria-label="TikTok da Volta Express"><svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxl-tiktok"></use></svg></a>
         </div>
       </div>
 
@@ -131,9 +164,9 @@
       <div>
         <h2 class="footer-title">Contato</h2>
         <ul class="footer-contact">
-          <li><span><i class="bx bxs-map" aria-hidden="true"></i> Juiz de Fora, MG</span></li>
-          <li><a href="mailto:voltaexpressbrasil@gmail.com"><i class="bx bxs-envelope" aria-hidden="true"></i> voltaexpressbrasil@gmail.com</a></li>
-          <li><a href="https://wa.me/5532988367667" data-wa="Olá! Vim pelo site do Volta Express e gostaria de suporte." target="_blank" rel="noopener"><i class="bx bxl-whatsapp" aria-hidden="true"></i> WhatsApp</a></li>
+          <li><span><svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxs-map"></use></svg> Juiz de Fora, MG</span></li>
+          <li><a href="mailto:voltaexpressbrasil@gmail.com"><svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxs-envelope"></use></svg> <span class="email">voltaexpressbrasil<wbr>@gmail.com</span></a></li>
+          <li><a href="https://wa.me/5532988367667" data-wa="Olá! Vim pelo site do Volta Express e gostaria de suporte." target="_blank" rel="noopener"><svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> WhatsApp</a></li>
         </ul>
       </div>
     </div>
@@ -147,7 +180,7 @@
   </footer>
 
   <a href="https://wa.me/5532988367667" data-wa="Olá! Vim pelo site do Volta Express e gostaria de suporte." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar com o suporte no WhatsApp">
-    <i class="bx bxl-whatsapp" aria-hidden="true"></i>
+    <svg class="bx" aria-hidden="true" focusable="false"><use href="assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg>
   </a>
 </body>
 </html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Caminhão azul de carroceria aberta na estrada. Desenho da Volta Express Brasil. -->
+  <path fill="#ffe3d3" d="M0 0h400v300H0z"/><circle cx="82" cy="96" r="34" fill="#ffb27d"/>
+  <path fill="#9fb8a6" d="M0 190q70-62 150-18 80-70 160-14 50-26 90-6v80H0z"/><path fill="#6f9480" d="M0 212q90-38 190-8 110-36 210 0v26H0z"/>
+  <path fill="#475569" d="M0 226h400v74H0z"/><path fill="#94a3b8" d="M0 226h400v5H0z"/>
+  <path stroke="#f8fafc" stroke-width="5" stroke-dasharray="38 26" d="M-10 264h420"/>
+  <ellipse cx="204" cy="231" rx="146" ry="6" fill="#1e293b" opacity=".35"/>
+  <path fill="#334155" d="M64 200h272v12H64z"/>
+  <path fill="#b9824f" d="M62 150h168v48H62z"/><path stroke="#8a5c33" stroke-width="3" d="M62 166h168M62 182h168"/><path stroke="#6b4526" stroke-width="5" d="M64 148v50M106 148v50M148 148v50M190 148v50M228 148v50"/>
+  <path fill="#e8b98a" d="M78 116h40v32H78zM122 124h34v24h-34zM160 112h46v36h-46z"/><path fill="#cf9560" d="M94 116h8v32h-8zM136 124h7v24h-7zM179 112h8v36h-8z"/>
+  <path fill="#104ac8" d="M242 206V112q0-10 10-10h50q12 0 17 11l16 41q3 7 3 14v38z"/><path fill="#0b3a9e" d="M242 178h96v28h-96z"/>
+  <path fill="#dbeafe" d="M284 116h18q5 0 7 5l13 33h-38z"/><path fill="#93b4f0" d="M254 116h20v38h-20z"/>
+  <path fill="#fff1c2" d="M326 176h12v11h-12z"/><path fill="#cbd5e1" d="M256 164h14v4h-14zM318 200h24v9h-24z"/>
+  <circle cx="104" cy="214" r="19" fill="#1e293b"/><circle cx="104" cy="214" r="9.88" fill="#cbd5e1"/><circle cx="104" cy="214" r="3.42" fill="#475569"/>
+  <circle cx="150" cy="214" r="19" fill="#1e293b"/><circle cx="150" cy="214" r="9.88" fill="#cbd5e1"/><circle cx="150" cy="214" r="3.42" fill="#475569"/>
+  <circle cx="302" cy="214" r="19" fill="#1e293b"/><circle cx="302" cy="214" r="9.88" fill="#cbd5e1"/><circle cx="302" cy="214" r="3.42" fill="#475569"/>
+</svg>

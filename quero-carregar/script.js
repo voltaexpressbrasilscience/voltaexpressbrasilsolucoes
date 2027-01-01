@@ -4,14 +4,13 @@
    Menu, WhatsApp flutuante e animações ficam no shared/site.js.
    ========================================================================== */
 
-const PRIMEIRA_CARGA = 6; // múltiplo de 3 e 2: completa as linhas da grade no desktop e no tablet
 const CARDS_PER_STEP = 3;
-let visibleCount = PRIMEIRA_CARGA;
+let visibleCount = 0;
 let filteredData = [];
 
 /** Mensagem de WhatsApp que identifica a carga para o atendimento. */
 const mensagemCarga = (carga) =>
-  `Olá! Vi no site do Volta Express a carga "${carga.titulo}" de ${carga.origem} para ${carga.destino} e tenho interesse.`;
+  `Olá! Vi no site do Volta Express o exemplo de carga "${carga.titulo}" de ${carga.origem} para ${carga.destino} e quero cargas assim.`;
 
 /* --- Card de carga (dados escapados; sem onclick inline) --- */
 function createCardHTML(carga) {
@@ -20,26 +19,26 @@ function createCardHTML(carga) {
     <article class="offer-card">
       <div class="offer-media">
         <img src="${e(carga.imagem)}" alt="" width="400" height="300" loading="lazy" decoding="async" />
+        <span class="offer-tag offer-tag--exemplo">Exemplo</span>
       </div>
       <div class="offer-body">
         <h3>${e(carga.titulo)}</h3>
         <p class="offer-route">
-          <span><i class="bx bxs-circle" aria-hidden="true"></i> De: ${e(carga.origem)}</span>
-          <span><i class="bx bxs-map" aria-hidden="true"></i> Para: ${e(carga.destino)}</span>
+          <span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-circle"></use></svg> De: ${e(carga.origem)}</span>
+          <span><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxs-map"></use></svg> Para: ${e(carga.destino)}</span>
         </p>
         <ul class="offer-specs">
-          <li><i class="bx bx-calendar" aria-hidden="true"></i> ${e(carga.data)}</li>
-          <li><i class="bx bx-package" aria-hidden="true"></i> ${e(carga.peso)}</li>
-          <li><i class="bx bx-cube" aria-hidden="true"></i> ${e(carga.volume)}</li>
-          <li><i class="bx bx-layer" aria-hidden="true"></i> ${e(carga.unidades)} un</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-package"></use></svg> ${e(carga.peso)}</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-cube"></use></svg> ${e(carga.volume)}</li>
+          <li><svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-layer"></use></svg> ${e(carga.unidades)} un</li>
         </ul>
         <p class="offer-price">${e(carga.valor)}</p>
         <div class="offer-actions">
           <button type="button" class="btn btn-ghost" data-route="${e(carga.id)}">
-            <i class="bx bx-map-alt" aria-hidden="true"></i> Ver Trajeto
+            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bx-map-alt"></use></svg> Ver Trajeto
           </button>
           <a href="${VEB.waLink(mensagemCarga(carga))}" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            <i class="bx bxl-whatsapp" aria-hidden="true"></i> Carregar Agora
+            <svg class="bx" aria-hidden="true" focusable="false"><use href="../assets/icones.svg?v=7.3.0#bxl-whatsapp"></use></svg> Falar no WhatsApp
           </a>
         </div>
       </div>
@@ -71,7 +70,7 @@ function initSearch() {
     filteredData = allCardsData.filter((carga) =>
       [carga.origem, carga.destino, carga.titulo].some((campo) => campo.toLowerCase().includes(termo)),
     );
-    visibleCount = PRIMEIRA_CARGA;
+    visibleCount = VEB.primeirosCartoes();
     renderCargas();
   });
 }
@@ -83,9 +82,9 @@ function openRoute(id, trigger) {
   if (!carga || !modal) return;
 
   document.getElementById("route-modal-title").textContent = carga.titulo;
-  document.getElementById("route-modal-route").textContent = `${carga.origem} → ${carga.destino}`;
+  // A seta é só para quem vê; quem ouve a página ouve "para".
+  document.getElementById("route-modal-route").innerHTML = `${VEB.esc(carga.origem)} <span aria-hidden="true">→</span> <span class="sr-only">para</span> ${VEB.esc(carga.destino)}`;
   document.getElementById("route-modal-valor").textContent = carga.valor;
-  document.getElementById("route-modal-data").textContent = carga.data;
   document.getElementById("route-modal-peso").textContent = carga.peso;
   document.getElementById("route-modal-unidades").textContent = `${carga.unidades} un`;
   document.getElementById("route-modal-cta").href = VEB.waLink(mensagemCarga(carga));
@@ -97,6 +96,7 @@ function openRoute(id, trigger) {
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof allCardsData === "undefined") return;
   filteredData = [...allCardsData];
+  visibleCount = VEB.primeirosCartoes();
   renderCargas();
   initSearch();
 
