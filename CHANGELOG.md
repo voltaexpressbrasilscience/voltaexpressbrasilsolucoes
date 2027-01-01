@@ -2,6 +2,10 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.41] — 2027-01-01
+- "Tenho carga", no celular com a letra a 200%: "Caminhão", no título, não parte mais em 2 linhas de 320 a 412 px. Na letra normal, o título não muda. `?v=` de `components.css` sobe para 7.4.41.
+- Teste: nenhuma palavra do título nem das perguntas parte ao meio.
+
 ## [7.4.40] — 2027-01-01
 - Celular com a letra a 200%: a barra do topo cresce com a letra, e o anel de foco do botão "Entrar / Cadastrar" aparece inteiro. Antes, perdia até 6 px em cima. Na letra normal, a barra segue com 72 px.
 - Celular com a letra a 150% e a 200%: os cartões da página inicial e, sem a fonte da web, o botão "Voltar para o início" e as perguntas cabem na tela. Antes, passavam da borda em até 70 px.

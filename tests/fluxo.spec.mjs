@@ -543,6 +543,35 @@ for (const [nome, familia] of [["de reserva", ""], ["larga", 'Verdana, "DejaVu S
   });
 }
 
+// C8: no título e nas perguntas, nenhuma palavra parte em 2 linhas, com a letra de reserva e, no título, com a larga.
+for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
+  test(`C8: com a letra a 150% e a 200%, nenhuma palavra do título nem das perguntas parte ao meio em ${caminho}`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
+    const partidas = (seletor) => page.locator(seletor).evaluateAll((l) => l.flatMap((e) => {
+      const textos = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), faixa = document.createRange(), fora = [];
+      while (textos.nextNode()) for (const p of textos.currentNode.data.matchAll(/\S+/g)) {
+        faixa.setStart(textos.currentNode, p.index);
+        faixa.setEnd(textos.currentNode, p.index + p[0].length);
+        if (new Set([...faixa.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size > 1) fora.push(p[0]);
+      }
+      return fora;
+    }));
+    for (const letra of [150, 200]) {
+      await page.goto(caminho);
+      await page.addStyleTag({ content: `* { transition: none !important; animation: none !important } html { font-size: ${letra}% !important }` });
+      for (const width of [320, 340, 360, 381, 412, 480]) {
+        await page.setViewportSize({ width, height: 800 });
+        const onde = `em ${caminho} a ${width} px, letra a ${letra}%`;
+        expect(await partidas(".hero h1, .faq-item summary"), `palavras partidas ${onde}`).toEqual([]);
+        const titulo = page.locator(".hero h1");
+        await titulo.evaluate((h) => h.style.setProperty("font-family", 'Verdana, "DejaVu Sans", sans-serif'));
+        expect(await partidas(".hero h1"), `palavras partidas no título ${onde}, com letra larga`).toEqual([]);
+        await titulo.evaluate((h) => h.style.removeProperty("font-family"));
+      }
+    }
+  });
+}
+
 // C8 (WCAG 2.4.7): o anel de foco do botão do topo aparece inteiro, dentro da tela, também com a letra aumentada.
 test("Topo: o anel de foco do botão de entrar não é cortado", async ({ page, isMobile }) => {
   test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");

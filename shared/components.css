@@ -486,7 +486,7 @@ h3 {
 }
 
 .hero h1 {
-  font-size: min(var(--fs-h1), 18vw); /* o vw só age no celular com a letra muito aumentada: a palavra cabe na linha */
+  font-size: min(var(--fs-h1), 16.5vw); /* o vw só age no celular com a letra muito aumentada: a palavra cabe na linha */
   letter-spacing: -0.02em;
   margin-bottom: 1.25rem;
 }
@@ -1304,7 +1304,6 @@ h3 {
   gap: min(1rem, 16px);
   min-height: 64px;
   padding: 1rem clamp(12px, 36px - 0.75rem, 24px); /* 24px na letra normal; com a letra maior, a folga diminui e sobra linha para o texto */
-  overflow-wrap: anywhere; /* só parte a palavra que não cabe sozinha na linha */
   font-weight: var(--fw-semibold);
   font-size: 1.05rem;
   cursor: pointer;
