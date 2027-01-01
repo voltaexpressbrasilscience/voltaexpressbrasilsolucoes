@@ -196,6 +196,12 @@ h3 {
   font-size: 1.05rem;
 }
 
+/* "Oportunidades" é comprida: com a letra muito aumentada, a folga diminui e o ícone desce para a palavra caber inteira */
+.about-text .btn {
+  flex-wrap: wrap;
+  padding-inline: clamp(4px, 44px - 1.25rem, 24px); /* 24px na letra normal */
+}
+
 .btn-sm {
   padding: 0.55rem 1.1rem;
   font-size: 0.95rem;
@@ -292,6 +298,7 @@ h3 {
 }
 
 .site-nav {
+  flex-shrink: 1000000; /* com uma letra larga, quem cede é o menu, e não o botão de entrar */
   margin-inline: auto;
 }
 
@@ -304,16 +311,24 @@ h3 {
 .site-nav a {
   display: inline-flex;
   align-items: center;
+  width: 100%;
   min-height: var(--tap);
-  padding: 0 0.9rem;
   border-radius: var(--radius-sm);
   font-weight: var(--fw-semibold);
   font-size: 0.95rem;
+  line-height: 1.1;
   color: var(--color-text);
-  white-space: nowrap;
   transition:
     color var(--t-fast),
     background var(--t-fast);
+}
+
+/* O respiro dos lados encolhe antes do texto: o nome só quebra em 2 linhas quando o respiro acaba */
+.site-nav a::before,
+.site-nav a::after {
+  content: "";
+  width: 0.9rem;
+  flex-shrink: 1000000;
 }
 
 .site-nav a:hover {
@@ -442,7 +457,11 @@ h3 {
     border-radius: 0;
     font-size: 1.05rem;
     line-height: 1.3;
-    white-space: normal; /* com a letra aumentada, o nome quebra em vez de passar da borda */
+  }
+
+  .site-nav a::before,
+  .site-nav a::after {
+    content: none;
   }
 }
 
@@ -486,7 +505,7 @@ h3 {
 }
 
 .hero h1 {
-  font-size: min(var(--fs-h1), 16.5vw); /* o vw só age no celular com a letra muito aumentada: a palavra cabe na linha */
+  font-size: min(var(--fs-h1), 16vw); /* o vw só age no celular com a letra muito aumentada: a palavra cabe na linha */
   letter-spacing: -0.02em;
   margin-bottom: 1.25rem;
 }

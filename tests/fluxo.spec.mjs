@@ -480,6 +480,11 @@ test("Rodapé: cada texto do contato fica na altura do seu ícone", async ({ pag
   }
 });
 
+// A letra de reserva do Linux do GitHub, a DejaVu Sans, é um pouco mais larga que a Verdana: 2% a mais imitam o que se mede lá.
+const LARGA = `@font-face { font-family: Larga; font-weight: 400; src: local("Verdana"), local("DejaVu Sans"); size-adjust: 102%; }
+@font-face { font-family: Larga; font-weight: 600 700; src: local("Verdana Bold"), local("DejaVu Sans Bold"); size-adjust: 102%; }`;
+const letraLarga = 'Larga, Verdana, "DejaVu Sans", sans-serif';
+
 // C8: o site esconde o que passa da borda; aqui, nenhum texto nem o botão do menu pode ficar cortado.
 const foraDaTela = (page) => page.evaluate(() => {
   const borda = document.documentElement.clientWidth + 1, fora = [];
@@ -497,12 +502,12 @@ const foraDaTela = (page) => page.evaluate(() => {
   return fora;
 });
 for (const [letra, larguras] of [[100, [320, 960, 961, 1024, 1100, 1101, 1280]], [150, [320, 360, 390, 768, 960]], [200, [320, 360, 390, 412, 480, 640, 768, 820, 960]]]) {
-  test(`C8: com a letra a ${letra}%, nenhum texto fica cortado na borda da tela`, async ({ page, isMobile }) => {
+  for (const familia of ["", letraLarga]) test(`C8: com a letra${familia && " larga"} a ${letra}%, nenhum texto fica cortado na borda da tela`, async ({ page, isMobile }) => {
     test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
     for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
       await page.goto(caminho);
       await page.evaluate(() => document.fonts.ready);
-      await page.addStyleTag({ content: `* { transition: none !important; animation: none !important } html { font-size: ${letra}% !important }` });
+      await page.addStyleTag({ content: `${LARGA} * { transition: none !important; animation: none !important; ${familia && `font-family: ${familia} !important`} } html { font-size: ${letra}% !important }` });
       for (const width of larguras) {
         await page.setViewportSize({ width, height: 800 });
         expect(await foraDaTela(page), `fora da tela em ${caminho} a ${width} px`).toEqual([]);
@@ -558,13 +563,13 @@ for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
     }));
     for (const letra of [150, 200]) {
       await page.goto(caminho);
-      await page.addStyleTag({ content: `* { transition: none !important; animation: none !important } html { font-size: ${letra}% !important }` });
+      await page.addStyleTag({ content: `${LARGA} * { transition: none !important; animation: none !important } html { font-size: ${letra}% !important }` });
       for (const width of [320, 340, 360, 381, 412, 480]) {
         await page.setViewportSize({ width, height: 800 });
         const onde = `em ${caminho} a ${width} px, letra a ${letra}%`;
         expect(await partidas(".hero h1, .faq-item summary"), `palavras partidas ${onde}`).toEqual([]);
         const titulo = page.locator(".hero h1");
-        await titulo.evaluate((h) => h.style.setProperty("font-family", 'Verdana, "DejaVu Sans", sans-serif'));
+        await titulo.evaluate((h, letra) => h.style.setProperty("font-family", letra), letraLarga);
         expect(await partidas(".hero h1"), `palavras partidas no título ${onde}, com letra larga`).toEqual([]);
         await titulo.evaluate((h) => h.style.removeProperty("font-family"));
       }
@@ -595,12 +600,14 @@ test("Topo: o anel de foco do botão de entrar não é cortado", async ({ page, 
   }
 });
 
-test("Topo: o menu recolhe até 1100 px, e o botão de entrar fica em 1 linha", async ({ page, isMobile }) => {
+for (const letra of ["do site", "larga"]) test(`Topo, letra ${letra}: o menu recolhe até 1100 px, e o botão de entrar fica em 1 linha`, async ({ page, isMobile }) => {
   test.skip(isMobile, "as larguras são as mesmas nos 2 projetos");
   for (const caminho of ["/", "/quero-carregar/", "/quero-transportar/"]) {
     await page.goto(caminho);
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [961, 1000, 1030, 1060, 1100, 1101, 1280]) {
+    // A letra de reserva do Linux é mais larga que a do Windows.
+    if (letra === "larga") await page.addStyleTag({ content: `${LARGA} * { font-family: ${letraLarga} !important }` });
+    for (const width of [961, 1000, 1030, 1060, 1100, 1101, 1120, 1280]) {
       await page.setViewportSize({ width, height: 800 });
       const onde = `em ${caminho} a ${width} px`;
       await expect(page.locator(".menu-toggle"), `botão do menu ${onde}`).toBeVisible({ visible: width <= 1100 });
@@ -610,6 +617,15 @@ test("Topo: o menu recolhe até 1100 px, e o botão de entrar fica em 1 linha", 
         return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size;
       });
       expect(linhas, `linhas do botão de entrar ${onde}`).toBe(1);
+      if (width <= 1100) continue;
+      // O menu aberto cede o respiro, mas nenhum nome encosta no vizinho nem sai da barra.
+      const fora = await page.evaluate(() => {
+        const barra = document.querySelector(".site-header").getBoundingClientRect();
+        const nomes = [...document.querySelectorAll(".site-nav a")].map((a) => { const r = document.createRange(); r.selectNodeContents(a); return [a.textContent, r.getBoundingClientRect()]; });
+        const entrar = document.querySelector(".header-actions").getBoundingClientRect();
+        return nomes.filter(([, r], i) => r.right + 8 > (nomes[i + 1]?.[1] ?? entrar).left || r.top < barra.top || r.bottom > barra.bottom).map(([nome]) => nome);
+      });
+      expect(fora, `nomes do menu apertados ${onde}`).toEqual([]);
     }
   }
 });

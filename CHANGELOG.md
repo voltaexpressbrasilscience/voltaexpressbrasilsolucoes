@@ -2,6 +2,11 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões em [SemVer](https://semver.org/lang/pt-BR/).
 
+## [7.4.42] — 2027-01-01
+- Topo no computador: com uma letra mais larga que a do site, o botão "Entrar / Cadastrar" fica em 1 linha. Em "Tenho carga", a 1101 px, ele quebrava em 2. O espaço vem do respiro entre os nomes do menu; na letra do site, nada muda. `?v=` de `components.css` sobe para 7.4.42.
+- Celular com a letra a 200% e sem a fonte da web: o botão "Explorar Oportunidades" cabe na tela a 320 px. A 150% e a 200%, o título fica até 3% menor, para "Caminhão" caber inteiro também no Linux. Na letra normal, nada muda.
+- Testes: topo, textos e título também com uma letra larga, na medida da que o GitHub usa; e nenhum nome do menu encosta no vizinho.
+
 ## [7.4.41] — 2027-01-01
 - "Tenho carga", no celular com a letra a 200%: "Caminhão", no título, não parte mais em 2 linhas de 320 a 412 px. Na letra normal, o título não muda. `?v=` de `components.css` sobe para 7.4.41.
 - A 320 px, o título das 3 páginas tem o mesmo tamanho com a letra a 150% e a 200%.

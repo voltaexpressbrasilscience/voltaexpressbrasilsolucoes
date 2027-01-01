@@ -1,6 +1,6 @@
 {
   "name": "voltaexpressbrasil-landing",
-  "version": "7.4.41",
+  "version": "7.4.42",
   "private": true,
   "description": "Landing da Volta Express Brasil (HTML, CSS e JS puros, publicada no GitHub Pages sem build)",
   "type": "module",
