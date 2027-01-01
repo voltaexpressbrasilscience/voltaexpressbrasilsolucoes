@@ -4,6 +4,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões
 
 ## [7.4.41] — 2027-01-01
 - "Tenho carga", no celular com a letra a 200%: "Caminhão", no título, não parte mais em 2 linhas de 320 a 412 px. Na letra normal, o título não muda. `?v=` de `components.css` sobe para 7.4.41.
+- A 320 px, o título das 3 páginas tem o mesmo tamanho com a letra a 150% e a 200%.
 - Teste: nenhuma palavra do título nem das perguntas parte ao meio.
 
 ## [7.4.40] — 2027-01-01
