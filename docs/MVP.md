@@ -1,7 +1,7 @@
 # MVP · Landing Volta Express Brasil
 
 **Nível:** N2 (Vitrine) · **Resumo:** 0 de 12 critérios atendidos por completo · **Finalizado:** não
-**Atualizado:** 01/01/2027 ("Atende" exige a prova já na `main`; parte do que está abaixo está no PR 1, ainda não aceito, e as versões de 7.4.33 em diante ainda não foram enviadas)
+**Atualizado:** 01/01/2027 ("Atende" exige a prova já na `main`; parte do que está abaixo está no PR 1, ainda não aceito, e as versões de 7.4.29 em diante ainda não foram enviadas)
 
 ## Problema e público
 Quem chega à Volta Express precisa entender em segundos se é caminhoneiro ("Tenho caminhão") ou embarcador ("Tenho carga") e ir direto ao cadastro certo.
@@ -19,7 +19,7 @@ Acreditamos que **uma página por persona, com um único botão que diz o que ac
 ## Os 12 critérios
 | # | Critério | Situação | Evidência hoje |
 |---|---|---|---|
-| C1 | Problema e público claros | Parcial | os rótulos "Tenho caminhão" e "Tenho carga" (7.2.8) já estão na `main`; falta publicar a seção acima |
+| C1 | Problema e público claros | Parcial | na `main`, só o menu diz "Tenho Caminhão" e "Tenho Carga"; os cartões do início com esses rótulos (7.2.8) estão no PR 1; falta publicar a seção acima |
 | C2 | Hipótese com meta | Não atende | a meta ainda não foi definida pelo responsável |
 | C3 | Fluxo principal completo (e2e no CI) | Parcial | o CI abre as 3 páginas num navegador (`tests/fluxo.spec.mjs`): na `main`, em 29/11/2026, 41 testes passaram; no PR 1, em 30/12/2026, 167 passaram e 3 falharam, porque o e-mail do rodapé quebrava em 2 linhas a 768 px; corrigido na 7.4.31, ainda sem rodar no GitHub |
 | C4 | Escopo enxuto | Parcial | a seção "Fora do MVP" acima, ainda a aprovar |

@@ -17,17 +17,23 @@ test("MVP.md: 12 critérios, e o resumo bate com a tabela", () => {
   expect(resumo).toBe(criterios.filter((c) => c.situacao === "Atende").length);
 });
 
-test("MVP.md: a data não é mais velha que as versões e as provas citadas", () => {
+test("MVP.md: a data é real e não é mais velha que as versões e as provas citadas", () => {
   expect(ano, "data em Atualizado").toBeTruthy();
   const atualizado = iso(dia, mes, ano);
+  expect(new Date(`${atualizado}T00:00:00Z`).toJSON()?.slice(0, 10), "a data existe no calendário").toBe(atualizado);
   const versoes = new Map([...ler("CHANGELOG.md").matchAll(/^## \[(\d+\.\d+\.\d+)\] — (\d{4}-\d{2}-\d{2})/gm)].map(([, v, data]) => [v, data]));
-  const citadas = criterios.flatMap((c) => c.prova.match(/\b\d+\.\d+\.\d+\b/g) ?? []);
+  // Uma data no futuro deixaria tudo "mais velho" e desligaria o teste.
+  const ultima = [...versoes.values()].sort().at(-1);
+  expect(atualizado <= ultima, `o MVP.md diz ${atualizado}, e a última entrada do CHANGELOG é de ${ultima}`).toBe(true);
+  // O cabeçalho também cita versões.
+  const textos = [{ codigo: "cabeçalho", prova: mvp.split(/^## /m)[0] }, ...criterios];
+  const citadas = textos.flatMap((c) => c.prova.match(/\b\d+\.\d+\.\d+\b/g) ?? []);
   expect(citadas.length, "versões citadas").toBeGreaterThan(0);
   for (const v of citadas) {
     expect(versoes.has(v), `${v} existe no CHANGELOG`).toBe(true);
     expect(versoes.get(v) <= atualizado, `${v} é de ${versoes.get(v)}, e o MVP.md diz ${atualizado}`).toBe(true);
   }
-  for (const c of criterios)
+  for (const c of textos)
     for (const [, d, m, a] of c.prova.matchAll(/\b(\d{2})\/(\d{2})\/(\d{4})\b/g))
       expect(iso(d, m, a) <= atualizado, `${c.codigo} cita ${d}/${m}/${a}, e o MVP.md diz ${atualizado}`).toBe(true);
 });

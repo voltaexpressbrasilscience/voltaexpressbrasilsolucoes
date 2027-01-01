@@ -4,7 +4,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · versões
 
 ## [7.4.39] — 2027-01-01
 - Documentação (C12 do MVP): o `docs/MVP.md` estava com a data de 08/12 e dizia que os testes ainda não tinham rodado neste repositório. Agora traz o que passou e o que falhou no GitHub. O C1 passa de "Atende" para "Parcial": a seção do problema e do público ainda não está na `main`.
-- Teste novo: `tests/mvp.spec.mjs` confere o resumo, a data, as versões e os arquivos citados. O site é o mesmo, então nenhum `?v=` muda.
+- Teste novo: `tests/mvp.spec.mjs` confere o resumo, a data (real e não mais nova que este histórico), as versões e os arquivos citados. O site é o mesmo, então nenhum `?v=` muda.
 
 ## [7.4.38] — 2026-12-31
 - O botão "Entrar / Cadastrar" do topo não sobe mais com o mouse em cima. Com a letra a 200%, ele saía 2 px da tela. `?v=` de `components.css` sobe para 7.4.38.
